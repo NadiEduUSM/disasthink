@@ -260,10 +260,6 @@
         <span id="badge-infographics-count" class="bg-sky-500 text-white text-[10px] px-1.5 py-0.5 rounded-md font-mono-code font-bold">4</span>
       </button>
 
-      <button onclick="openQuizModal()" id="btn-open-quiz" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5 border border-amber-300 transition">
-        <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span id="lbl-btn-quiz" class="hidden sm:inline">Kuiz Bab 8</span>
-      </button>
 
       <button onclick="openBackendAdmin()" id="btn-open-cms" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-md transition">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -605,7 +601,7 @@
 
       <div class="px-6 py-3.5 border-t border-sky-200 bg-sky-50 flex flex-wrap items-center justify-between gap-3">
         <button id="hs-modal-quiz-btn" onclick="launchHotspotQuiz()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold text-xs flex items-center gap-1.5 shadow transition">
-          <span id="hs-modal-quiz-label">🧠 Jawab Kuiz Berkaitan</span>
+          <span id="hs-modal-quiz-label">🧠 Jawab 5 Soalan Penanda Ini</span>
         </button>
         <button onclick="closeModal('modal-hotspot')" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs" data-i18n="closeWindow">
           Tutup
@@ -615,62 +611,95 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: PERPUSTAKAAN INFOGRAFIK                                      -->
+  <!-- MODAL 2: NOTA BERGAMBAR (KAD → PAPARAN TERPERINCI)                    -->
   <!-- ===================================================================== -->
-  <div id="modal-infographics-hub" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="hub-title">
-    <div class="glass-panel-solid rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border-2 border-sky-300 modal-text">
-      <div class="px-6 py-4 border-b border-sky-200 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-sky-100 via-teal-50 to-emerald-100">
-        <div>
-          <h2 id="hub-title" class="text-lg font-extrabold text-slate-900 flex items-center gap-2" data-i18n="hubTitle">
-            📚 Nota Bergambar Bab 8: Gerakan Jisim
-          </h2>
-          <p class="text-xs font-medium text-slate-600" data-i18n="hubSub">Poster pendidikan yang diurus melalui CMS Guru</p>
+  <div id="modal-infographics-hub" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="hub-title">
+    <div class="glass-panel-solid rounded-3xl max-w-5xl w-full h-[92vh] flex flex-col overflow-hidden shadow-2xl border-2 border-sky-300 modal-text">
+      <div class="shrink-0 px-5 sm:px-6 py-4 border-b border-sky-200 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-sky-100 via-teal-50 to-emerald-100">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="hub-back-btn" onclick="showHubList()" class="hidden shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-300 text-sky-800 text-xs font-extrabold" data-i18n="hubBack">← Semua Nota</button>
+          <div class="min-w-0">
+            <h2 id="hub-title" class="text-lg font-extrabold text-slate-900" data-i18n="hubTitle">📚 Nota Bergambar Bab 8: Gerakan Jisim</h2>
+            <p class="text-xs font-medium text-slate-600" data-i18n="hubSub">Selari dengan buku teks Geografi Tingkatan 4 (m/s 102–113)</p>
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="closeModal('modal-infographics-hub'); openBackendAdmin('infographics')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow" data-i18n="hubAdd">
-            + Tambah Infografik di CMS
-          </button>
-          <button onclick="closeModal('modal-infographics-hub')" class="w-8 h-8 rounded-full bg-white hover:bg-rose-100 text-slate-700 hover:text-rose-600 border border-slate-300 flex items-center justify-center font-bold" data-i18n-aria="close" aria-label="Tutup">✕</button>
-        </div>
+        <button onclick="closeModal('modal-infographics-hub')" class="w-9 h-9 rounded-full bg-white hover:bg-rose-100 text-slate-700 hover:text-rose-600 border border-slate-300 flex items-center justify-center font-bold" data-i18n-aria="close" aria-label="Tutup">✕</button>
       </div>
 
-      <div id="infographics-grid" class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      <!-- Senarai kad -->
+      <div id="hub-list-view" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6">
+        <p class="text-xs text-slate-600 mb-3" data-i18n="hubHint">Pilih satu kad untuk membaca nota penuh.</p>
+        <div id="infographics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start"></div>
+      </div>
+
+      <!-- Paparan terperinci satu nota -->
+      <div id="hub-detail-view" class="hidden flex-1 min-h-0 overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-3xl mx-auto flex flex-col gap-4">
+          <div id="hub-detail-visual" class="w-full shrink-0 rounded-2xl overflow-hidden bg-slate-900 border-2 border-sky-200"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="hub-detail-tag" class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-100 text-sky-700"></span>
+          </div>
+          <h3 id="hub-detail-title" class="text-xl font-extrabold text-slate-900"></h3>
+          <p id="hub-detail-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+          <div class="bg-sky-50/90 rounded-2xl p-4 border border-sky-200">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-800 mb-2" data-i18n="keyPoints">Isi Penting</h4>
+            <ul id="hub-detail-bullets" class="space-y-2 text-sm text-slate-700 list-disc pl-5"></ul>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1 pb-2">
+            <button id="hub-prev-btn" onclick="stepHubDetail(-1)" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold" data-i18n="prevNote">← Nota Sebelum</button>
+            <span id="hub-detail-pos" class="text-xs font-mono-code font-bold text-slate-500"></span>
+            <button id="hub-next-btn" onclick="stepHubDetail(1)" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold" data-i18n="nextNote">Nota Seterusnya →</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 3: KUIZ INTERAKTIF                                              -->
+  <!-- MODAL 3: KUIZ PENANDA (5 SOALAN SETIAP PENANDA, TAMAT DENGAN RINGKASAN) -->
   <!-- ===================================================================== -->
-  <div id="modal-quiz" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="quiz-question-text">
+  <div id="modal-quiz" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="quiz-question-text">
     <div class="glass-panel-solid rounded-3xl max-w-xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border-2 border-amber-300 modal-text">
-      <div class="px-6 py-4 border-b border-amber-200 flex items-center justify-between bg-gradient-to-r from-amber-100 via-yellow-50 to-sky-100">
-        <div class="flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-mono-code text-xs font-extrabold" id="quiz-progress-badge">1 / 4</span>
-          <span class="text-xs text-amber-800 font-extrabold" id="quiz-points-badge">+200</span>
+      <div class="shrink-0 px-5 sm:px-6 py-4 border-b border-amber-200 flex items-center justify-between gap-3 bg-gradient-to-r from-amber-100 via-yellow-50 to-sky-100">
+        <div class="min-w-0">
+          <div id="quiz-hotspot-name" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 truncate">—</div>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-mono-code text-xs font-extrabold" id="quiz-progress-badge">1 / 5</span>
+            <span class="text-xs text-amber-800 font-extrabold" id="quiz-points-badge">+200</span>
+          </div>
         </div>
-        <button onclick="closeModal('modal-quiz')" class="w-8 h-8 rounded-full bg-white hover:bg-rose-100 text-slate-700 hover:text-rose-600 border border-slate-300 flex items-center justify-center font-bold" data-i18n-aria="close" aria-label="Tutup">✕</button>
+        <button onclick="closeModal('modal-quiz')" class="w-9 h-9 shrink-0 rounded-full bg-white hover:bg-rose-100 text-slate-700 hover:text-rose-600 border border-slate-300 flex items-center justify-center font-bold" data-i18n-aria="close" aria-label="Tutup">✕</button>
       </div>
+      <div class="shrink-0 h-1.5 bg-amber-100"><div id="quiz-progress-bar" class="h-full bg-amber-500 transition-all" style="width:0%"></div></div>
 
-      <div class="p-6 flex flex-col gap-4 overflow-y-auto">
-        <h3 id="quiz-question-text" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug" data-i18n="quizLoading">
-          Memuatkan soalan...
-        </h3>
-
+      <!-- Paparan soalan -->
+      <div id="quiz-question-view" class="flex-1 min-h-0 overflow-y-auto p-5 sm:p-6 flex flex-col gap-4">
+        <h3 id="quiz-question-text" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug" data-i18n="quizLoading">Memuatkan soalan...</h3>
         <div id="quiz-options-container" class="flex flex-col gap-2.5"></div>
-
         <div id="quiz-feedback-box" class="hidden rounded-2xl p-4 border-2 text-xs leading-relaxed" role="status" aria-live="polite">
           <div id="quiz-feedback-title" class="font-extrabold text-sm mb-1"></div>
           <p id="quiz-feedback-desc" class="text-slate-700 font-medium"></p>
         </div>
       </div>
 
-      <div class="px-6 py-4 border-t border-sky-200 bg-sky-50 flex items-center justify-between gap-3">
+      <!-- Paparan ringkasan (selepas soalan terakhir) -->
+      <div id="quiz-summary-view" class="hidden flex-1 min-h-0 overflow-y-auto p-5 sm:p-6 space-y-4">
+        <div class="text-center">
+          <div id="quiz-summary-icon" class="text-4xl" aria-hidden="true">🏅</div>
+          <h3 id="quiz-summary-title" class="text-xl font-extrabold text-slate-900 mt-1">—</h3>
+          <p id="quiz-summary-score" class="text-sm font-bold text-slate-700 mt-1">—</p>
+        </div>
+        <ul id="quiz-summary-list" class="flex flex-col gap-2 text-xs"></ul>
+      </div>
+
+      <div class="shrink-0 px-5 sm:px-6 py-4 border-t border-sky-200 bg-sky-50 flex items-center justify-between gap-3">
         <div class="text-xs font-bold text-slate-600">
           <span data-i18n="quizScore">Skor Kuiz:</span> <span id="quiz-running-score" class="font-mono-code font-extrabold text-sky-600">0</span>
         </div>
-        <button id="btn-next-question" onclick="nextQuizQuestion()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-700 hover:to-emerald-700 text-white font-extrabold text-xs shadow transition" data-i18n="quizNext">
-          Soalan Seterusnya →
-        </button>
+        <div class="flex gap-2">
+          <button id="btn-quiz-retry" onclick="retryHotspotQuiz()" class="hidden px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold" data-i18n="quizRetry">↺ Cuba Lagi</button>
+          <button id="btn-next-question" onclick="nextQuizQuestion()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-700 hover:to-emerald-700 text-white font-extrabold text-xs shadow transition disabled:opacity-40 disabled:cursor-not-allowed" data-i18n="quizNext">Soalan Seterusnya →</button>
+        </div>
       </div>
     </div>
   </div>
@@ -716,69 +745,97 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 5: CMS / PAPAN PEMUKA PENTADBIR                                 -->
+  <!-- MODAL 5: CMS GURU — MENU KAD → SEKSYEN BERASINGAN                     -->
   <!-- ===================================================================== -->
   <div id="modal-backend" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-md flex items-center justify-center p-2 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="cms-title">
-    <div class="glass-panel-solid rounded-3xl max-w-6xl w-full h-[92vh] flex flex-col overflow-hidden shadow-2xl border-2 border-indigo-300">
+    <div class="glass-panel-solid rounded-3xl max-w-6xl w-full h-[94vh] flex flex-col overflow-hidden shadow-2xl border-2 border-indigo-300">
 
       <!-- Header CMS -->
-      <div class="px-6 py-4 bg-gradient-to-r from-indigo-100 via-purple-50 to-sky-100 border-b border-indigo-200 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-extrabold shadow-md" aria-hidden="true">CMS</div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 id="cms-title" class="text-base sm:text-lg font-extrabold text-slate-900" data-i18n="cmsTitle">DISASTHINK — Pengurus Kandungan</h2>
-              <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 border border-emerald-300" data-i18n="cmsAutosave">Disimpan Automatik (Pelayar Ini)</span>
-            </div>
-            <p class="text-xs font-medium text-slate-600" data-i18n="cmsDesc">Cipta dan urus Hotspot 3D, Nota Bergambar dan Soalan Kuiz untuk Geografi Tingkatan 4 Bab 8</p>
+      <div class="shrink-0 px-4 sm:px-6 py-3.5 bg-gradient-to-r from-indigo-100 via-purple-50 to-sky-100 border-b border-indigo-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="cms-back-btn" onclick="cmsGoHome()" class="hidden shrink-0 px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-50 border border-indigo-300 text-indigo-800 text-xs font-extrabold" data-i18n="cmsMenu">← Menu CMS</button>
+          <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-extrabold shadow-md" aria-hidden="true">CMS</div>
+          <div class="min-w-0">
+            <h2 id="cms-title" class="text-base sm:text-lg font-extrabold text-slate-900 truncate" data-i18n="cmsTitle">DISASTHINK — Pengurus Kandungan</h2>
+            <p id="cms-section-sub" class="text-xs font-medium text-slate-600 truncate" data-i18n="cmsDesc">Cipta dan urus kandungan Geografi Tingkatan 4 Bab 8</p>
           </div>
         </div>
-        <button onclick="closeModal('modal-backend')" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold border border-slate-300 shadow-sm" data-i18n="cmsBack">
-          ✕ Kembali ke Simulasi 3D
-        </button>
-      </div>
-
-      <!-- Notis bahasa kandungan -->
-      <div class="px-6 py-2 bg-amber-50 border-b border-amber-200 text-[11px] font-semibold text-amber-900 flex flex-wrap items-center gap-2">
-        <div class="flex bg-white p-0.5 rounded-lg border border-amber-300 shrink-0" role="group" aria-label="Bahasa / Language">
-          <button onclick="setLanguage('ms')" class="lang-btn-ms px-2 py-0.5 rounded-md text-[11px] font-extrabold transition">BM</button>
-          <button onclick="setLanguage('en')" class="lang-btn-en px-2 py-0.5 rounded-md text-[11px] font-extrabold transition">EN</button>
-        </div>
-        <span id="cms-lang-notice" class="flex-1 min-w-[200px]">Teks yang disimpan akan masuk ke versi Bahasa Melayu.</span>
-      </div>
-
-      <!-- Tab & Penapis Tahap -->
-      <div class="px-6 pt-3 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 overflow-x-auto" role="tablist">
-          <button id="tab-btn-hotspots" onclick="switchBackendTab('hotspots')" class="backend-tab-btn px-4 py-2.5 text-xs font-extrabold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap" data-i18n="tabHotspots">📍 Hotspot & Pin 3D</button>
-          <button id="tab-btn-infographics" onclick="switchBackendTab('infographics')" class="backend-tab-btn px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap" data-i18n="tabInfographics">🖼️ Infografik & Media</button>
-          <button id="tab-btn-questions" onclick="switchBackendTab('questions')" class="backend-tab-btn px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap" data-i18n="tabQuestions">❓ Bank Soalan Kuiz</button>
-          <button id="tab-btn-settings" onclick="switchBackendTab('settings')" class="backend-tab-btn px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap" data-i18n="tabSettings">⚙️ Tetapan & Sandaran Data</button>
-        </div>
-
+        <div class="flex items-center gap-2">
+          <div class="flex bg-white p-0.5 rounded-lg border border-indigo-300" role="group" aria-label="Bahasa / Language">
+            <button onclick="setLanguage('ms')" class="lang-btn-ms px-2 py-0.5 rounded-md text-[11px] font-extrabold transition">BM</button>
+            <button onclick="setLanguage('en')" class="lang-btn-en px-2 py-0.5 rounded-md text-[11px] font-extrabold transition">EN</button>
+          </div>
+          <button onclick="closeModal('modal-backend')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold border border-slate-300 shadow-sm" data-i18n="cmsBack">✕ Kembali ke Simulasi 3D</button>
         </div>
       </div>
 
-      <!-- Kandungan CMS -->
-      <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-50/90">
+      <!-- Notis bahasa kandungan (hanya dalam seksyen kandungan) -->
+      <div id="cms-lang-bar" class="hidden shrink-0 px-4 sm:px-6 py-2 bg-amber-50 border-b border-amber-200 text-[11px] font-semibold text-amber-900">
+        🌐 <span id="cms-lang-notice">Teks yang disimpan akan masuk ke versi Bahasa Melayu.</span>
+      </div>
 
-        <!-- TAB 1: PENGURUS HOTSPOT 3D -->
-        <div id="backend-tab-hotspots" class="backend-tab-content grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3.5 h-fit">
-            <h3 id="hs-form-heading" class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-2" data-i18n="hsFormHeading">Tambah / Edit Hotspot 3D</h3>
-            <input type="hidden" id="edit-hs-id" value="">
+      <div class="flex-1 min-h-0 overflow-y-auto bg-slate-50/90" id="cms-scroll">
 
-            <div>
-              <div>
-                <label for="inp-hs-title" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="hsTitle">Tajuk Hotspot</label>
-                <input id="inp-hs-title" type="text" data-i18n-ph="hsTitlePh" placeholder="cth: Rekahan pada Tanah" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-500">
-              </div>
+        <!-- ================= MENU UTAMA (KAD) ================= -->
+        <div id="cms-home" class="p-4 sm:p-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <button onclick="cmsOpen('hotspots')" class="cms-card text-left bg-white hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-400 rounded-2xl p-5 shadow-sm transition flex flex-col gap-2">
+              <span class="text-3xl" aria-hidden="true">📍</span>
+              <span class="text-base font-extrabold text-slate-900" data-i18n="cardHotspots">Penanda 3D</span>
+              <span class="text-xs text-slate-600" data-i18n="cardHotspotsDesc">Kedudukan penanda di bukit, nota berkaitan dan 5 soalan bagi setiap penanda.</span>
+              <span class="text-xs font-extrabold text-indigo-700 mt-1"><span id="cms-count-hotspots">0</span> <span data-i18n="items">item</span></span>
+            </button>
+            <button onclick="cmsOpen('infographics')" class="cms-card text-left bg-white hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-400 rounded-2xl p-5 shadow-sm transition flex flex-col gap-2">
+              <span class="text-3xl" aria-hidden="true">🖼️</span>
+              <span class="text-base font-extrabold text-slate-900" data-i18n="cardInfographics">Nota Bergambar</span>
+              <span class="text-xs text-slate-600" data-i18n="cardInfographicsDesc">Nota subtopik 8.1–8.5 dengan rajah, penerangan dan isi penting.</span>
+              <span class="text-xs font-extrabold text-sky-700 mt-1"><span id="cms-count-infographics">0</span> <span data-i18n="items">item</span></span>
+            </button>
+            <button onclick="cmsOpen('questions')" class="cms-card text-left bg-white hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-400 rounded-2xl p-5 shadow-sm transition flex flex-col gap-2">
+              <span class="text-3xl" aria-hidden="true">❓</span>
+              <span class="text-base font-extrabold text-slate-900" data-i18n="cardQuestions">Bank Soalan</span>
+              <span class="text-xs text-slate-600" data-i18n="cardQuestionsDesc">Semua soalan kuiz dengan pilihan jawapan, jawapan betul dan penerangan.</span>
+              <span class="text-xs font-extrabold text-amber-700 mt-1"><span id="cms-count-questions">0</span> <span data-i18n="items">item</span></span>
+            </button>
+            <button onclick="cmsOpen('results')" class="cms-card text-left bg-white hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-400 rounded-2xl p-5 shadow-sm transition flex flex-col gap-2">
+              <span class="text-3xl" aria-hidden="true">📋</span>
+              <span class="text-base font-extrabold text-slate-900" data-i18n="cardResults">Rekod & Laporan Misi</span>
+              <span class="text-xs text-slate-600" data-i18n="cardResultsDesc">Keputusan setiap kumpulan. Eksport ke CSV atau laporan PDF.</span>
+              <span class="text-xs font-extrabold text-emerald-700 mt-1"><span id="cms-count-results">0</span> <span data-i18n="records">rekod</span></span>
+            </button>
+            <button onclick="cmsOpen('settings')" class="cms-card text-left bg-white hover:bg-violet-50 border-2 border-slate-200 hover:border-violet-400 rounded-2xl p-5 shadow-sm transition flex flex-col gap-2">
+              <span class="text-3xl" aria-hidden="true">⚙️</span>
+              <span class="text-base font-extrabold text-slate-900" data-i18n="cardSettings">Tetapan Misi</span>
+              <span class="text-xs text-slate-600" data-i18n="cardSettingsDesc">Peruntukan, tempoh kiraan detik dan ambang gerakan jisim.</span>
+            </button>
+            <button onclick="cmsOpen('backup')" class="cms-card text-left bg-white hover:bg-rose-50 border-2 border-slate-200 hover:border-rose-400 rounded-2xl p-5 shadow-sm transition flex flex-col gap-2">
+              <span class="text-3xl" aria-hidden="true">💾</span>
+              <span class="text-base font-extrabold text-slate-900" data-i18n="cardBackup">Sandaran Data</span>
+              <span class="text-xs text-slate-600" data-i18n="cardBackupDesc">Eksport, import atau set semula semua kandungan.</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ================= SEKSYEN: PENANDA 3D ================= -->
+        <div id="cms-sec-hotspots" class="cms-section hidden p-4 sm:p-6">
+          <div id="hs-list-view">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="text-base font-extrabold text-slate-900"><span data-i18n="cardHotspots">Penanda 3D</span> (<span id="cms-hs-count">0</span>)</h3>
+              <button onclick="cmsNewItem('hotspots')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow" data-i18n="addNew">＋ Tambah Baharu</button>
             </div>
-
-            <div class="grid grid-cols-2 gap-3">
+            <div id="cms-hotspots-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 items-start"></div>
+          </div>
+          <div id="hs-form-view" class="hidden max-w-3xl mx-auto bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-4">
+            <h3 id="hs-form-heading" class="text-base font-extrabold text-slate-900 border-b border-slate-200 pb-2" data-i18n="hsFormHeading">Tambah / Edit Penanda 3D</h3>
+            <input type="hidden" id="edit-hs-id" value="">
+            <div>
+              <label for="inp-hs-title" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="hsTitle">Tajuk Penanda</label>
+              <input id="inp-hs-title" type="text" data-i18n-ph="hsTitlePh" placeholder="cth: Pokok Condong" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-indigo-500">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="inp-hs-category" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="hsCategory">Kategori / Warna</label>
-                <select id="inp-hs-category" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900">
+                <select id="inp-hs-category" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
                   <option value="warning" data-i18n="catWarningOpt">⚠️ Tanda Amaran (Kuning)</option>
                   <option value="mitigation" data-i18n="catMitigationOpt">🛡️ Mitigasi (Hijau)</option>
                   <option value="geology" data-i18n="catGeologyOpt">🪨 Lapisan Tanih & Batuan (Biru)</option>
@@ -786,136 +843,122 @@
                 </select>
               </div>
               <div>
-                <label for="inp-hs-infographic" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="hsLinkedInfo">Infografik Berkaitan</label>
-                <select id="inp-hs-infographic" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"></select>
+                <label for="inp-hs-infographic" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="hsLinkedInfo">Nota Bergambar Berkaitan</label>
+                <select id="inp-hs-infographic" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900"></select>
               </div>
             </div>
-
             <div>
-              <label for="inp-hs-question" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="hsLinkedQ">Soalan Kuiz Berkaitan</label>
-              <select id="inp-hs-question" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"></select>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-bold text-slate-700" data-i18n="hsLinkedQs">Soalan Kuiz Penanda Ini (maks. 5)</span>
+                <span id="hs-q-picked" class="text-[11px] font-extrabold text-indigo-700">0 / 5</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mb-2" data-i18n="hsLinkedQsHint">Setiap soalan hanya boleh digunakan oleh satu penanda. Soalan yang sudah digunakan penanda lain ditanda kelabu.</p>
+              <div id="inp-hs-questions" class="max-h-72 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50"></div>
             </div>
-
             <div>
               <div class="flex items-center justify-between mb-1">
                 <span class="text-xs font-bold text-slate-700" data-i18n="hsCoords">Koordinat Dunia 3D (X, Y, Z)</span>
-                <button type="button" onclick="startCoordinatePicker()" class="text-[11px] font-extrabold text-amber-800 hover:bg-amber-200 bg-amber-100 px-2.5 py-0.5 rounded-lg border border-amber-300" data-i18n="hsPick">
-                  🎯 Pilih pada Peta 3D
-                </button>
+                <button type="button" onclick="startCoordinatePicker()" class="text-[11px] font-extrabold text-amber-800 hover:bg-amber-200 bg-amber-100 px-2.5 py-1 rounded-lg border border-amber-300" data-i18n="hsPick">🎯 Pilih pada Peta 3D</button>
               </div>
               <div class="grid grid-cols-3 gap-2">
-                <input id="inp-hs-x" type="number" step="0.5" value="0" placeholder="X" aria-label="X" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900">
-                <input id="inp-hs-y" type="number" step="0.5" value="5" placeholder="Y" aria-label="Y" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900">
-                <input id="inp-hs-z" type="number" step="0.5" value="0" placeholder="Z" aria-label="Z" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900">
+                <input id="inp-hs-x" type="number" step="0.5" value="0" placeholder="X" aria-label="X" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono-code text-slate-900">
+                <input id="inp-hs-y" type="number" step="0.5" value="5" placeholder="Y" aria-label="Y" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono-code text-slate-900">
+                <input id="inp-hs-z" type="number" step="0.5" value="0" placeholder="Z" aria-label="Z" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono-code text-slate-900">
               </div>
             </div>
-
             <div>
               <label for="inp-hs-summary" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="hsSummary">Ringkasan Lapangan</label>
-              <textarea id="inp-hs-summary" rows="3" data-i18n-ph="hsSummaryPh" placeholder="Penerangan ringkas yang dipaparkan apabila murid klik penanda 3D ini..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-indigo-500"></textarea>
+              <textarea id="inp-hs-summary" rows="3" data-i18n-ph="hsSummaryPh" placeholder="Penerangan ringkas..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:border-indigo-500"></textarea>
             </div>
-
             <div class="flex gap-2 pt-1">
-              <button onclick="saveHotspotFromForm()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow transition" data-i18n="hsSave">Simpan Hotspot 3D</button>
-              <button onclick="resetHotspotForm()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs" data-i18n="clear">Kosongkan</button>
+              <button onclick="saveHotspotFromForm()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow transition" data-i18n="hsSave">Simpan Penanda</button>
+              <button onclick="cmsShowList('hotspots')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm" data-i18n="cancel">Batal</button>
             </div>
-          </div>
-
-          <div class="lg:col-span-7 flex flex-col gap-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold text-slate-900"><span data-i18n="hsListTitle">Penanda Aktif dalam Adegan 3D</span> (<span id="cms-hs-count">0</span>)</h3>
-              <span class="text-xs text-slate-600" data-i18n="hsListHint">Klik Edit untuk ubah kedudukan atau kandungan berkaitan</span>
-            </div>
-            <div id="cms-hotspots-list" class="flex flex-col gap-2.5"></div>
           </div>
         </div>
 
-        <!-- TAB 2: PENGURUS INFOGRAFIK -->
-        <div id="backend-tab-infographics" class="hidden backend-tab-content grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3.5 h-fit">
-            <h3 id="info-form-heading" class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-2" data-i18n="infoFormHeading">Cipta / Edit Infografik</h3>
-            <input type="hidden" id="edit-info-id" value="">
-
-            <div>
-              <div>
-                <label for="inp-info-title" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="infoTitle">Tajuk Infografik</label>
-                <input id="inp-info-title" type="text" data-i18n-ph="infoTitlePh" placeholder="cth: Bagaimana Akar Pokok Memegang Tanah" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900">
-              </div>
+        <!-- ================= SEKSYEN: NOTA BERGAMBAR ================= -->
+        <div id="cms-sec-infographics" class="cms-section hidden p-4 sm:p-6">
+          <div id="info-list-view">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="text-base font-extrabold text-slate-900"><span data-i18n="cardInfographics">Nota Bergambar</span> (<span id="cms-info-count">0</span>)</h3>
+              <button onclick="cmsNewItem('infographics')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow" data-i18n="addNew">＋ Tambah Baharu</button>
             </div>
-
-            <div class="grid grid-cols-2 gap-3">
+            <div id="cms-infographics-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start"></div>
+          </div>
+          <div id="info-form-view" class="hidden max-w-3xl mx-auto bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-4">
+            <h3 id="info-form-heading" class="text-base font-extrabold text-slate-900 border-b border-slate-200 pb-2" data-i18n="infoFormHeading">Tambah / Edit Nota Bergambar</h3>
+            <input type="hidden" id="edit-info-id" value="">
+            <div>
+              <label for="inp-info-title" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="infoTitle">Tajuk Nota</label>
+              <input id="inp-info-title" type="text" data-i18n-ph="infoTitlePh" placeholder="cth: 8.2 Faktor Fizikal" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="inp-info-tag" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="infoTag">Tag Topik</label>
-                <input id="inp-info-tag" type="text" data-i18n-ph="infoTagPh" placeholder="cth: Amaran Awal" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900">
+                <input id="inp-info-tag" type="text" data-i18n-ph="infoTagPh" placeholder="cth: 8.2 (m/s 106)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
               </div>
               <div>
                 <label for="inp-info-preset" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="infoPreset">Rajah Terbina Dalam</label>
-                <select id="inp-info-preset" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900">
+                <select id="inp-info-preset" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
                   <option value="custom" data-i18n="presetCustom">Guna Imej Muat Naik / URL</option>
-                  <option value="diagram-cracks" data-i18n="presetCracks">Rajah: Rekahan Tegangan & Satah Gelinciran</option>
-                  <option value="diagram-water" data-i18n="presetWater">Rajah: Air Liang & Saliran</option>
-                  <option value="diagram-roots" data-i18n="presetRoots">Rajah: Tetulang Akar vs Tanah Terdedah</option>
-                  <option value="diagram-wall" data-i18n="presetWall">Rajah: Gabion</option>
                   <option value="diagram-types" data-i18n="presetTypes">Rajah: Empat Jenis Gerakan Jisim</option>
+                  <option value="diagram-water" data-i18n="presetWater">Rajah: Hujan Lebat & Air Meresap</option>
+                  <option value="diagram-roots" data-i18n="presetRoots">Rajah: Litupan Tumbuhan vs Tanah Terdedah</option>
+                  <option value="diagram-cracks" data-i18n="presetCracks">Rajah: Proses Tanah Runtuh</option>
                   <option value="diagram-effects" data-i18n="presetEffects">Rajah: Kesan Aliran Lumpur & Tanah Runtuh</option>
                   <option value="diagram-measures" data-i18n="presetMeasures">Rajah: Langkah Mengurangkan Risiko</option>
+                  <option value="diagram-wall" data-i18n="presetWall">Rajah: Gabion</option>
                 </select>
               </div>
             </div>
-
             <div class="bg-sky-50 p-3 rounded-xl border border-sky-200 flex flex-col gap-2">
-              <label for="inp-info-file" class="block text-xs font-bold text-sky-800" data-i18n="infoUpload">Muat Naik Imej Infografik (PNG/JPG/SVG) atau Tampal URL</label>
+              <label for="inp-info-file" class="block text-xs font-bold text-sky-800" data-i18n="infoUpload">Muat Naik Imej (PNG/JPG/SVG) atau Tampal URL</label>
               <input id="inp-info-file" type="file" accept="image/*" onchange="handleInfographicFileUpload(event)" class="text-xs text-slate-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500">
-              <input id="inp-info-url" type="text" data-i18n-ph="infoUrlPh" placeholder="Atau tampal URL imej / Data URL..." aria-label="URL" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900">
-              <span class="text-[10px] text-slate-600" data-i18n="infoUploadHint">Imej akan dikecilkan secara automatik (maks. 1200px) supaya muat dalam storan pelayar.</span>
+              <input id="inp-info-url" type="text" data-i18n-ph="infoUrlPh" placeholder="Atau tampal URL imej..." aria-label="URL" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900">
+              <span class="text-[10px] text-slate-600" data-i18n="infoUploadHint">Imej akan dikecilkan secara automatik (maks. 1200px).</span>
             </div>
-
             <div>
-              <label for="inp-info-desc" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="infoDesc">Penerangan Pendidikan</label>
-              <textarea id="inp-info-desc" rows="3" data-i18n-ph="infoDescPh" placeholder="Penerangan terperinci untuk murid dan pelawat..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"></textarea>
+              <label for="inp-info-desc" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="infoDesc">Penerangan</label>
+              <textarea id="inp-info-desc" rows="4" data-i18n-ph="infoDescPh" placeholder="Penerangan untuk murid..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900"></textarea>
             </div>
-
             <div>
               <label for="inp-info-bullets" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="infoBullets">Isi Penting (satu baris, satu isi)</label>
-              <textarea id="inp-info-bullets" rows="3" data-i18n-ph="infoBulletsPh" placeholder="Rekahan pada jalan masuk atau dinding" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"></textarea>
+              <textarea id="inp-info-bullets" rows="5" data-i18n-ph="infoBulletsPh" placeholder="Isi penting..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900"></textarea>
             </div>
-
             <div class="flex gap-2 pt-1">
-              <button onclick="saveInfographicFromForm()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow transition" data-i18n="infoSave">Simpan Infografik</button>
-              <button onclick="resetInfographicForm()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs" data-i18n="clear">Kosongkan</button>
+              <button onclick="saveInfographicFromForm()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow transition" data-i18n="infoSave">Simpan Nota</button>
+              <button onclick="cmsShowList('infographics')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm" data-i18n="cancel">Batal</button>
             </div>
-          </div>
-
-          <div class="lg:col-span-7 flex flex-col gap-3">
-            <h3 class="text-sm font-extrabold text-slate-900"><span data-i18n="infoListTitle">Infografik Diterbitkan</span> (<span id="cms-info-count">0</span>)</h3>
-            <div id="cms-infographics-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
           </div>
         </div>
 
-        <!-- TAB 3: BANK SOALAN -->
-        <div id="backend-tab-questions" class="hidden backend-tab-content grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3 h-fit">
-            <h3 id="q-form-heading" class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-2" data-i18n="qFormHeading">Tambah / Edit Soalan Kuiz</h3>
+        <!-- ================= SEKSYEN: BANK SOALAN ================= -->
+        <div id="cms-sec-questions" class="cms-section hidden p-4 sm:p-6">
+          <div id="q-list-view">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="text-base font-extrabold text-slate-900"><span data-i18n="cardQuestions">Bank Soalan</span> (<span id="cms-q-count">0</span>)</h3>
+              <button onclick="cmsNewItem('questions')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow" data-i18n="addNew">＋ Tambah Baharu</button>
+            </div>
+            <div id="cms-questions-list" class="flex flex-col gap-3"></div>
+          </div>
+          <div id="q-form-view" class="hidden max-w-3xl mx-auto bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-4">
+            <h3 id="q-form-heading" class="text-base font-extrabold text-slate-900 border-b border-slate-200 pb-2" data-i18n="qFormHeading">Tambah / Edit Soalan</h3>
             <input type="hidden" id="edit-q-id" value="">
-
             <div>
-              <div>
-                <label for="inp-q-text" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="qText">Soalan</label>
-                <textarea id="inp-q-text" rows="2" data-i18n-ph="qTextPh" placeholder="Tulis soalan yang sesuai dengan tahap murid..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"></textarea>
-              </div>
+              <label for="inp-q-text" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="qText">Soalan</label>
+              <textarea id="inp-q-text" rows="3" data-i18n-ph="qTextPh" placeholder="Tulis soalan..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900"></textarea>
             </div>
-
             <div class="grid grid-cols-1 gap-2">
-              <input id="inp-q-opt0" type="text" data-i18n-ph="optA" placeholder="Pilihan A" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-900">
-              <input id="inp-q-opt1" type="text" data-i18n-ph="optB" placeholder="Pilihan B" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-900">
-              <input id="inp-q-opt2" type="text" data-i18n-ph="optC" placeholder="Pilihan C" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-900">
-              <input id="inp-q-opt3" type="text" data-i18n-ph="optD" placeholder="Pilihan D" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs text-slate-900">
+              <input id="inp-q-opt0" type="text" data-i18n-ph="optA" placeholder="Pilihan A" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
+              <input id="inp-q-opt1" type="text" data-i18n-ph="optB" placeholder="Pilihan B" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
+              <input id="inp-q-opt2" type="text" data-i18n-ph="optC" placeholder="Pilihan C" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
+              <input id="inp-q-opt3" type="text" data-i18n-ph="optD" placeholder="Pilihan D" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
             </div>
-
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label for="inp-q-correct" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="qCorrect">Jawapan Betul</label>
-                <select id="inp-q-correct" class="w-full bg-emerald-50 border border-emerald-300 rounded-xl px-3 py-2 text-xs text-emerald-800 font-bold">
+                <select id="inp-q-correct" class="w-full bg-emerald-50 border border-emerald-300 rounded-xl px-3 py-2 text-sm text-emerald-800 font-bold">
                   <option value="0" data-i18n="optA">Pilihan A</option>
                   <option value="1" data-i18n="optB">Pilihan B</option>
                   <option value="2" data-i18n="optC">Pilihan C</option>
@@ -924,95 +967,69 @@
               </div>
               <div>
                 <label for="inp-q-points" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="qPoints">Ganjaran Markah</label>
-                <input id="inp-q-points" type="number" step="50" value="250" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900">
+                <input id="inp-q-points" type="number" step="50" value="250" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono-code text-slate-900">
               </div>
             </div>
-
             <div>
-              <label for="inp-q-exp" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="qExp">Penerangan Saintifik Selepas Menjawab</label>
-              <textarea id="inp-q-exp" rows="2" data-i18n-ph="qExpPh" placeholder="Terangkan mengapa jawapan itu betul..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900"></textarea>
+              <label for="inp-q-exp" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="qExp">Penerangan Selepas Menjawab</label>
+              <textarea id="inp-q-exp" rows="3" data-i18n-ph="qExpPh" placeholder="Terangkan jawapan..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900"></textarea>
             </div>
-
             <div class="flex gap-2 pt-1">
-              <button onclick="saveQuestionFromForm()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow transition" data-i18n="qSave">Simpan Soalan</button>
-              <button onclick="resetQuestionForm()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs" data-i18n="clear">Kosongkan</button>
+              <button onclick="saveQuestionFromForm()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow transition" data-i18n="qSave">Simpan Soalan</button>
+              <button onclick="cmsShowList('questions')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm" data-i18n="cancel">Batal</button>
             </div>
-          </div>
-
-          <div class="lg:col-span-7 flex flex-col gap-3">
-            <h3 class="text-sm font-extrabold text-slate-900"><span data-i18n="qListTitle">Bank Soalan</span> (<span id="cms-q-count">0</span>)</h3>
-            <div id="cms-questions-list" class="flex flex-col gap-2.5"></div>
           </div>
         </div>
 
-        <!-- TAB 4: TETAPAN & SANDARAN -->
-        <div id="backend-tab-settings" class="hidden backend-tab-content grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-4">
-            <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-2" data-i18n="setHeading">Ambang Misi & Fizik</h3>
-
-            <div>
-              <label for="set-mission-budget" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="setBudget">Bajet Permulaan Misi</label>
-              <input id="set-mission-budget" type="number" step="500" min="0" value="10000" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900">
-            </div>
-
-            <div>
-              <label for="set-mission-time" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="setTime">Tempoh Kiraan Detik Ribut (Saat)</label>
-              <input id="set-mission-time" type="number" step="10" min="10" value="90" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900">
-            </div>
-
-            <div>
-              <label for="set-collapse-threshold" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="setThreshold">Ambang Runtuhan Kritikal (%)</label>
-              <input id="set-collapse-threshold" type="number" min="50" max="95" value="78" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono-code text-slate-900">
-              <span class="text-[10px] text-slate-600" data-i18n="setThresholdHint">Apabila Indeks Risiko mencapai nilai ini, gerakan jisim berlaku secara automatik (mod Eksplorasi).</span>
-            </div>
-
-            <button onclick="saveGlobalSettings()" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow" data-i18n="setSave">Simpan Tetapan Simulasi</button>
-          </div>
-
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-4">
-            <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-2" data-i18n="backupHeading">Sandaran, Eksport & Set Semula Data</h3>
-            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="backupDesc">
-              Semua hotspot, infografik, soalan dan tetapan disimpan secara automatik dalam storan pelayar komputer ini sahaja. Eksport ke fail .json untuk membuat sandaran atau memindahkan kandungan ke komputer lain.
-            </p>
-
-            <div class="flex flex-col gap-2.5 pt-2">
-              <button onclick="exportDatabaseJSON()" class="w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow" data-i18n="exportBtn">
-                ⬇️ Eksport Pangkalan Data Penuh (.JSON)
-              </button>
-
-              <label class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer border border-slate-300">
-                <span data-i18n="importBtn">⬆️ Import Pangkalan Data (.JSON)</span>
-                <input type="file" accept=".json,application/json" onchange="importDatabaseJSON(event)" class="hidden">
-              </label>
-
-              <button onclick="resetAllDataToDefaults()" class="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 font-bold text-xs mt-4" data-i18n="resetAllBtn">
-                ⚠️ Set Semula Semua Kandungan ke Asal
-              </button>
-            </div>
-          </div>
-
-          <!-- Rekod keputusan misi (untuk PBD) -->
-          <div class="md:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
-              <h3 class="text-sm font-extrabold text-slate-900"><span data-i18n="resultsHeading">Rekod Keputusan Misi</span> (<span id="results-count">0</span>)</h3>
-              <div class="flex gap-2">
-                <button onclick="exportResultsCSV()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold" data-i18n="resultsExport">⬇️ Eksport CSV (Excel)</button>
-                <button onclick="clearResults()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 text-xs font-bold" data-i18n="resultsClear">Kosongkan Rekod</button>
+        <!-- ================= SEKSYEN: REKOD & LAPORAN ================= -->
+        <div id="cms-sec-results" class="cms-section hidden p-4 sm:p-6 space-y-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
+            <h3 class="text-sm font-extrabold text-slate-900" data-i18n="reportInfoHeading">Maklumat Laporan</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label for="rep-school" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repSchool">Nama Sekolah</label>
+                <input id="rep-school" type="text" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
+              </div>
+              <div>
+                <label for="rep-class" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repClass">Kelas</label>
+                <input id="rep-class" type="text" data-i18n-ph="repClassPh" placeholder="cth: 4 Bestari" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
+              </div>
+              <div>
+                <label for="rep-teacher" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repTeacher">Nama Guru</label>
+                <input id="rep-teacher" type="text" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="rep-from" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repFrom">Dari</label>
+                  <input id="rep-from" type="date" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2 py-2 text-xs text-slate-900" onchange="renderResultsTable()">
+                </div>
+                <div>
+                  <label for="rep-to" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repTo">Hingga</label>
+                  <input id="rep-to" type="date" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2 py-2 text-xs text-slate-900" onchange="renderResultsTable()">
+                </div>
               </div>
             </div>
-            <p class="text-[11px] text-slate-600" data-i18n="resultsDesc">Setiap misi yang tamat direkodkan di pelayar ini. Eksport ke CSV untuk dibuka dalam Excel atau Google Sheets.</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="exportResultsPDF()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow" data-i18n="resultsPdf">📄 Jana Laporan PDF</button>
+              <button onclick="exportResultsCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow" data-i18n="resultsExport">⬇️ Eksport CSV (Excel)</button>
+              <button onclick="clearResults()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 text-xs font-bold" data-i18n="resultsClear">Kosongkan Rekod</button>
+            </div>
+            <p class="text-[11px] text-slate-500" data-i18n="resultsPdfHint">Laporan PDF dibuka dalam tetingkap cetak. Pilih "Simpan sebagai PDF" (Save as PDF) sebagai pencetak.</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
+            <h3 class="text-sm font-extrabold text-slate-900"><span data-i18n="resultsHeading">Rekod Keputusan Misi</span> (<span id="results-count">0</span>)</h3>
             <div class="overflow-x-auto">
-              <table class="w-full text-[11px] text-left">
-                <thead class="text-slate-600 uppercase">
+              <table class="w-full text-xs text-left">
+                <thead class="text-slate-600 uppercase text-[10px]">
                   <tr class="border-b border-slate-200">
-                    <th class="py-1.5 pr-3" data-i18n="colDate">Tarikh</th>
-                    <th class="py-1.5 pr-3" data-i18n="colGroup">Kumpulan</th>
-                    <th class="py-1.5 pr-3" data-i18n="colScenario">Senario</th>
-                    <th class="py-1.5 pr-3" data-i18n="colMeasures">Langkah Dipilih</th>
-                    <th class="py-1.5 pr-3" data-i18n="colRisk">Risiko</th>
-                    <th class="py-1.5 pr-3" data-i18n="colQuiz">Kuiz</th>
-                    <th class="py-1.5 pr-3" data-i18n="colScore">Skor</th>
-                    <th class="py-1.5 pr-3" data-i18n="colResult">Keputusan</th>
+                    <th class="py-2 pr-3" data-i18n="colDate">Tarikh</th>
+                    <th class="py-2 pr-3" data-i18n="colGroup">Kumpulan</th>
+                    <th class="py-2 pr-3" data-i18n="colScenario">Senario</th>
+                    <th class="py-2 pr-3" data-i18n="colMeasures">Langkah Dipilih</th>
+                    <th class="py-2 pr-3" data-i18n="colRisk">Risiko</th>
+                    <th class="py-2 pr-3" data-i18n="colQuiz">Kuiz Betul</th>
+                    <th class="py-2 pr-3" data-i18n="colScore">Skor</th>
+                    <th class="py-2 pr-3" data-i18n="colResult">Keputusan</th>
                   </tr>
                 </thead>
                 <tbody id="results-table-body" class="text-slate-800"></tbody>
@@ -1021,9 +1038,46 @@
           </div>
         </div>
 
+        <!-- ================= SEKSYEN: TETAPAN ================= -->
+        <div id="cms-sec-settings" class="cms-section hidden p-4 sm:p-6">
+          <div class="max-w-xl mx-auto bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-4">
+            <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-200 pb-2" data-i18n="setHeading">Tetapan Misi</h3>
+            <div>
+              <label for="set-mission-budget" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="setBudget">Peruntukan Permulaan Misi (RM)</label>
+              <input id="set-mission-budget" type="number" step="500" min="0" value="10000" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono-code text-slate-900">
+            </div>
+            <div>
+              <label for="set-mission-time" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="setTime">Tempoh Kiraan Detik Ribut (Saat)</label>
+              <input id="set-mission-time" type="number" step="10" min="10" value="90" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono-code text-slate-900">
+            </div>
+            <div>
+              <label for="set-collapse-threshold" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="setThreshold">Ambang Gerakan Jisim (%)</label>
+              <input id="set-collapse-threshold" type="number" min="50" max="95" value="78" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono-code text-slate-900">
+              <span class="text-[11px] text-slate-600" data-i18n="setThresholdHint">Apabila Indeks Risiko mencapai nilai ini, gerakan jisim berlaku.</span>
+            </div>
+            <button onclick="saveGlobalSettings()" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow" data-i18n="setSave">Simpan Tetapan</button>
+          </div>
+        </div>
+
+        <!-- ================= SEKSYEN: SANDARAN DATA ================= -->
+        <div id="cms-sec-backup" class="cms-section hidden p-4 sm:p-6">
+          <div class="max-w-xl mx-auto bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-4">
+            <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-200 pb-2" data-i18n="backupHeading">Sandaran, Eksport & Set Semula Data</h3>
+            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="backupDesc">Semua kandungan disimpan dalam pelayar komputer ini sahaja.</p>
+            <button onclick="exportDatabaseJSON()" class="w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow" data-i18n="exportBtn">⬇️ Eksport Pangkalan Data (.JSON)</button>
+            <label class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center cursor-pointer border border-slate-300">
+              <span data-i18n="importBtn">⬆️ Import Pangkalan Data (.JSON)</span>
+              <input type="file" accept=".json,application/json" onchange="importDatabaseJSON(event)" class="hidden">
+            </label>
+            <button onclick="resetAllDataToDefaults()" class="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 font-bold text-sm mt-2" data-i18n="resetAllBtn">⚠️ Set Semula Semua Kandungan ke Asal</button>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
+
+
 
   <script>
     // =========================================================================
@@ -1065,17 +1119,14 @@
         
         
         
-        
         pickerBanner: 'Klik di mana-mana pada bukit 3D untuk menetapkan koordinat Hotspot',
         cancel: 'Batal',
         lab3d: 'Makmal 3D',
-        
         modeExplore: 'Eksplorasi 3D',
         modeMission: 'Misi',
         btnCms: 'CMS Guru',
         showPanel: 'Kawalan',
         collapsePanel: 'Lipat panel',
-        
         
         
         slice3d: 'Keratan 3D',
@@ -1089,11 +1140,9 @@
         close: 'Tutup',
         closeWindow: 'Tutup',
         keyIndicators: 'Petunjuk Lapangan & Langkah Tindakan',
-        hsQuizBtn: '🧠 Jawab Kuiz Berkaitan',
-        hsQuizBtnMission: '🧠 Jawab Kuiz Berkaitan (+{p} markah)',
+        
         hubTitle: '📚 Nota Bergambar Bab 8: Gerakan Jisim',
         hubSub: 'Selari dengan buku teks Geografi Tingkatan 4 (m/s 102–113) • diurus melalui CMS Guru',
-        hubAdd: '+ Tambah Infografik di CMS',
         quizLoading: 'Memuatkan soalan...',
         quizScore: 'Skor Kuiz:',
         quizNext: 'Soalan Seterusnya →',
@@ -1115,14 +1164,9 @@
         objDone: '✔',
         objNotDone: '✖',
         cmsTitle: 'DISASTHINK — Pengurus Kandungan',
-        cmsAutosave: 'Disimpan Automatik (Pelayar Ini)',
-        cmsDesc: 'Cipta dan urus Hotspot 3D, Nota Bergambar dan Soalan Kuiz untuk Geografi Tingkatan 4 Bab 8',
+        cmsDesc: 'Pilih satu kad untuk mengurus kandungan Geografi Tingkatan 4 Bab 8',
         cmsBack: '✕ Kembali ke Simulasi 3D',
         cmsLangNotice: 'Anda sedang mengedit versi BAHASA MELAYU. Tajuk, penerangan, isi penting, soalan dan pilihan jawapan akan disimpan untuk BM sahaja. Tekan EN di sebelah kiri untuk mengedit versi bahasa Inggeris.',
-        tabHotspots: '📍 Hotspot & Pin 3D',
-        tabInfographics: '🖼️ Infografik & Media',
-        tabQuestions: '❓ Bank Soalan Kuiz',
-        tabSettings: '⚙️ Tetapan & Sandaran Data',
         
         
         
@@ -1130,27 +1174,28 @@
         
         
         
-        hsFormHeading: 'Tambah / Edit Hotspot 3D',
-        hsFormHeadingEdit: 'Edit Hotspot 3D',
-        hsTitle: 'Tajuk Hotspot',
+        
+        
+        
+        hsFormHeading: 'Tambah / Edit Penanda 3D',
+        hsFormHeadingEdit: 'Edit Penanda 3D',
+        hsTitle: 'Tajuk Penanda',
         hsTitlePh: 'cth: Rekahan pada Tanah',
         hsCategory: 'Kategori / Warna',
         catWarningOpt: '⚠️ Tanda Amaran (Kuning)',
         catMitigationOpt: '🛡️ Mitigasi (Hijau)',
         catGeologyOpt: '🪨 Lapisan Tanih & Batuan (Biru)',
         catDangerOpt: '🚨 Bahaya Kritikal (Merah)',
-        hsLinkedInfo: 'Infografik Berkaitan',
-        hsLinkedQ: 'Soalan Kuiz Berkaitan',
+        hsLinkedInfo: 'Nota Bergambar Berkaitan',
         hsCoords: 'Koordinat Dunia 3D (X, Y, Z)',
         hsPick: '🎯 Pilih pada Peta 3D',
         hsSummary: 'Ringkasan Lapangan',
         hsSummaryPh: 'Penerangan ringkas yang dipaparkan apabila murid klik penanda 3D ini...',
-        hsSave: 'Simpan Hotspot 3D',
-        clear: 'Kosongkan',
-        hsListTitle: 'Penanda Aktif dalam Adegan 3D',
-        hsListHint: 'Klik Edit untuk ubah kedudukan atau kandungan berkaitan',
-        infoFormHeading: 'Cipta / Edit Infografik',
-        infoTitle: 'Tajuk Infografik',
+        hsSave: 'Simpan Penanda',
+        
+        
+        infoFormHeading: 'Tambah / Edit Nota Bergambar',
+        infoTitle: 'Tajuk Nota',
         infoTitlePh: 'cth: Bagaimana Akar Pokok Memegang Tanah',
         infoTag: 'Tag Topik',
         infoTagPh: 'cth: Amaran Awal',
@@ -1167,8 +1212,7 @@
         infoDescPh: 'Penerangan terperinci untuk murid dan pelawat...',
         infoBullets: 'Isi Penting (satu baris, satu isi)',
         infoBulletsPh: 'Rekahan pada jalan masuk atau dinding',
-        infoSave: 'Simpan Infografik',
-        infoListTitle: 'Infografik Diterbitkan',
+        infoSave: 'Simpan Nota',
         qFormHeading: 'Tambah / Edit Soalan Kuiz',
         qText: 'Soalan',
         qTextPh: 'Tulis soalan yang sesuai dengan tahap murid...',
@@ -1178,11 +1222,10 @@
         qExp: 'Penerangan Saintifik Selepas Menjawab',
         qExpPh: 'Terangkan mengapa jawapan itu betul...',
         qSave: 'Simpan Soalan',
-        qListTitle: 'Bank Soalan',
-        setHeading: 'Ambang Misi & Fizik',
-        setBudget: 'Bajet Permulaan Misi',
+        setHeading: 'Tetapan Misi',
+        setBudget: 'Peruntukan Permulaan Misi (RM)',
         setTime: 'Tempoh Kiraan Detik Ribut (Saat)',
-        setThreshold: 'Ambang Runtuhan Kritikal (%)',
+        setThreshold: 'Ambang Gerakan Jisim (%)',
         setThresholdHint: 'Apabila Indeks Risiko mencapai nilai ini, gerakan jisim berlaku secara automatik (mod Eksplorasi).',
         setSave: 'Simpan Tetapan Simulasi',
         backupHeading: 'Sandaran, Eksport & Set Semula Data',
@@ -1192,7 +1235,6 @@
         resetAllBtn: '⚠️ Set Semula Semua Kandungan ke Asal',
         edit: 'Edit',
         del: 'Padam',
-        answer: 'Jawapan',
         pts: 'markah',
         // Label status
         riskSafe: 'SELAMAT', riskWarn: 'AMARAN', riskCrit: 'KRITIKAL',
@@ -1207,7 +1249,6 @@
         
         
         // Toast
-        
         tLangChanged: '🌐 Bahasa: Bahasa Melayu',
         tStorageFull: 'Storan pelayar penuh — imej mungkin terlalu besar. Perubahan TIDAK disimpan.',
         tInspected: 'Diperiksa: "{title}" (+150 markah)',
@@ -1216,7 +1257,6 @@
         tMissionStart: 'Misi bermula! Periksa pin 3D, jawab kuiz dan stabilkan cerun sebelum ribut tiba!',
         tNoBudget: 'Bajet tidak mencukupi!',
         tPicked: 'Koordinat 3D dipilih: ({x}, {y}, {z})',
-        tNoQuestions: 'Tiada soalan kuiz untuk tahap ini. Tambah di CMS Guru!',
         tNeedTitle: 'Sila masukkan tajuk.',
         tHsSaved: 'Hotspot 3D disimpan & dikemas kini dalam adegan!',
         tHsDeleted: 'Hotspot 3D dipadam.',
@@ -1239,6 +1279,44 @@
         cDelete: 'Padam "{title}"? Tindakan ini tidak boleh dibatalkan.',
         cResetAll: 'Set semula SEMUA kandungan ke asal? Semua hotspot, infografik dan soalan yang anda tambah akan hilang. Eksport sandaran dahulu jika perlu.',
         cImport: 'Import akan MENGGANTIKAN semua kandungan semasa. Teruskan?',
+        hubBack: '← Semua Nota', hubHint: 'Pilih satu kad untuk membaca nota penuh.', keyPoints: 'Isi Penting',
+        prevNote: '← Nota Sebelum', nextNote: 'Nota Seterusnya →', readNote: 'Baca nota →',
+        quizRetry: '↺ Cuba Lagi', quizFinish: 'Lihat Keputusan →', quizClose: 'Tutup',
+        quizSumGreat: 'Cemerlang!', quizSumGood: 'Bagus!', quizSumTry: 'Teruskan Usaha!',
+        quizSumScore: '{c} daripada {n} jawapan betul • {p} markah',
+        quizNoQs: 'Penanda ini belum mempunyai soalan. Tambah soalan melalui CMS Guru.',
+        hsQuizBtnN: '🧠 Jawab {n} Soalan Penanda Ini', hsQuizBtnNone: 'Tiada soalan untuk penanda ini',
+        cmsMenu: '← Menu CMS', items: 'item', records: 'rekod', addNew: '＋ Tambah Baharu',
+        cardHotspots: 'Penanda 3D', cardHotspotsDesc: 'Kedudukan penanda di bukit, nota berkaitan dan 5 soalan bagi setiap penanda.',
+        cardInfographics: 'Nota Bergambar', cardInfographicsDesc: 'Nota subtopik 8.1–8.5 dengan rajah, penerangan dan isi penting.',
+        cardQuestions: 'Bank Soalan', cardQuestionsDesc: 'Semua soalan kuiz dengan pilihan jawapan, jawapan betul dan penerangan.',
+        cardResults: 'Rekod & Laporan Misi', cardResultsDesc: 'Keputusan setiap kumpulan. Eksport ke CSV atau laporan PDF.',
+        cardSettings: 'Tetapan Misi', cardSettingsDesc: 'Peruntukan, tempoh kiraan detik dan ambang gerakan jisim.',
+        cardBackup: 'Sandaran Data', cardBackupDesc: 'Eksport, import atau set semula semua kandungan.',
+        hsLinkedQs: 'Soalan Kuiz Penanda Ini (maks. 5)',
+        hsLinkedQsHint: 'Setiap soalan hanya boleh digunakan oleh satu penanda. Soalan yang sudah digunakan penanda lain dikelabukan.',
+        usedBy: 'Digunakan: {name}', notUsed: 'Belum digunakan', linkedNote: 'Nota', linkedQs: 'Soalan',
+        tMaxQ: 'Maksimum 5 soalan bagi setiap penanda.',
+        correctAns: 'Jawapan betul', explanationLbl: 'Penerangan',
+        reportInfoHeading: 'Maklumat Laporan', repSchool: 'Nama Sekolah', repClass: 'Kelas', repClassPh: 'cth: 4 Bestari',
+        repTeacher: 'Nama Guru', repFrom: 'Dari', repTo: 'Hingga',
+        resultsPdf: '📄 Jana Laporan PDF',
+        resultsPdfHint: 'Laporan dibuka dalam tetingkap cetak. Pilih "Simpan sebagai PDF" (Save as PDF) sebagai pencetak.',
+        repTitle: 'LAPORAN PRESTASI MISI DISASTHINK',
+        repSubtitle: 'Geografi Tingkatan 4 • Bab 8: Proses dan Kesan Gerakan Jisim',
+        repPeriod: 'Tempoh', repAll: 'Semua rekod', repGenerated: 'Dijana pada',
+        repSummary: 'A. Ringkasan Prestasi', repTotal: 'Jumlah misi', repSuccessRate: 'Kadar kejayaan',
+        repAvgScore: 'Purata skor', repAvgRisk: 'Purata risiko sebelum ribut', repAvgQuiz: 'Purata kuiz betul', repGoalAll: 'Capai 3/3 objektif',
+        repMeasures: 'B. Langkah 8.5 yang Dipilih', repMeasuresNote: 'Bilangan misi yang memilih setiap langkah (daripada {n} misi).',
+        repScenarios: 'C. Prestasi Mengikut Senario', repMissions: 'Misi', repSuccess: 'Berjaya',
+        repDetail: 'D. Rekod Terperinci', repNo: 'Bil.', repObj: 'Objektif',
+        repNotesHead: 'E. Nota untuk Guru',
+        repNote1: 'Indeks Risiko, kos RM dan kekuatan setiap langkah ialah model permainan untuk pembelajaran, bukan data sebenar.',
+        repNote2: 'Objektif: (1) periksa 4 penanda 3D, (2) jawab 3 soalan penanda dengan betul, (3) turunkan Indeks Risiko ke ≤ 35% sebelum ribut.',
+        repNote3: 'Misi "Berjaya" bermaksud Indeks Risiko kekal di bawah ambang gerakan jisim ({t}%) semasa ujian hujan lebat.',
+        repPrepared: 'Disediakan oleh', repChecked: 'Disemak oleh', repName: 'Nama', repDateLbl: 'Tarikh',
+        tNoResults: 'Tiada rekod untuk dilaporkan.',
+        tPopupBlocked: 'Tetingkap cetak disekat. Benarkan pop-up untuk halaman ini dan cuba lagi.',
         groupLabel: 'Nama Kumpulan / Murid',
         groupPh: 'cth: 4 Bestari – Kumpulan 3',
         scenarioLabel: 'Senario Kawasan',
@@ -1248,7 +1326,6 @@
         resultsHeading: 'Rekod Keputusan Misi',
         resultsExport: '⬇️ Eksport CSV (Excel)',
         resultsClear: 'Kosongkan Rekod',
-        resultsDesc: 'Setiap misi yang tamat direkodkan dalam pelayar ini. Eksport ke CSV untuk dibuka dalam Excel atau Google Sheets.',
         resultsEmpty: 'Belum ada rekod misi.',
         colDate: 'Tarikh', colGroup: 'Kumpulan', colScenario: 'Senario', colMeasures: 'Langkah Dipilih',
         colRisk: 'Risiko (Sebelum → Ribut)', colQuiz: 'Kuiz Betul', colScore: 'Skor', colResult: 'Keputusan', colObjectives: 'Objektif Tercapai',
@@ -1299,17 +1376,14 @@
         
         
         
-        
         pickerBanner: 'Click anywhere on the 3D hillside terrain to set Hotspot Coordinates',
         cancel: 'Cancel',
         lab3d: '3D Lab',
-        
         modeExplore: 'Sandbox 3D',
         modeMission: 'Mission',
         btnCms: 'Teacher CMS',
         showPanel: 'Controls',
         collapsePanel: 'Collapse panel',
-        
         
         
         slice3d: '3D Slice',
@@ -1323,11 +1397,9 @@
         close: 'Close',
         closeWindow: 'Close Window',
         keyIndicators: 'Key Field Indicators & Action Steps',
-        hsQuizBtn: '🧠 Take Linked Field Quiz',
-        hsQuizBtnMission: '🧠 Take Linked Field Quiz (+{p} pts)',
+        
         hubTitle: '📚 Visual Notes Chapter 8: Mass Movement',
         hubSub: 'Aligned with the Form 4 Geography textbook (p. 102–113) • managed via the Teacher CMS',
-        hubAdd: '+ Add Infographic in CMS',
         quizLoading: 'Loading question...',
         quizScore: 'Quiz Score:',
         quizNext: 'Next Question →',
@@ -1349,14 +1421,9 @@
         objDone: '✔',
         objNotDone: '✖',
         cmsTitle: 'DISASTHINK — Content Manager',
-        cmsAutosave: 'Auto-Saved (This Browser)',
-        cmsDesc: 'Create and manage 3D Hotspots, Visual Notes and Quiz Questions for Form 4 Geography Chapter 8',
+        cmsDesc: 'Choose a card to manage Form 4 Geography Chapter 8 content',
         cmsBack: '✕ Back to 3D Simulation',
         cmsLangNotice: 'You are editing the ENGLISH version. Titles, descriptions, bullet points, questions and answer options are saved for English only. Press BM on the left to edit the Malay version.',
-        tabHotspots: '📍 3D Hotspots & Pins',
-        tabInfographics: '🖼️ Infographics & Media',
-        tabQuestions: '❓ Questions & Quiz Bank',
-        tabSettings: '⚙️ Settings & Data Backup',
         
         
         
@@ -1364,27 +1431,28 @@
         
         
         
-        hsFormHeading: 'Add / Edit 3D Hotspot Marker',
-        hsFormHeadingEdit: 'Edit 3D Hotspot Marker',
-        hsTitle: 'Hotspot Title',
+        
+        
+        
+        hsFormHeading: 'Add / Edit 3D Marker',
+        hsFormHeadingEdit: 'Edit 3D Marker',
+        hsTitle: 'Marker Title',
         hsTitlePh: 'e.g., Cracks in the Ground',
         hsCategory: 'Category / Color',
         catWarningOpt: '⚠️ Warning Sign (Amber)',
         catMitigationOpt: '🛡️ Mitigation (Emerald)',
         catGeologyOpt: '🪨 Soil & Rock Layers (Sky)',
         catDangerOpt: '🚨 Critical Hazard (Rose)',
-        hsLinkedInfo: 'Linked Infographic',
-        hsLinkedQ: 'Linked Quiz Question',
+        hsLinkedInfo: 'Linked Visual Note',
         hsCoords: '3D World Coordinates (X, Y, Z)',
         hsPick: '🎯 Pick on 3D Map',
         hsSummary: 'Short Field Summary',
         hsSummaryPh: 'Brief description shown when a student clicks this 3D marker...',
-        hsSave: 'Save 3D Hotspot',
-        clear: 'Clear',
-        hsListTitle: 'Active 3D Scene Markers',
-        hsListHint: 'Click Edit to modify position or linked content',
-        infoFormHeading: 'Create / Edit Infographic',
-        infoTitle: 'Infographic Title',
+        hsSave: 'Save Marker',
+        
+        
+        infoFormHeading: 'Add / Edit Visual Note',
+        infoTitle: 'Note Title',
         infoTitlePh: 'e.g., How Tree Roots Hold Dirt',
         infoTag: 'Topic Tag',
         infoTagPh: 'e.g., Early Warning',
@@ -1401,8 +1469,7 @@
         infoDescPh: 'Detailed explanation for students and visitors...',
         infoBullets: 'Key Bullet Points (one per line)',
         infoBulletsPh: 'Cracks appearing on driveways or walls',
-        infoSave: 'Save Infographic',
-        infoListTitle: 'Published Infographics',
+        infoSave: 'Save Note',
         qFormHeading: 'Add / Edit Quiz Question',
         qText: 'Question Prompt',
         qTextPh: 'Write a question suitable for the chosen student level...',
@@ -1412,11 +1479,10 @@
         qExp: 'Post-Answer Scientific Explanation',
         qExpPh: 'Explain why the correct answer is right...',
         qSave: 'Save Question',
-        qListTitle: 'Question Bank',
-        setHeading: 'Mission & Physics Thresholds',
-        setBudget: 'Mission Starting Budget',
+        setHeading: 'Mission Settings',
+        setBudget: 'Mission Starting Allocation (RM)',
         setTime: 'Storm Countdown Duration (Seconds)',
-        setThreshold: 'Critical Landslide Collapse Threshold (%)',
+        setThreshold: 'Mass Movement Threshold (%)',
         setThresholdHint: 'When the Risk Index reaches this value, mass movement happens automatically (Sandbox mode).',
         setSave: 'Save Simulation Settings',
         backupHeading: 'Database Backup, Export & Reset',
@@ -1426,7 +1492,6 @@
         resetAllBtn: '⚠️ Reset All Content to Factory Defaults',
         edit: 'Edit',
         del: 'Delete',
-        answer: 'Answer',
         pts: 'pts',
         riskSafe: 'SAFE', riskWarn: 'WARNING', riskCrit: 'CRITICAL',
         rainUnit: 'mm/hr',
@@ -1434,7 +1499,6 @@
         defaultTag: 'Geo-Guide',
         defaultSummary: 'Field inspection marker on the slope.',
         defaultBullet: 'Monitor slope conditions regularly during heavy rain.',
-        
         
         
         
@@ -1447,7 +1511,6 @@
         tMissionStart: 'Mission started! Inspect 3D pins, answer quizzes, and stabilize the slope before the storm!',
         tNoBudget: 'Insufficient mitigation budget!',
         tPicked: 'Picked 3D coordinates: ({x}, {y}, {z})',
-        tNoQuestions: 'No quiz questions for this level. Add some in the Teacher CMS!',
         tNeedTitle: 'Please enter a title.',
         tHsSaved: '3D Hotspot saved & updated in scene!',
         tHsDeleted: '3D Hotspot deleted.',
@@ -1470,6 +1533,44 @@
         cDelete: 'Delete "{title}"? This cannot be undone.',
         cResetAll: 'Reset ALL content to defaults? Every hotspot, infographic and question you added will be lost. Export a backup first if needed.',
         cImport: 'Importing will REPLACE all current content. Continue?',
+        hubBack: '← All Notes', hubHint: 'Choose a card to read the full note.', keyPoints: 'Key Points',
+        prevNote: '← Previous Note', nextNote: 'Next Note →', readNote: 'Read note →',
+        quizRetry: '↺ Try Again', quizFinish: 'See Results →', quizClose: 'Close',
+        quizSumGreat: 'Excellent!', quizSumGood: 'Good job!', quizSumTry: 'Keep Trying!',
+        quizSumScore: '{c} of {n} correct • {p} points',
+        quizNoQs: 'This marker has no questions yet. Add questions in the Teacher CMS.',
+        hsQuizBtnN: '🧠 Answer This Marker\'s {n} Questions', hsQuizBtnNone: 'No questions for this marker',
+        cmsMenu: '← CMS Menu', items: 'items', records: 'records', addNew: '＋ Add New',
+        cardHotspots: '3D Markers', cardHotspotsDesc: 'Marker positions on the hill, linked note and 5 questions per marker.',
+        cardInfographics: 'Visual Notes', cardInfographicsDesc: 'Notes for subtopics 8.1–8.5 with diagrams, descriptions and key points.',
+        cardQuestions: 'Question Bank', cardQuestionsDesc: 'All quiz questions with options, correct answer and explanation.',
+        cardResults: 'Mission Records & Reports', cardResultsDesc: 'Results for each group. Export to CSV or a PDF report.',
+        cardSettings: 'Mission Settings', cardSettingsDesc: 'Allocation, countdown time and mass movement threshold.',
+        cardBackup: 'Data Backup', cardBackupDesc: 'Export, import or reset all content.',
+        hsLinkedQs: 'Quiz Questions for This Marker (max 5)',
+        hsLinkedQsHint: 'Each question can only be used by one marker. Questions already used by another marker are greyed out.',
+        usedBy: 'Used by: {name}', notUsed: 'Not used yet', linkedNote: 'Note', linkedQs: 'Questions',
+        tMaxQ: 'A marker can have at most 5 questions.',
+        correctAns: 'Correct answer', explanationLbl: 'Explanation',
+        reportInfoHeading: 'Report Details', repSchool: 'School Name', repClass: 'Class', repClassPh: 'e.g., 4 Bestari',
+        repTeacher: 'Teacher Name', repFrom: 'From', repTo: 'To',
+        resultsPdf: '📄 Generate PDF Report',
+        resultsPdfHint: 'The report opens in a print window. Choose "Save as PDF" as the printer.',
+        repTitle: 'DISASTHINK MISSION PERFORMANCE REPORT',
+        repSubtitle: 'Form 4 Geography • Chapter 8: Processes and Effects of Mass Movement',
+        repPeriod: 'Period', repAll: 'All records', repGenerated: 'Generated on',
+        repSummary: 'A. Performance Summary', repTotal: 'Total missions', repSuccessRate: 'Success rate',
+        repAvgScore: 'Average score', repAvgRisk: 'Average risk before storm', repAvgQuiz: 'Average correct quizzes', repGoalAll: 'Met all 3 objectives',
+        repMeasures: 'B. Measures (8.5) Chosen', repMeasuresNote: 'Number of missions that chose each measure (out of {n} missions).',
+        repScenarios: 'C. Performance by Scenario', repMissions: 'Missions', repSuccess: 'Success',
+        repDetail: 'D. Detailed Records', repNo: 'No.', repObj: 'Objectives',
+        repNotesHead: 'E. Notes for Teachers',
+        repNote1: 'The Risk Index, RM costs and the strength of each measure are a game model for learning, not real data.',
+        repNote2: 'Objectives: (1) inspect 4 3D markers, (2) answer 3 marker questions correctly, (3) reduce the Risk Index to ≤ 35% before the storm.',
+        repNote3: 'A "Success" mission means the Risk Index stayed below the mass movement threshold ({t}%) during the heavy rain test.',
+        repPrepared: 'Prepared by', repChecked: 'Checked by', repName: 'Name', repDateLbl: 'Date',
+        tNoResults: 'There are no records to report.',
+        tPopupBlocked: 'The print window was blocked. Allow pop-ups for this page and try again.',
         groupLabel: 'Group / Student Name',
         groupPh: 'e.g., 4 Bestari – Group 3',
         scenarioLabel: 'Area Scenario',
@@ -1479,7 +1580,6 @@
         resultsHeading: 'Mission Results Log',
         resultsExport: '⬇️ Export CSV (Excel)',
         resultsClear: 'Clear Log',
-        resultsDesc: 'Every finished mission is logged in this browser. Export to CSV to open in Excel or Google Sheets.',
         resultsEmpty: 'No mission results yet.',
         colDate: 'Date', colGroup: 'Group', colScenario: 'Scenario', colMeasures: 'Measures Chosen',
         colRisk: 'Risk (Before → Storm)', colQuiz: 'Quizzes Correct', colScore: 'Score', colResult: 'Result', colObjectives: 'Objectives Met',
@@ -1522,7 +1622,6 @@
           brandSubtitle: 'Geografi Tingkatan 4 • Bab 8 Proses dan Kesan Gerakan Jisim',
           riskTitle: 'Indeks Risiko Gerakan Jisim',
           btnInfographics: 'Nota Bergambar',
-          btnQuiz: 'Kuiz Bab 8',
           controlsHeading: 'Faktor Gerakan Jisim (8.2)',
           btnReset: 'Set Semula Cerun',
           sliderRain: 'Hujan Lebat (faktor fizikal)',
@@ -1560,7 +1659,7 @@
           critTitle: 'GERAKAN JISIM BERLAKU!',
           critDesc: 'Hujan lebat, struktur tanah longgar dan kurang litupan tumbuhan menyebabkan bahan cerun ditarik graviti ke bawah dengan cepat!',
           obj1: 'Periksa Penanda 3D ({n}/{m})',
-          obj2: 'Jawab Kuiz Bab 8 dengan Betul ({n}/{m})',
+          obj2: 'Jawab Soalan Penanda dengan Betul ({n}/{m})',
           obj3: 'Turunkan Indeks Risiko ke ≤ 35% sebelum ribut'
         }
       },
@@ -1569,7 +1668,6 @@
           brandSubtitle: 'Form 4 Geography • Chapter 8 Processes and Effects of Mass Movement',
           riskTitle: 'Mass Movement Risk Index',
           btnInfographics: 'Visual Notes',
-          btnQuiz: 'Chapter 8 Quiz',
           controlsHeading: 'Mass Movement Factors (8.2)',
           btnReset: 'Reset Slope',
           sliderRain: 'Heavy Rain (physical factor)',
@@ -1607,7 +1705,7 @@
           critTitle: 'MASS MOVEMENT IN PROGRESS!',
           critDesc: 'Heavy rain, loose soil structure and little vegetation cover let gravity pull slope material down quickly!',
           obj1: 'Inspect 3D Markers ({n}/{m})',
-          obj2: 'Answer Chapter 8 Quizzes Correctly ({n}/{m})',
+          obj2: 'Answer Marker Questions Correctly ({n}/{m})',
           obj3: 'Reduce Risk Index to ≤ 35% before the storm'
         }
       }
@@ -1623,7 +1721,7 @@
         missionBudget: 10000,
         missionTime: 90,
         collapseThreshold: 78,
-        dataVersion: 5
+        dataVersion: 6
       },
       infographics: [
         // --- INFOGRAFIK SEKOLAH MENENGAH (GEOGRAFI T4 BAB 8, BUKU TEKS m/s 102–113) ---
@@ -2119,55 +2217,282 @@
             ],
             explanation: 'Penguatkuasaan dilaksanakan melalui Laporan EIA, Akta Kualiti Alam Sekeliling 1974 (pindaan 2012) dan Akta Pemuliharaan Tanah 1960 (Akta 385). Pesalah boleh didenda RM5,000 atau dipenjara sehingga 6 bulan (m/s 111).'
           }
+        },
+        // --- SOALAN TAMBAHAN (v6) supaya setiap penanda ada 5 soalan berbeza ---
+        {
+          id: 'q-sec-20', level: 'secondary', correctIndex: 0, points: 200,
+          question: 'Soil creep easily occurs in areas with which climate, when there is water in the soil from rain?',
+          options: ['Humid tropical', 'Hot desert', 'Polar', 'Cool temperate'],
+          explanation: 'Soil creep easily occurs in humid tropical areas when rain leaves water in the soil (p. 108).',
+          ms: {
+            question: 'Kesotan tanih mudah berlaku di kawasan beriklim apakah apabila terdapat air di dalam tanah akibat hujan?',
+            options: ['Tropika lembap', 'Gurun panas', 'Kutub', 'Sederhana sejuk'],
+            explanation: 'Kesotan tanih mudah berlaku di kawasan beriklim tropika lembap apabila terdapat air di dalam tanah akibat hujan (m/s 108).'
+          }
+        },
+        {
+          id: 'q-sec-21', level: 'secondary', correctIndex: 1, points: 200,
+          question: 'What is regolith?',
+          options: [
+            'Unweathered bedrock deep underground',
+            'Weathered material such as soil, rock and mud',
+            'A layer of groundwater',
+            'The vegetation covering a slope'
+          ],
+          explanation: 'Regolith is material that has undergone weathering, such as soil, rock and mud. In the humid tropics it can be more than 30 metres thick (p. 105).',
+          ms: {
+            question: 'Apakah yang dimaksudkan dengan regolit?',
+            options: [
+              'Batuan dasar yang belum terluluhawa jauh di bawah tanah',
+              'Bahan yang telah mengalami luluh hawa seperti tanih, batuan dan lumpur',
+              'Lapisan air bawah tanah',
+              'Tumbuh-tumbuhan yang menutupi cerun'
+            ],
+            explanation: 'Regolit ialah bahan yang telah mengalami luluh hawa seperti tanih, batuan dan lumpur. Di kawasan tropika lembap, lapisannya boleh melebihi 30 meter (m/s 105).'
+          }
+        },
+        {
+          id: 'q-sec-22', level: 'secondary', correctIndex: 2, points: 250,
+          question: 'How do earthquakes and volcanic eruptions influence mass movement?',
+          options: [
+            'They add more vegetation cover to slopes',
+            'They reduce rainfall in hilly areas',
+            'Their strong vibrations make the soil on slopes loose and unstable',
+            'They make slopes gentler'
+          ],
+          explanation: 'Earthquakes and volcanic eruptions produce strong vibrations. The soil structure on slopes becomes loose and unstable, causing landslides (p. 107).',
+          ms: {
+            question: 'Bagaimanakah gempa bumi dan letusan gunung berapi mempengaruhi gerakan jisim?',
+            options: [
+              'Menambah litupan tumbuhan di cerun',
+              'Mengurangkan hujan di kawasan berbukit',
+              'Gegaran kuat menjadikan struktur tanah di cerun longgar dan tidak stabil',
+              'Menjadikan cerun lebih landai'
+            ],
+            explanation: 'Gempa bumi dan letusan gunung berapi menghasilkan gegaran yang kuat. Struktur tanah di cerun menjadi longgar, tidak stabil dan menyebabkan tanah runtuh (m/s 107).'
+          }
+        },
+        {
+          id: 'q-sec-23', level: 'secondary', correctIndex: 3, points: 200,
+          question: 'What is the effect of logging on the soil structure of a slope?',
+          options: [
+            'The soil becomes harder and more stable',
+            'The soil becomes frozen',
+            'The slope becomes gentler',
+            'The soil structure becomes looser and unstable'
+          ],
+          explanation: 'Logging makes the soil structure looser and unstable. Heavy rain then encourages landslides and mud floods (p. 106).',
+          ms: {
+            question: 'Apakah kesan aktiviti pembalakan terhadap struktur tanah di cerun?',
+            options: [
+              'Tanah menjadi lebih keras dan stabil',
+              'Tanah menjadi beku',
+              'Cerun menjadi lebih landai',
+              'Struktur tanah menjadi semakin longgar dan tidak stabil'
+            ],
+            explanation: 'Aktiviti pembalakan mengakibatkan struktur tanah menjadi semakin longgar dan tidak stabil. Hujan lebat kemudian menggalakkan tanah runtuh dan banjir lumpur (m/s 106).'
+          }
+        },
+        {
+          id: 'q-sec-24', level: 'secondary', correctIndex: 0, points: 250,
+          question: 'Why does clearing forest on hill slopes for agriculture encourage mudflows and landslides?',
+          options: [
+            'Tree roots can no longer grip the soil',
+            'The soil becomes covered with more plants',
+            'Rainwater cannot reach the ground',
+            'The slope becomes flat'
+          ],
+          explanation: 'Clearing forest on hill slopes for farming means tree roots can no longer grip the soil, encouraging mudflows and landslides (p. 107).',
+          ms: {
+            question: 'Mengapakah penebangan hutan di lereng bukit untuk aktiviti pertanian menggalakkan aliran lumpur dan tanah runtuh?',
+            options: [
+              'Akar pokok tidak dapat mencengkam tanah',
+              'Tanah dilitupi lebih banyak tumbuhan',
+              'Air hujan tidak dapat sampai ke tanah',
+              'Cerun menjadi rata'
+            ],
+            explanation: 'Penebangan hutan di lereng bukit untuk pertanian menyebabkan akar pokok tidak dapat mencengkam tanah, lalu menggalakkan aliran lumpur dan tanah runtuh (m/s 107).'
+          }
+        },
+        {
+          id: 'q-sec-25', level: 'secondary', correctIndex: 1, points: 200,
+          question: 'Which animal is mentioned in the textbook as affected by the extinction of flora and fauna due to landslides?',
+          options: ['Polar bear', 'Sumatran rhinoceros', 'Camel', 'Penguin'],
+          explanation: 'Animals affected include the Sumatran rhinoceros, tapir and elephant; plants include pitcher plants, Rafflesia and senduduk (p. 110).',
+          ms: {
+            question: 'Haiwan manakah dinyatakan dalam buku teks sebagai terjejas akibat kepupusan flora dan fauna kesan tanah runtuh?',
+            options: ['Beruang kutub', 'Badak Sumatera', 'Unta', 'Penguin'],
+            explanation: 'Haiwan yang terjejas termasuk badak Sumatera, tapir dan gajah; tumbuhan pula seperti periuk kera, Rafflesia dan senduduk (m/s 110).'
+          }
+        },
+        {
+          id: 'q-sec-26', level: 'secondary', correctIndex: 2, points: 250,
+          question: 'Fertile farmland at the foot of Mount Mayon (Philippines) became a muddy area after a mudflow in January 2018. This is an example of…',
+          options: ['Traffic congestion', 'Loss of life', 'Landscape change', 'Air pollution'],
+          explanation: 'The original landscape (forest and farmland) changed into a new landscape after the mudflow — landscape change (p. 110).',
+          ms: {
+            question: 'Kawasan pertanian yang subur di kaki Gunung Mayon (Filipina) bertukar menjadi kawasan berlumpur selepas aliran lumpur pada Januari 2018. Ini ialah contoh…',
+            options: ['Kesesakan lalu lintas', 'Mengorbankan nyawa', 'Perubahan landskap', 'Pencemaran udara'],
+            explanation: 'Landskap asal (hutan dan kawasan pertanian) berubah menjadi landskap baharu selepas aliran lumpur — perubahan landskap (m/s 110).'
+          }
+        },
+        {
+          id: 'q-sec-27', level: 'secondary', correctIndex: 3, points: 200,
+          question: 'The landslide at Genting Highlands (April 2018) buried an area under piles of soil and mud. Which environmental effect does this show?',
+          options: ['Traffic congestion', 'Destruction of crops', 'Disruption of mining', 'Destruction of flora and fauna habitats'],
+          explanation: 'Piles of soil and mud from a landslide destroy the habitats of flora and fauna, e.g. Genting Highlands, April 2018 (p. 110).',
+          ms: {
+            question: 'Tanah runtuh di Genting Highlands (April 2018) menimbus kawasan dengan timbunan tanah dan lumpur. Kesan alam sekitar manakah yang ditunjukkan?',
+            options: ['Kesesakan lalu lintas', 'Kemusnahan tanaman', 'Aktiviti perlombongan terjejas', 'Kemusnahan habitat flora dan fauna'],
+            explanation: 'Timbunan tanah dan lumpur akibat tanah runtuh memusnahkan habitat flora dan fauna, contohnya di Genting Highlands, April 2018 (m/s 110).'
+          }
+        },
+        {
+          id: 'q-sec-28', level: 'secondary', correctIndex: 0, points: 200,
+          question: 'A mudflow in Hanoi (Vietnam) in August 2017 killed 26 people and injured 27. This effect is classified as…',
+          options: ['Effect on humans – loss of life', 'Effect on the environment – landscape change', 'Effect on the environment – water pollution', 'Effect on humans – traffic congestion'],
+          explanation: 'Mudflows and landslides can kill victims who are buried — an effect on humans (p. 109).',
+          ms: {
+            question: 'Aliran lumpur di Hanoi (Vietnam) pada Ogos 2017 menyebabkan 26 orang terkorban dan 27 orang cedera. Kesan ini dikategorikan sebagai…',
+            options: ['Kesan kepada manusia – mengorbankan nyawa', 'Kesan kepada alam sekitar – perubahan landskap', 'Kesan kepada alam sekitar – pencemaran air', 'Kesan kepada manusia – kesesakan lalu lintas'],
+            explanation: 'Aliran lumpur dan tanah runtuh boleh mengorbankan nyawa apabila mangsa tertimbus — kesan kepada manusia (m/s 109).'
+          }
+        },
+        {
+          id: 'q-sec-29', level: 'secondary', correctIndex: 1, points: 200,
+          question: 'In Sigi district, Central Sulawesi (Indonesia), in October 2018, farmland was ruined and farmers suffered losses. Which effect is this?',
+          options: ['Water pollution', 'Destruction of crops', 'Extinction of flora', 'Landscape change'],
+          explanation: 'Areas hit by mudflows and landslides suffer destruction of crops, and farmers bear the losses — Sigi, October 2018 (p. 109).',
+          ms: {
+            question: 'Di daerah Sigi, Sulawesi Tengah (Indonesia) pada Oktober 2018, kawasan pertanian musnah dan petani menanggung kerugian. Apakah kesan ini?',
+            options: ['Pencemaran air', 'Kemusnahan tanaman', 'Kepupusan flora', 'Perubahan landskap'],
+            explanation: 'Kawasan yang dilanda aliran lumpur dan tanah runtuh mengalami kemusnahan tanaman dan petani menanggung kerugian — Sigi, Oktober 2018 (m/s 109).'
+          }
+        },
+        {
+          id: 'q-sec-30', level: 'secondary', correctIndex: 2, points: 250,
+          question: 'In slope cementing, why are holes made in the cemented slope surface?',
+          options: ['So plants can grow', 'To save cement', 'To control the flow and seepage of water into the soil', 'To make a home for animals'],
+          explanation: 'The slope surface is cemented and holes are made to control the flow and seepage of water into the soil, making the slope more stable (p. 111).',
+          ms: {
+            question: 'Dalam penyimenan cerun, mengapakah permukaan cerun yang disimen dibuat lubang?',
+            options: ['Supaya tumbuhan dapat tumbuh', 'Untuk menjimatkan simen', 'Untuk mengawal aliran dan susupan air ke dalam tanah', 'Untuk dijadikan tempat tinggal haiwan'],
+            explanation: 'Permukaan cerun disimen dan dibuat lubang bagi mengawal aliran dan susupan air ke dalam tanah, menjadikan cerun lebih stabil (m/s 111).'
+          }
+        },
+        {
+          id: 'q-sec-31', level: 'secondary', correctIndex: 0, points: 200,
+          question: 'What is the main purpose of building a gabion?',
+          options: ['To stop landslides from entering the road', 'To irrigate rice fields', 'To generate electricity', 'To provide car parking'],
+          explanation: 'Gabions are built to stop landslides from entering roads, e.g. on the hill road at Bukit Setiawangsa, Kuala Lumpur (p. 111).',
+          ms: {
+            question: 'Apakah tujuan utama gabion dibina?',
+            options: ['Menghalang tanah runtuh daripada memasuki jalan', 'Mengairi sawah padi', 'Menjana tenaga elektrik', 'Menyediakan tempat letak kereta'],
+            explanation: 'Gabion dibina untuk menghalang tanah runtuh daripada memasuki jalan, contohnya di jalan berbukit Bukit Setiawangsa, Kuala Lumpur (m/s 111).'
+          }
+        },
+        {
+          id: 'q-sec-32', level: 'secondary', correctIndex: 3, points: 200,
+          question: 'Planting grass and legumes on hill slopes along the North–South Expressway is an example of which measure?',
+          options: ['Plastic mulching', 'Hill terracing', 'Awareness campaign', 'Ground-cover planting'],
+          explanation: 'Ground-cover planting grips the soil and stabilises slopes, e.g. grass and legumes along the North–South Expressway (p. 111).',
+          ms: {
+            question: 'Penanaman rumput dan kekacang di cerun bukit sekitar Lebuh Raya Utara Selatan ialah contoh langkah yang mana?',
+            options: ['Sungkupan plastik', 'Teres bukit', 'Kempen kesedaran alam sekitar', 'Tanaman tutup bumi'],
+            explanation: 'Tanaman tutup bumi mencengkam tanah dan menstabilkan cerun, contohnya rumput dan kekacang di cerun sekitar Lebuh Raya Utara Selatan (m/s 111).'
+          }
+        },
+        {
+          id: 'q-sec-33', level: 'secondary', correctIndex: 1, points: 250,
+          question: 'How does a drainage system built along the contours of each terrace reduce the risk of mass movement?',
+          options: [
+            'It adds more water into the soil',
+            'It overcomes standing water and the seepage of water into the soil',
+            'It makes the slope steeper',
+            'It replaces all vegetation on the slope'
+          ],
+          explanation: 'A drainage system along the contours overcomes standing water and seepage into the soil, e.g. the East–West Highway, Gerik–Jeli (p. 111).',
+          ms: {
+            question: 'Bagaimanakah sistem perparitan di setiap teres mengikut garis kontur mengurangkan risiko gerakan jisim?',
+            options: [
+              'Menambah air ke dalam tanah',
+              'Mengatasi masalah air bertakung dan susupan air ke dalam tanah',
+              'Menjadikan cerun lebih curam',
+              'Menggantikan semua tumbuhan di cerun'
+            ],
+            explanation: 'Sistem perparitan mengikut garis kontur mengatasi masalah air bertakung dan susupan air ke dalam tanah, contohnya Lebuh Raya Timur Barat, Gerik–Jeli (m/s 111).'
+          }
+        },
+        {
+          id: 'q-sec-34', level: 'secondary', correctIndex: 2, points: 200,
+          question: 'Through which means can an environmental awareness campaign be carried out?',
+          options: ['Building gabions', 'Cementing slopes', 'Mass media, talks and leaflets', 'Cutting slopes'],
+          explanation: 'Awareness campaigns can be run through mass media, talks and leaflets, e.g. the JKR slope-care campaign in Kota Belud, Sabah (October 2017) (p. 111).',
+          ms: {
+            question: 'Melalui cara manakah kempen kesedaran alam sekitar boleh dijalankan?',
+            options: ['Membina gabion', 'Menyimen cerun', 'Media massa, ceramah dan risalah', 'Memotong cerun'],
+            explanation: 'Kempen kesedaran boleh dijalankan melalui media massa, ceramah, risalah dan sebagainya, contohnya kempen penjagaan cerun JKR di Kota Belud, Sabah (Oktober 2017) (m/s 111).'
+          }
+        },
+        {
+          id: 'q-sec-35', level: 'secondary', correctIndex: 3, points: 250,
+          question: 'What penalty can irresponsible parties face if found guilty under the laws on mass movement?',
+          options: ['A fine of RM50', 'A verbal warning only', '10 years in prison', 'A fine of RM5,000 or up to 6 months in prison'],
+          explanation: 'Irresponsible parties can be fined RM5,000 or jailed for up to 6 months if found guilty (p. 111).',
+          ms: {
+            question: 'Apakah hukuman yang boleh dikenakan kepada pihak yang tidak bertanggungjawab jika didapati bersalah?',
+            options: ['Denda RM50', 'Amaran lisan sahaja', 'Penjara 10 tahun', 'Denda RM5,000 atau penjara sehingga 6 bulan'],
+            explanation: 'Pihak yang tidak bertanggungjawab boleh dikenakan denda RM5,000 atau penjara sehingga 6 bulan jika didapati bersalah (m/s 111).'
+          }
         }
       ],
       hotspots: [
         // --- HOTSPOT SEKOLAH MENENGAH (GEOGRAFI T4 BAB 8, IKUT BUKU TEKS) ---
         {
           id: 'hs-sec-1', level: 'secondary', category: 'warning', x: -3.5, y: 8.6, z: -2.0,
-          infographicId: 'info-sec-4', questionId: 'q-sec-2',
+          infographicId: 'info-sec-4', questionIds: ['q-sec-2', 'q-sec-3', 'q-sec-10', 'q-sec-12', 'q-sec-20'],
           title: 'Tilted Trees & Poles (Soil Creep)',
           summary: 'Trees, fences and electric poles that start to tilt are signs of soil creep — slow movement of soil downslope (8.1, 8.3).',
           ms: { title: 'Pokok & Tiang Condong (Kesotan Tanih)', summary: 'Pokok, pagar dan tiang elektrik yang mula condong ialah tanda kesotan tanih — pergerakan tanah yang perlahan menuruni cerun (8.1, 8.3).' }
         },
         {
           id: 'hs-sec-2', level: 'secondary', category: 'danger', x: -6.5, y: 10.2, z: 3.5,
-          infographicId: 'info-sec-3', questionId: 'q-sec-9',
+          infographicId: 'info-sec-3', questionIds: ['q-sec-6', 'q-sec-7', 'q-sec-9', 'q-sec-23', 'q-sec-24'],
           title: 'Cleared Slope (Logging & Agriculture)',
           summary: 'Trees on this slope were cleared for logging and farming. Without roots gripping the soil, mudflows and landslides are encouraged (8.2 human factors).',
           ms: { title: 'Cerun Diteroka (Pembalakan & Pertanian)', summary: 'Pokok di cerun ini ditebang untuk pembalakan dan pertanian. Tanpa akar yang mencengkam tanah, aliran lumpur dan tanah runtuh lebih mudah berlaku (8.2 faktor manusia).' }
         },
         {
           id: 'hs-sec-3', level: 'secondary', category: 'mitigation', x: 1.2, y: 4.8, z: 4.5,
-          infographicId: 'info-sec-7', questionId: 'q-sec-17',
+          infographicId: 'info-sec-7', questionIds: ['q-sec-17', 'q-sec-19', 'q-sec-33', 'q-sec-34', 'q-sec-35'],
           title: 'Drainage System',
           summary: 'A drainage system along the contours overcomes standing water and seepage of water into the soil (8.5).',
           ms: { title: 'Sistem Perparitan', summary: 'Sistem perparitan mengikut garis kontur mengatasi masalah air bertakung dan susupan air ke dalam tanah (8.5).' }
         },
         {
           id: 'hs-sec-4', level: 'secondary', category: 'mitigation', x: 4.5, y: 2.3, z: -1.5,
-          infographicId: 'info-sec-7', questionId: 'q-sec-18',
+          infographicId: 'info-sec-7', questionIds: ['q-sec-16', 'q-sec-18', 'q-sec-30', 'q-sec-31', 'q-sec-32'],
           title: 'Gabion',
           summary: 'Stones in PVC-coated wire mesh stop landslide material from entering the road (8.5).',
           ms: { title: 'Gabion', summary: 'Batu dalam jejaring dawai bersalut PVC menghalang bahan tanah runtuh daripada memasuki jalan (8.5).' }
         },
         {
           id: 'hs-sec-5', level: 'secondary', category: 'warning', x: 8.5, y: 1.2, z: 1.5,
-          infographicId: 'info-sec-5', questionId: 'q-sec-15',
+          infographicId: 'info-sec-5', questionIds: ['q-sec-4', 'q-sec-11', 'q-sec-15', 'q-sec-28', 'q-sec-29'],
           title: 'Village at the Foot of the Hill',
           summary: 'Lives, homes, roads and crops here would be affected first by a mudflow or landslide (8.4 effects on humans).',
           ms: { title: 'Kampung di Kaki Bukit', summary: 'Nyawa, rumah, jalan dan tanaman di sini akan terjejas dahulu jika berlaku aliran lumpur atau tanah runtuh (8.4 kesan kepada manusia).' }
         },
         {
           id: 'hs-sec-6', level: 'secondary', category: 'geology', x: -1.0, y: 3.8, z: 7.4,
-          infographicId: 'info-sec-1', questionId: 'q-sec-1',
+          infographicId: 'info-sec-1', questionIds: ['q-sec-1', 'q-sec-5', 'q-sec-8', 'q-sec-21', 'q-sec-22'],
           title: 'Regolith Layer',
           summary: 'Regolith is weathered material such as soil, rock and mud. In the humid tropics it can be more than 30 m thick — the material that moves in mass movement (8.1).',
           ms: { title: 'Lapisan Regolit', summary: 'Regolit ialah bahan yang telah mengalami luluh hawa seperti tanih, batuan dan lumpur. Di tropika lembap, lapisannya boleh melebihi 30 m — inilah bahan yang bergerak dalam gerakan jisim (8.1).' }
         },
         {
           id: 'hs-sec-7', level: 'secondary', category: 'warning', x: 6.0, y: 1.0, z: -5.5,
-          infographicId: 'info-sec-6', questionId: 'q-sec-14',
+          infographicId: 'info-sec-6', questionIds: ['q-sec-13', 'q-sec-14', 'q-sec-25', 'q-sec-26', 'q-sec-27'],
           title: 'River & Habitat (Environmental Effects)',
           summary: 'Eroded soil from the slope would make the river muddy and destroy plant and animal habitats (8.4 effects on the environment).',
           ms: { title: 'Sungai & Habitat (Kesan Alam Sekitar)', summary: 'Tanih yang terhakis dari cerun akan menjadikan air sungai keruh dan memusnahkan habitat flora dan fauna (8.4 kesan kepada alam sekitar).' }
@@ -2176,7 +2501,8 @@
     };
 
     const clone = (o) => JSON.parse(JSON.stringify(o));
-    const DATA_VERSION = 5;
+    const DATA_VERSION = 6;
+    const MAX_Q_PER_HOTSPOT = 5;
 
         // Teks asal versi terdahulu (v2: kejuruteraan, v3: Bab 8 awal). Item yang masih sama
     // dengan teks ini digantikan dengan kandungan v4 yang diselaraskan dengan buku teks.
@@ -2310,6 +2636,11 @@
           if (d.level === 'secondary' && !db[kind].some(x => x.id === d.id)) db[kind].push(clone(d));
         });
       });
+      // v6: setiap penanda ada senarai soalan sendiri (maks. 5, tidak berulang antara penanda)
+      db.hotspots.forEach(h => {
+        const def = DEFAULT_DATABASE.hotspots.find(d => d.id === h.id);
+        if (def && (!Array.isArray(h.questionIds) || h.questionIds.length <= 1)) h.questionIds = def.questionIds.slice();
+      });
       db.settings.dataVersion = DATA_VERSION;
       return db;
     }
@@ -2357,7 +2688,13 @@
         if (!Array.isArray(q.options)) q.options = ['', '', '', ''];
         q.correctIndex = Math.min(3, Math.max(0, Number(q.correctIndex) || 0));
       });
-      db.hotspots.forEach(h => { ['x', 'y', 'z'].forEach(k => { h[k] = Number(h[k]) || 0; }); });
+      db.hotspots.forEach(h => {
+        ['x', 'y', 'z'].forEach(k => { h[k] = Number(h[k]) || 0; });
+        if (!Array.isArray(h.questionIds)) h.questionIds = h.questionId ? [h.questionId] : [];
+        delete h.questionId;
+        const qIds = new Set(db.questions.map(q => q.id));
+        h.questionIds = h.questionIds.filter(id => qIds.has(id)).slice(0, MAX_Q_PER_HOTSPOT);
+      });
       return needsMigration ? migrateDatabase(db) : db;
     }
 
@@ -2521,7 +2858,7 @@
       const tx = lvlTx();
       const map = {
         'brand-subtitle': 'brandSubtitle', 'lbl-risk-title': 'riskTitle', 'lbl-mission-risk': 'riskTitle',
-        'lbl-btn-infographics': 'btnInfographics', 'lbl-btn-quiz': 'btnQuiz',
+        'lbl-btn-infographics': 'btnInfographics',
         'lbl-controls-heading': 'controlsHeading', 'lbl-btn-reset': 'btnReset',
         'lbl-slider-rain': 'sliderRain', 'lbl-rain-low': 'rainLow', 'lbl-rain-mid': 'rainMid', 'lbl-rain-high': 'rainHigh',
         'lbl-slider-sat': 'sliderSat', 'lbl-slider-veg': 'sliderVeg', 'lbl-veg-low': 'vegLow', 'lbl-veg-high': 'vegHigh',
@@ -2549,7 +2886,6 @@
       document.getElementById('slider-slope').setAttribute('aria-label', tx.sliderSlope);
       // Butang ikon (label tersembunyi di skrin kecil)
       document.getElementById('btn-open-infographics').setAttribute('aria-label', tx.btnInfographics);
-      document.getElementById('btn-open-quiz').setAttribute('aria-label', tx.btnQuiz);
       document.getElementById('btn-open-cms').setAttribute('aria-label', t('btnCms'));
       // Kedai mitigasi & senario misi (ikut tahap + bahasa)
       if (typeof renderMissionShop === 'function') renderMissionShop();
@@ -2591,17 +2927,22 @@
       updateMissionHUD();
       // Kemas kini modal yang sedang dibuka
       if (!document.getElementById('modal-backend').classList.contains('hidden')) {
-        populateBackendSelectDropdowns();
-        renderCMSLists();
-        renderResultsTable();
-        // Kosongkan borang supaya teks bahasa lama tidak tersimpan ke bahasa baharu
+        // Kembali ke senarai seksyen semasa (borang dikosongkan supaya teks bahasa lama tidak
+        // tersimpan ke dalam versi bahasa baharu)
         resetHotspotForm(); resetInfographicForm(); resetQuestionForm();
+        if (cmsCurrent === 'home') cmsGoHome(); else cmsOpen(cmsCurrent);
       }
-      if (!document.getElementById('modal-infographics-hub').classList.contains('hidden')) openInfographicHub();
+      const hub = document.getElementById('modal-infographics-hub');
+      if (!hub.classList.contains('hidden')) {
+        if (document.getElementById('hub-detail-view').classList.contains('hidden')) showHubList(); else showHubDetail(hubIndex);
+      }
       if (!document.getElementById('modal-hotspot').classList.contains('hidden') && simState.activeHotspotId) {
         onHotspotClicked(simState.activeHotspotId, { noCamera: true, noScore: true });
       }
-      if (!document.getElementById('modal-quiz').classList.contains('hidden') && !quizAnsweredCurrent) renderCurrentQuestion();
+      if (!document.getElementById('modal-quiz').classList.contains('hidden')) {
+        if (!document.getElementById('quiz-summary-view').classList.contains('hidden')) showQuizSummary();
+        else if (!quizAnsweredCurrent) renderCurrentQuestion();
+      }
       updateHeaderOffset();
       if (changed) showToast(t('tLangChanged'), 'sky');
     }
@@ -2737,17 +3078,27 @@
 
     // Fungsi ketinggian bukit y = f(x, z)
     // Dataran tinggi di kiri (x < -4), cerun curam di tengah (-4 ≤ x ≤ 5), lembah rata di kanan (x > 5)
-    function getSlopeHeight(x, z) {
+    // Ketinggian dataran atas bergantung pada gelangsar "Ketinggian Cerun" (0–100; 50 = asal 9.2)
+    function plateauHeight(slope) {
+      const sl = (slope == null) ? (typeof simState !== 'undefined' ? simState.slope : 50) : slope;
+      return 3.0 + sl * 0.124;
+    }
+    function getSlopeHeight(x, z, slope) {
+      const top = plateauHeight(slope);
       const ridgeNoise = Math.sin(z * 0.45) * 0.45 + Math.cos(x * 0.35 + z * 0.25) * 0.35;
       if (x <= -4) {
-        return 9.2 + ridgeNoise * 0.6;
+        return top + ridgeNoise * 0.6;
       } else if (x >= 5) {
         return 0.6 + Math.sin(z * 0.3) * 0.12;
       } else {
-        const t = (x + 4) / 9; // 0 at top (-4), 1 at toe (+5)
+        const t = (x + 4) / 9; // 0 di puncak (-4), 1 di kaki cerun (+5)
         const smoothT = t * t * (3 - 2 * t);
-        return 9.2 * (1 - smoothT) + 0.6 * smoothT + ridgeNoise * (1 - t * 0.7);
+        return top * (1 - smoothT) + 0.6 * smoothT + ridgeNoise * (1 - t * 0.7);
       }
+    }
+    // Beza ketinggian berbanding cerun asal (slope = 50) — untuk menggerakkan objek & penanda
+    function slopeDeltaAt(x, z) {
+      return getSlopeHeight(x, z) - getSlopeHeight(x, z, 50);
     }
 
     function buildGeologicalTerrain() {
@@ -2817,6 +3168,7 @@
       const wedgeMesh = new THREE.Mesh(wedgeGeo, wedgeMat);
       wedgeMesh.position.set(-2.5, 6.3, 0.5);
       wedgeMesh.rotation.z = -0.46;
+      wedgeMesh.userData.wedge = true;
       wedgeMesh.castShadow = true;
       wedgeMesh.receiveShadow = true;
       slidingMassGroup.add(wedgeMesh);
@@ -2840,6 +3192,7 @@
       });
       const wallMesh = new THREE.Mesh(extrudeGeo, soilWallMat);
       wallMesh.position.z = zPos;
+      wallMesh.userData.skirt = true;
       terrainGroup.add(wallMesh);
 
       // Groundwater Saturation Overlay on front cutaway (z = +7.52)
@@ -2861,6 +3214,7 @@
         });
         waterTableMesh = new THREE.Mesh(waterGeo, waterMat);
         waterTableMesh.position.z = zPos + 0.04;
+        waterTableMesh.userData.skirt = true;
         terrainGroup.add(waterTableMesh);
       }
     }
@@ -2905,6 +3259,7 @@
         for (let z = -6.5; z <= 6.5; z += 0.5) {
           const seg = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.1, 0.52), channelMat);
           seg.position.set(x, getSlopeHeight(x, z) + 0.06, z);
+          seg.userData.contour = { x, z, dy: 0.06 };
           drainageGroup.add(seg);
         }
       });
@@ -3015,6 +3370,7 @@
         arm.position.y = 2.05;
         pole.add(post, arm);
         pole.position.set(x, getSlopeHeight(x, z) - 0.05, z);
+        pole.userData.ground = { x, z, dy: -0.05 };
         scene.add(pole);
         crackMeshes.push(pole);
       });
@@ -3022,6 +3378,7 @@
         const x = -0.6;
         const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.6, 0.08), fenceMat);
         post.position.set(x, getSlopeHeight(x, z) + 0.28, z);
+        post.userData.ground = { x, z, dy: 0.28 };
         post.castShadow = true;
         scene.add(post);
         crackMeshes.push(post);
@@ -3078,6 +3435,8 @@
       warning:    { hex: 0xf59e0b, pin: 'bg-amber-400 border-amber-200 text-slate-950', dot: 'bg-amber-400',  icon: '⚠️', badge: 'bg-amber-500 text-slate-950', key: 'catWarning' }
     };
     const catStyle = (c) => CATEGORY_STYLE[c] || CATEGORY_STYLE.warning;
+    // Ketinggian penanda mengikut bentuk bukit semasa (koordinat CMS disimpan pada ketinggian cerun asal)
+    const hsY = (hs) => hs.y + slopeDeltaAt(hs.x, hs.z);
 
     function rebuild3DHotspotMarkers() {
       hotspotMeshes.forEach(m => { scene.remove(m); m.geometry.dispose(); m.material.dispose(); });
@@ -3092,7 +3451,8 @@
           new THREE.SphereGeometry(0.28, 16, 16),
           new THREE.MeshBasicMaterial({ color: st.hex })
         );
-        beacon.position.set(hs.x, hs.y, hs.z);
+        beacon.position.set(hs.x, hsY(hs), hs.z);
+        beacon.userData.hs = hs;
         beacon.visible = simState.showHotspots;
         scene.add(beacon);
         hotspotMeshes.push(beacon);
@@ -3124,7 +3484,7 @@
       getLevelHotspots().forEach(hs => {
         const pinEl = document.getElementById(`pin-${hs.id}`);
         if (!pinEl) return;
-        _projVec.set(hs.x, hs.y + 0.35, hs.z).project(camera);
+        _projVec.set(hs.x, hsY(hs) + 0.35, hs.z).project(camera);
         if (_projVec.z > 1) { pinEl.style.display = 'none'; return; } // di belakang kamera
         pinEl.style.display = 'flex';
         pinEl.style.left = `${(_projVec.x * 0.5 + 0.5) * window.innerWidth}px`;
@@ -3143,8 +3503,8 @@
       simState.activeHotspotId = hotspotId;
 
       if (!opts.noCamera) {
-        cameraLookAtTarget.set(hs.x, hs.y, hs.z);
-        cameraTargetPos = new THREE.Vector3(hs.x + 7.5, hs.y + 5.5, hs.z + 8.5);
+        cameraLookAtTarget.set(hs.x, hsY(hs), hs.z);
+        cameraTargetPos = new THREE.Vector3(hs.x + 7.5, hsY(hs) + 5.5, hs.z + 8.5);
       }
 
       // Kemajuan misi
@@ -3176,25 +3536,60 @@
         bulletsUl.appendChild(li);
       });
 
-      // Butang kuiz berkaitan (tunjuk markah sebenar soalan itu)
-      const q = appDB.questions.find(x => x.id === hs.questionId);
-      const pts = q ? (Number(q.points) || 250) : 250;
-      setText('hs-modal-quiz-label', simState.mode === 'mission' ? t('hsQuizBtnMission', { p: pts }) : t('hsQuizBtn'));
+      // Butang kuiz penanda (bilangan soalan sebenar penanda ini)
+      const nQ = hotspotQuestions(hs).length;
+      const qBtn = document.getElementById('hs-modal-quiz-btn');
+      qBtn.disabled = nQ === 0;
+      qBtn.classList.toggle('opacity-50', nQ === 0);
+      setText('hs-modal-quiz-label', nQ ? t('hsQuizBtnN', { n: nQ }) : t('hsQuizBtnNone'));
 
       document.getElementById('modal-hotspot').classList.remove('hidden');
     }
 
     function launchHotspotQuiz() {
-      const hs = appDB.hotspots.find(h => h.id === simState.activeHotspotId);
+      const id = simState.activeHotspotId;
       closeModal('modal-hotspot');
-      const levelQuestions = getLevelQuestions();
-      const qIdx = hs && hs.questionId ? levelQuestions.findIndex(q => q.id === hs.questionId) : -1;
-      openQuizModal(qIdx >= 0 ? qIdx : 0);
+      openHotspotQuiz(id);
     }
 
     // =========================================================================
     // 5. FIZIK SIMULASI, TANDA AMARAN AWAL & RUNTUHAN
     // =========================================================================
+
+    // Ubah bentuk bukit 3D mengikut gelangsar "Ketinggian Cerun"
+    function applySlopeGeometry() {
+      if (!terrainGroup) return;
+      const terrain = terrainGroup.getObjectByName('MainTerrain');
+      if (terrain) {
+        const pos = terrain.geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) pos.setY(i, getSlopeHeight(pos.getX(i), pos.getZ(i)));
+        pos.needsUpdate = true;
+        terrain.geometry.computeVertexNormals();
+        terrain.geometry.computeBoundingSphere();
+      }
+      // Keratan rentas hadapan & belakang (termasuk lapisan air dalam tanah)
+      terrainGroup.children.filter(c => c.userData.skirt).forEach(c => {
+        terrainGroup.remove(c); c.geometry.dispose(); c.material.dispose();
+      });
+      buildGeologicalCutawaySkirt(7.5);
+      buildGeologicalCutawaySkirt(-7.5);
+      // Pokok, tiang & pagar, parit kontur
+      treesList.forEach(tr => {
+        tr.origPos.y = getSlopeHeight(tr.origPos.x, tr.origPos.z) - 0.1;
+        if (!simState.isSliding) tr.mesh.position.y = tr.origPos.y;
+      });
+      crackMeshes.forEach(m => { const g = m.userData.ground; if (g) m.position.y = getSlopeHeight(g.x, g.z) + g.dy; });
+      if (drainageGroup) drainageGroup.children.forEach(m => { const c = m.userData.contour; if (c) m.position.y = getSlopeHeight(c.x, c.z) + c.dy; });
+      // Blok tanah yang boleh menggelongsor: ikut ketinggian & kecuraman baharu
+      if (slidingMassGroup) slidingMassGroup.children.forEach(w => {
+        if (!w.userData.wedge) return;
+        w.position.y = 6.3 + slopeDeltaAt(-2.5, 0.5);
+        const k = (plateauHeight() - 0.6) / (9.2 - 0.6);
+        w.rotation.z = -Math.atan(Math.tan(0.46) * k);
+      });
+      // Sfera penanda 3D
+      hotspotMeshes.forEach(m => { if (m.userData.hs) m.position.y = hsY(m.userData.hs); });
+    }
 
     // Selaraskan gelangsar & suis dengan simState (dipanggil selepas nilai diubah oleh kod)
     function syncSliderUI() {
@@ -3238,6 +3633,7 @@
         simState.humanActivity = Number(val);
       } else if (param === 'slope') {
         simState.slope = Number(val);
+        applySlopeGeometry();
       } else if (param === 'hasQuake') {
         simState.hasQuake = Boolean(val);
         if (simState.hasQuake) {
@@ -3377,6 +3773,7 @@
       simState.saturation = 30;
       simState.vegetation = 85;
       simState.humanActivity = 0;
+      const slopeChanged = simState.slope !== 50;
       simState.slope = 50;
       simState.hasQuake = false;
       simState.hasWall = true;
@@ -3392,6 +3789,7 @@
       debrisSystem.visible = false;
       document.body.classList.remove('shake-active');
 
+      if (slopeChanged) applySlopeGeometry();
       treesList.forEach(tr => { tr.mesh.position.copy(tr.origPos); tr.mesh.rotation.set(0, 0, 0); });
       housesList.forEach(h => { h.mesh.position.copy(h.origPos); h.mesh.rotation.set(0, 0, 0); });
 
@@ -3741,7 +4139,7 @@
     function renderResultsTable() {
       const body = document.getElementById('results-table-body');
       if (!body) return;
-      const all = loadResults();
+      const all = filteredResults();
       setText('results-count', all.length);
       if (!all.length) {
         body.innerHTML = `<tr><td colspan="8" class="py-3 text-slate-500">${esc(t('resultsEmpty'))}</td></tr>`;
@@ -3753,8 +4151,150 @@
           `<td class="py-1.5 pr-3 ${i === 7 ? (r.survived ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold') : ''}">${esc(c)}</td>`).join('')}</tr>`;
       }).join('');
     }
+    // ---------- MAKLUMAT LAPORAN & PENAPIS TARIKH ----------
+    const REPORT_KEY = 'disasthink_report_meta';
+    function loadReportMeta() {
+      let meta = {};
+      try { meta = JSON.parse(localStorage.getItem(REPORT_KEY) || '{}') || {}; } catch (e) { meta = {}; }
+      [['rep-school', 'school'], ['rep-class', 'cls'], ['rep-teacher', 'teacher']].forEach(([id, k]) => {
+        const el = document.getElementById(id);
+        el.value = meta[k] || '';
+        el.oninput = () => {
+          meta[k] = el.value;
+          try { localStorage.setItem(REPORT_KEY, JSON.stringify(meta)); } catch (e) { /* abaikan */ }
+        };
+      });
+    }
+    function filteredResults() {
+      const from = document.getElementById('rep-from').value;
+      const to = document.getElementById('rep-to').value;
+      return loadResults().filter(r => {
+        const d = String(r.date || '').slice(0, 10);
+        return (!from || d >= from) && (!to || d <= to);
+      });
+    }
+
+    // ---------- LAPORAN PDF (TETINGKAP CETAK → "SIMPAN SEBAGAI PDF") ----------
+    function exportResultsPDF() {
+      const rows = filteredResults();
+      if (!rows.length) return showToast(t('tNoResults'), 'amber');
+      const meta = {
+        school: document.getElementById('rep-school').value.trim(),
+        cls: document.getElementById('rep-class').value.trim(),
+        teacher: document.getElementById('rep-teacher').value.trim()
+      };
+      const from = document.getElementById('rep-from').value, to = document.getElementById('rep-to').value;
+      const fmtD = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString(uiLang === 'ms' ? 'ms-MY' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); };
+      const period = (from || to) ? `${from ? fmtD(from) : '…'} – ${to ? fmtD(to) : '…'}` : t('repAll');
+      const n = rows.length;
+      const win = rows.filter(r => r.survived).length;
+      const avg = (f) => n ? rows.reduce((a, r) => a + (Number(f(r)) || 0), 0) / n : 0;
+      const allObj = rows.filter(r => Number(r.objectives) === 3).length;
+      const threshold = Number(appDB.settings.collapseThreshold) || 78;
+
+      const kpis = [
+        [t('repTotal'), String(n)],
+        [t('repSuccessRate'), `${Math.round(win / n * 100)}%`, `${win}/${n}`],
+        [t('repAvgScore'), Math.round(avg(r => r.score)).toLocaleString('en-US')],
+        [t('repAvgRisk'), `${Math.round(avg(r => r.riskBefore))}%`],
+        [t('repAvgQuiz'), avg(r => r.quizCorrect).toFixed(1)],
+        [t('repGoalAll'), `${allObj}/${n}`]
+      ];
+      const measureRows = MITIGATIONS.map(m => {
+        const c = rows.filter(r => (r.measures || []).includes(m.id)).length;
+        return { name: t(m.nameKey), c, pct: Math.round(c / n * 100) };
+      }).sort((a, b) => b.c - a.c);
+      const scenRows = SCENARIOS.map(sc => {
+        const rs = rows.filter(r => r.scenario === sc.id);
+        const w = rs.filter(r => r.survived).length;
+        const sAvg = rs.length ? Math.round(rs.reduce((a, r) => a + (Number(r.score) || 0), 0) / rs.length) : 0;
+        return { name: (sc.title[uiLang] || sc.title.ms).replace(/^\S+\s/, ''), n: rs.length, w, avg: sAvg };
+      }).filter(x => x.n);
+
+      const e = esc;
+      const html = `<!DOCTYPE html><html lang="${uiLang}"><head><meta charset="UTF-8"><title>${e(t('repTitle'))}</title>
+<style>
+  @page { size: A4 portrait; margin: 14mm 12mm 16mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #0f172a; font-size: 10pt; margin: 0; }
+  .band { background: #0c4a6e; color: #fff; padding: 12px 16px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .band h1 { font-size: 15pt; margin: 0; letter-spacing: .3px; }
+  .band p { margin: 2px 0 0; font-size: 9.5pt; color: #bae6fd; }
+  .logo { font-weight: 800; font-size: 13pt; background: #fff; color: #0c4a6e; padding: 6px 10px; border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; }
+  .meta { margin: 10px 0 4px; }
+  .meta td { padding: 4px 6px; border: 1px solid #cbd5e1; font-size: 9.5pt; }
+  .meta td.k { background: #f1f5f9; font-weight: 700; width: 18%; }
+  h2 { font-size: 11.5pt; color: #0c4a6e; border-bottom: 2px solid #0ea5e9; padding-bottom: 3px; margin: 16px 0 8px; break-after: avoid; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .kpi { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; background: #f8fafc; }
+  .kpi .l { font-size: 8.5pt; color: #475569; font-weight: 600; }
+  .kpi .v { font-size: 16pt; font-weight: 800; color: #0f172a; margin-top: 2px; }
+  .kpi .s { font-size: 8pt; color: #64748b; }
+  .bar-row { display: grid; grid-template-columns: 42% 1fr 70px; align-items: center; gap: 8px; margin: 4px 0; font-size: 9pt; }
+  .bar { height: 10px; background: #e2e8f0; border-radius: 6px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: #0ea5e9; }
+  .note { font-size: 8.5pt; color: #64748b; margin: 2px 0 6px; }
+  .grid th, .grid td { border: 1px solid #cbd5e1; padding: 4px 5px; font-size: 8.5pt; vertical-align: top; text-align: left; }
+  .grid th { background: #e0f2fe; color: #0c4a6e; font-weight: 700; }
+  .grid tr:nth-child(even) td { background: #f8fafc; }
+  .grid tr { break-inside: avoid; }
+  .ok { color: #047857; font-weight: 700; } .no { color: #b91c1c; font-weight: 700; }
+  .c { text-align: center !important; } .r { text-align: right !important; }
+  ul.notes { margin: 0; padding-left: 18px; font-size: 9pt; color: #334155; } ul.notes li { margin: 3px 0; }
+  .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 22px; break-inside: avoid; }
+  .sign div { font-size: 9pt; } .sign .line { border-bottom: 1px solid #0f172a; height: 34px; margin-bottom: 4px; }
+  .foot { margin-top: 18px; font-size: 8pt; color: #64748b; border-top: 1px solid #cbd5e1; padding-top: 6px; display: flex; justify-content: space-between; }
+</style></head><body>
+  <div class="band"><div><h1>${e(t('repTitle'))}</h1><p>${e(t('repSubtitle'))}</p></div><div class="logo">DISAS<span style="color:#0ea5e9">THINK</span></div></div>
+  <table class="meta"><tr><td class="k">${e(t('repSchool'))}</td><td>${e(meta.school || '—')}</td><td class="k">${e(t('repClass'))}</td><td>${e(meta.cls || '—')}</td></tr>
+  <tr><td class="k">${e(t('repTeacher'))}</td><td>${e(meta.teacher || '—')}</td><td class="k">${e(t('repPeriod'))}</td><td>${e(period)}</td></tr></table>
+
+  <h2>${e(t('repSummary'))}</h2>
+  <div class="kpis">${kpis.map(k => `<div class="kpi"><div class="l">${e(k[0])}</div><div class="v">${e(k[1])}</div>${k[2] ? `<div class="s">${e(k[2])}</div>` : ''}</div>`).join('')}</div>
+
+  <h2>${e(t('repMeasures'))}</h2>
+  <p class="note">${e(t('repMeasuresNote', { n }))}</p>
+  ${measureRows.map(m => `<div class="bar-row"><span>${e(m.name)}</span><span class="bar"><i style="width:${m.pct}%"></i></span><span class="r">${m.c} (${m.pct}%)</span></div>`).join('')}
+
+  <h2>${e(t('repScenarios'))}</h2>
+  <table class="grid"><thead><tr><th>${e(t('colScenario'))}</th><th class="c">${e(t('repMissions'))}</th><th class="c">${e(t('repSuccess'))}</th><th class="c">${e(t('repSuccessRate'))}</th><th class="c">${e(t('repAvgScore'))}</th></tr></thead>
+  <tbody>${scenRows.map(s => `<tr><td>${e(s.name)}</td><td class="c">${s.n}</td><td class="c">${s.w}</td><td class="c">${Math.round(s.w / s.n * 100)}%</td><td class="c">${s.avg.toLocaleString('en-US')}</td></tr>`).join('')}</tbody></table>
+
+  <h2>${e(t('repDetail'))}</h2>
+  <table class="grid"><thead><tr><th class="c">${e(t('repNo'))}</th><th>${e(t('colDate'))}</th><th>${e(t('colGroup'))}</th><th>${e(t('colScenario'))}</th><th>${e(t('colMeasures'))}</th><th class="c">${e(t('colRisk'))}</th><th class="c">${e(t('colQuiz'))}</th><th class="c">${e(t('repObj'))}</th><th class="c">${e(t('colScore'))}</th><th class="c">${e(t('colResult'))}</th></tr></thead>
+  <tbody>${rows.map((r, i) => `<tr><td class="c">${i + 1}</td><td>${e(fmtDate(r.date))}</td><td>${e(r.group || t('defaultGroup'))}</td><td>${e(r.scenario ? scenarioName(r.scenario) : '—')}</td><td>${e(measureNames(null, r.measures) || '—')}</td><td class="c">${e(`${r.riskBefore}% → ${r.riskStorm}%`)}</td><td class="c">${e(r.quizCorrect)}</td><td class="c">${e(r.objectives)}/3</td><td class="c">${e(r.score)}</td><td class="c ${r.survived ? 'ok' : 'no'}">${e(r.survived ? t('resultWin') : t('resultLose'))}</td></tr>`).join('')}</tbody></table>
+
+  <h2>${e(t('repNotesHead'))}</h2>
+  <ul class="notes"><li>${e(t('repNote2'))}</li><li>${e(t('repNote3', { t: threshold }))}</li><li>${e(t('repNote1'))}</li></ul>
+
+  <div class="sign">
+    <div><b>${e(t('repPrepared'))}:</b><div class="line"></div>${e(t('repName'))}: ${e(meta.teacher || '')}<br>${e(t('repDateLbl'))}:</div>
+    <div><b>${e(t('repChecked'))}:</b><div class="line"></div>${e(t('repName'))}:<br>${e(t('repDateLbl'))}:</div>
+  </div>
+  <div class="foot"><span>DISASTHINK • ${e(t('repSubtitle'))}</span><span>${e(t('repGenerated'))}: ${e(fmtDate(new Date().toISOString()))}</span></div>
+  <script>window.onload = function () { setTimeout(function () { window.focus(); window.print(); }, 300); };<\/script>
+</body></html>`;
+
+      const w = window.open('', '_blank');
+      if (w) {
+        w.document.open(); w.document.write(html); w.document.close();
+        return;
+      }
+      // Pop-up disekat → cetak melalui iframe tersembunyi
+      try {
+        const fr = document.createElement('iframe');
+        fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+        document.body.appendChild(fr);
+        fr.contentDocument.open(); fr.contentDocument.write(html.replace(/<script>[\s\S]*?<\/script>/, '')); fr.contentDocument.close();
+        setTimeout(() => { fr.contentWindow.focus(); fr.contentWindow.print(); setTimeout(() => fr.remove(), 2000); }, 400);
+      } catch (err) {
+        showToast(t('tPopupBlocked'), 'rose');
+      }
+    }
+
     function exportResultsCSV() {
-      const all = loadResults();
+      const all = filteredResults();
       const head = [t('colDate'), t('colGroup'), t('colScenario'), t('colMeasures'), t('colRisk'), t('colQuiz'), t('colScore'), t('colResult'), t('colObjectives')];
       const csvCell = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
       const lines = [head.map(csvCell).join(',')].concat(all.map(r => resultRow(r).concat(`${r.objectives}/3`).map(csvCell).join(',')));
@@ -3774,6 +4314,7 @@
       if (!confirm(t('cClearResults'))) return;
       try { localStorage.removeItem(RESULTS_KEY); } catch (e) { /* abaikan */ }
       renderResultsTable();
+      updateCmsCounts();
       showToast(t('tResultsCleared'), 'amber');
     }
 
@@ -3818,7 +4359,7 @@
       const intersects = raycaster.intersectObjects(terrainGroup.children, true);
       if (intersects.length > 0) {
         const pt = intersects[0].point;
-        const x = pt.x.toFixed(1), y = (pt.y + 0.3).toFixed(1), z = pt.z.toFixed(1);
+        const x = pt.x.toFixed(1), y = (pt.y + 0.3 - slopeDeltaAt(pt.x, pt.z)).toFixed(1), z = pt.z.toFixed(1);
         document.getElementById('inp-hs-x').value = x;
         document.getElementById('inp-hs-y').value = y;
         document.getElementById('inp-hs-z').value = z;
@@ -3869,8 +4410,8 @@
             <polygon points="175,52 250,93 236,112 162,72" fill="#92400e" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4,3"/>
             <path d="M 255,110 L 320,148" stroke="#f43f5e" stroke-width="4" marker-end="url(#arrP)"/>
             <text x="200" y="22" fill="#7dd3fc" font-size="11" font-weight="bold">① ${T('svgProcRain')}</text>
-            <text x="268" y="74" fill="#fde68a" font-size="11" font-weight="bold">② ${T('svgProcLoose')}</text>
-            <text x="250" y="174" fill="#fda4af" font-size="11" font-weight="bold">③ ${T('svgProcGravity')}</text>
+            ${(() => { const parts = t('svgProcLoose').split(' • '); return parts.map((ln, i) => `<text x="262" y="${70 + i * 14}" fill="#fde68a" font-size="11" font-weight="bold">${i === 0 ? '② ' : '&#160;&#160;&#160;&#160;'}${esc(ln)}</text>`).join(''); })()}
+            <text x="20" y="177" fill="#fda4af" font-size="11" font-weight="bold">③ ${T('svgProcGravity')}</text>
           </svg>`;
       }
       if (info.preset === 'diagram-water') {
@@ -3984,94 +4525,135 @@
         </svg>`;
     }
 
+    // ---------- NOTA BERGAMBAR: KAD → PAPARAN TERPERINCI ----------
+    let hubIndex = 0;
     function openInfographicHub() {
-      const grid = document.getElementById('infographics-grid');
-      grid.innerHTML = getLevelInfographics().map(info => `
-        <div class="bg-white rounded-2xl border-2 border-sky-200 shadow-sm overflow-hidden flex flex-col">
-          ${renderInfographicVisualHTML(info)}
-          <div class="p-4 flex-1 flex flex-col gap-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-100 text-sky-700">${esc(L(info, 'tag') || t('defaultTag'))}</span>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900">${esc(L(info, 'title'))}</h3>
-            <p class="text-xs text-slate-700 leading-relaxed">${esc(L(info, 'description'))}</p>
-            <ul class="mt-2 space-y-1 text-[11px] font-medium text-slate-700 list-disc pl-4">
-              ${(L(info, 'bullets') || []).map(b => `<li>${esc(b)}</li>`).join('')}
-            </ul>
-          </div>
-        </div>
-      `).join('');
+      showHubList();
       document.getElementById('modal-infographics-hub').classList.remove('hidden');
     }
+    function showHubList() {
+      const list = getLevelInfographics();
+      const grid = document.getElementById('infographics-grid');
+      grid.innerHTML = list.map((info, idx) => `
+        <button data-hub-idx="${idx}" class="text-left bg-white rounded-2xl border-2 border-sky-200 hover:border-sky-500 shadow-sm hover:shadow-md overflow-hidden flex flex-col transition">
+          <div class="pointer-events-none">${renderInfographicVisualHTML(info)}</div>
+          <div class="p-4 flex flex-col gap-1.5">
+            <span class="self-start text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-100 text-sky-700">${esc(L(info, 'tag') || t('defaultTag'))}</span>
+            <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${esc(L(info, 'title'))}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${esc(L(info, 'description'))}</p>
+            <span class="text-xs font-extrabold text-sky-700 mt-1">${esc(t('readNote'))}</span>
+          </div>
+        </button>`).join('');
+      grid.querySelectorAll('[data-hub-idx]').forEach(btn => { btn.onclick = () => showHubDetail(Number(btn.dataset.hubIdx)); });
+      document.getElementById('hub-list-view').classList.remove('hidden');
+      document.getElementById('hub-detail-view').classList.add('hidden');
+      document.getElementById('hub-back-btn').classList.add('hidden');
+    }
+    function showHubDetail(idx) {
+      const list = getLevelInfographics();
+      if (!list.length) return;
+      hubIndex = (idx + list.length) % list.length;
+      const info = list[hubIndex];
+      document.getElementById('hub-detail-visual').innerHTML = renderInfographicVisualHTML(info);
+      setText('hub-detail-tag', L(info, 'tag') || t('defaultTag'));
+      setText('hub-detail-title', L(info, 'title'));
+      setText('hub-detail-desc', L(info, 'description') || '');
+      const ul = document.getElementById('hub-detail-bullets');
+      ul.innerHTML = '';
+      (L(info, 'bullets') || []).forEach(b => { const li = document.createElement('li'); li.textContent = b; ul.appendChild(li); });
+      setText('hub-detail-pos', `${hubIndex + 1} / ${list.length}`);
+      document.getElementById('hub-list-view').classList.add('hidden');
+      document.getElementById('hub-detail-view').classList.remove('hidden');
+      document.getElementById('hub-back-btn').classList.remove('hidden');
+      document.getElementById('hub-detail-view').scrollTop = 0;
+    }
+    function stepHubDetail(dir) { showHubDetail(hubIndex + dir); }
 
     // =========================================================================
-    // 9. ENJIN KUIZ INTERAKTIF (DITAPIS IKUT TAHAP)
+    // 9. KUIZ PENANDA — SETIAP PENANDA ADA SENARAI SOALAN SENDIRI (MAKS. 5)
+    //    Kuiz tamat selepas soalan terakhir dan memaparkan ringkasan (tiada gelung).
     // =========================================================================
-    let currentQuizIndex = 0;
-    let quizSessionScore = 0;
+    const quizSession = { hotspotId: null, ids: [], idx: 0, results: [], score: 0 };
     let quizAnsweredCurrent = false;
 
-    function openQuizModal(startIndex = 0) {
-      const levelQuestions = getLevelQuestions();
-      if (!levelQuestions.length) return showToast(t('tNoQuestions'), 'amber');
-      currentQuizIndex = startIndex % levelQuestions.length;
-      quizSessionScore = 0;
+    function hotspotQuestions(hs) {
+      return (hs && Array.isArray(hs.questionIds) ? hs.questionIds : [])
+        .map(id => appDB.questions.find(q => q.id === id)).filter(Boolean).slice(0, MAX_Q_PER_HOTSPOT);
+    }
+
+    function openHotspotQuiz(hotspotId) {
+      const hs = appDB.hotspots.find(h => h.id === hotspotId);
+      const qs = hotspotQuestions(hs);
+      if (!qs.length) return showToast(t('quizNoQs'), 'amber');
+      quizSession.hotspotId = hotspotId;
+      quizSession.ids = qs.map(q => q.id);
+      quizSession.idx = 0;
+      quizSession.results = [];
+      quizSession.score = 0;
+      setText('quiz-hotspot-name', `📍 ${L(hs, 'title')}`);
       setText('quiz-running-score', '0');
       renderCurrentQuestion();
       document.getElementById('modal-quiz').classList.remove('hidden');
     }
+    function retryHotspotQuiz() { if (quizSession.hotspotId) openHotspotQuiz(quizSession.hotspotId); }
+
+    function currentQuizQuestion() {
+      return appDB.questions.find(q => q.id === quizSession.ids[quizSession.idx]);
+    }
 
     function renderCurrentQuestion() {
-      quizAnsweredCurrent = false;
-      const levelQuestions = getLevelQuestions();
-      if (!levelQuestions.length) return;
-      const q = levelQuestions[currentQuizIndex % levelQuestions.length];
-      setText('quiz-progress-badge', t('quizProgress', { i: (currentQuizIndex % levelQuestions.length) + 1, n: levelQuestions.length }));
+      const q = currentQuizQuestion();
+      if (!q) return;
+      quizAnsweredCurrent = !!quizSession.results[quizSession.idx];
+      const n = quizSession.ids.length;
+      document.getElementById('quiz-question-view').classList.remove('hidden');
+      document.getElementById('quiz-summary-view').classList.add('hidden');
+      document.getElementById('btn-quiz-retry').classList.add('hidden');
+      setText('quiz-progress-badge', t('quizProgress', { i: quizSession.idx + 1, n }));
       setText('quiz-points-badge', t('quizPoints', { p: q.points || 250 }));
+      document.getElementById('quiz-progress-bar').style.width = `${(quizSession.idx / n) * 100}%`;
       setText('quiz-question-text', L(q, 'question'));
       document.getElementById('quiz-feedback-box').classList.add('hidden');
 
       const optsContainer = document.getElementById('quiz-options-container');
       optsContainer.innerHTML = '';
-      const letters = ['A', 'B', 'C', 'D'];
-      (L(q, 'options') || []).forEach((optText, idx) => {
+      ['A', 'B', 'C', 'D'].forEach((letter, idx) => {
+        const optText = (L(q, 'options') || [])[idx];
+        if (optText == null) return;
         const btn = document.createElement('button');
         btn.className = 'w-full text-left p-3.5 rounded-2xl bg-white hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-400 text-xs sm:text-sm font-semibold text-slate-800 flex items-center gap-3 transition shadow-sm';
-        btn.innerHTML = `
-          <span class="w-7 h-7 rounded-xl bg-sky-100 border border-sky-300 text-sky-800 flex items-center justify-center font-mono-code font-extrabold text-xs shrink-0">${letters[idx]}</span>
-          <span></span>`;
+        btn.innerHTML = `<span class="w-7 h-7 rounded-xl bg-sky-100 border border-sky-300 text-sky-800 flex items-center justify-center font-mono-code font-extrabold text-xs shrink-0">${letter}</span><span></span>`;
         btn.lastElementChild.textContent = optText;
         btn.onclick = () => selectQuizAnswer(idx);
         optsContainer.appendChild(btn);
       });
+      const nextBtn = document.getElementById('btn-next-question');
+      nextBtn.onclick = nextQuizQuestion;
+      nextBtn.disabled = true;
+      nextBtn.textContent = quizSession.idx === n - 1 ? t('quizFinish') : t('quizNext');
+      document.getElementById('quiz-question-view').scrollTop = 0;
     }
 
     function selectQuizAnswer(selectedIdx) {
       if (quizAnsweredCurrent) return;
       quizAnsweredCurrent = true;
-
-      const levelQuestions = getLevelQuestions();
-      const q = levelQuestions[currentQuizIndex % levelQuestions.length];
+      const q = currentQuizQuestion();
       const correctIdx = Number(q.correctIndex);
       const isCorrect = selectedIdx === correctIdx;
+      const pts = Number(q.points) || 250;
+      quizSession.results[quizSession.idx] = { id: q.id, correct: isCorrect, chosen: selectedIdx };
 
       document.getElementById('quiz-options-container').querySelectorAll('button').forEach((b, idx) => {
         b.disabled = true;
-        if (idx === correctIdx) {
-          b.className = 'w-full text-left p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-xs sm:text-sm font-bold text-emerald-900 flex items-center gap-3';
-        } else if (idx === selectedIdx && !isCorrect) {
-          b.className = 'w-full text-left p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-500 text-xs sm:text-sm font-bold text-rose-900 flex items-center gap-3';
-        }
+        if (idx === correctIdx) b.className = 'w-full text-left p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-xs sm:text-sm font-bold text-emerald-900 flex items-center gap-3';
+        else if (idx === selectedIdx) b.className = 'w-full text-left p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-500 text-xs sm:text-sm font-bold text-rose-900 flex items-center gap-3';
       });
 
       const fbBox = document.getElementById('quiz-feedback-box');
       const fbTitle = document.getElementById('quiz-feedback-title');
-      fbBox.classList.remove('hidden');
-
       if (isCorrect) {
-        const pts = Number(q.points) || 250;
-        quizSessionScore += pts;
-        setText('quiz-running-score', quizSessionScore);
+        quizSession.score += pts;
+        setText('quiz-running-score', quizSession.score);
         fbBox.className = 'rounded-2xl p-4 border-2 bg-emerald-50 border-emerald-400 text-xs leading-relaxed';
         fbTitle.textContent = t('quizCorrect', { p: pts });
         fbTitle.className = 'font-extrabold text-sm mb-1 text-emerald-700';
@@ -4086,13 +4668,51 @@
         fbTitle.className = 'font-extrabold text-sm mb-1 text-rose-700';
       }
       setText('quiz-feedback-desc', L(q, 'explanation') || '');
+      document.getElementById('btn-next-question').disabled = false;
+      document.getElementById('quiz-progress-bar').style.width = `${((quizSession.idx + 1) / quizSession.ids.length) * 100}%`;
     }
 
     function nextQuizQuestion() {
-      const levelQuestions = getLevelQuestions();
-      if (!levelQuestions.length) return;
-      currentQuizIndex = (currentQuizIndex + 1) % levelQuestions.length;
-      renderCurrentQuestion();
+      if (!quizAnsweredCurrent) return;
+      if (quizSession.idx < quizSession.ids.length - 1) {
+        quizSession.idx++;
+        renderCurrentQuestion();
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      const n = quizSession.ids.length;
+      const c = quizSession.results.filter(r => r && r.correct).length;
+      const ratio = c / n;
+      setText('quiz-summary-icon', ratio >= 0.8 ? '🏆' : ratio >= 0.5 ? '🏅' : '📘');
+      setText('quiz-summary-title', ratio >= 0.8 ? t('quizSumGreat') : ratio >= 0.5 ? t('quizSumGood') : t('quizSumTry'));
+      setText('quiz-summary-score', t('quizSumScore', { c, n, p: quizSession.score }));
+      const ul = document.getElementById('quiz-summary-list');
+      ul.innerHTML = '';
+      quizSession.results.forEach((r, i) => {
+        const q = appDB.questions.find(x => x.id === r.id);
+        const li = document.createElement('li');
+        li.className = `rounded-xl border p-3 ${r.correct ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'}`;
+        const head = document.createElement('div');
+        head.className = `font-extrabold ${r.correct ? 'text-emerald-800' : 'text-rose-800'}`;
+        head.textContent = `${r.correct ? '✔' : '✖'} ${i + 1}. ${L(q, 'question')}`;
+        const ans = document.createElement('div');
+        ans.className = 'mt-1 text-slate-700';
+        ans.textContent = `${t('correctAns')}: ${(L(q, 'options') || [])[Number(q.correctIndex)] || ''}`;
+        li.append(head, ans);
+        ul.appendChild(li);
+      });
+      document.getElementById('quiz-question-view').classList.add('hidden');
+      document.getElementById('quiz-summary-view').classList.remove('hidden');
+      document.getElementById('btn-quiz-retry').classList.remove('hidden');
+      const nextBtn = document.getElementById('btn-next-question');
+      nextBtn.textContent = t('quizClose');
+      nextBtn.disabled = false;
+      nextBtn.onclick = () => { closeModal('modal-quiz'); nextBtn.onclick = nextQuizQuestion; };
+      setText('quiz-progress-badge', `${n} / ${n}`);
+      document.getElementById('quiz-progress-bar').style.width = '100%';
     }
 
     // =========================================================================
@@ -4115,43 +4735,117 @@
       return item;
     }
 
-    function openBackendAdmin(tabName = 'hotspots', opts = {}) {
-      populateBackendSelectDropdowns(opts.keepForm);
-      renderCMSLists();
-      renderResultsTable();
-      switchBackendTab(tabName);
+    // ---------- NAVIGASI CMS: MENU KAD → SEKSYEN → SENARAI / BORANG ----------
+    const CMS_SECTIONS = ['hotspots', 'infographics', 'questions', 'results', 'settings', 'backup'];
+    const CMS_TITLE_KEY = { hotspots: 'cardHotspots', infographics: 'cardInfographics', questions: 'cardQuestions', results: 'cardResults', settings: 'cardSettings', backup: 'cardBackup' };
+    const CMS_FORM_PREFIX = { hotspots: 'hs', infographics: 'info', questions: 'q' };
+    let cmsCurrent = 'home';
+
+    function openBackendAdmin(section, opts = {}) {
       document.getElementById('modal-backend').classList.remove('hidden');
+      if (section && CMS_SECTIONS.includes(section)) {
+        cmsOpen(section, opts);
+      } else {
+        cmsGoHome();
+      }
     }
 
-    function switchBackendTab(tabName) {
-      document.querySelectorAll('.backend-tab-content').forEach(el => el.classList.add('hidden'));
-      document.querySelectorAll('.backend-tab-btn').forEach(btn => {
-        btn.classList.remove('border-indigo-600', 'text-indigo-600', 'font-extrabold');
-        btn.classList.add('border-transparent', 'text-slate-600');
-        btn.setAttribute('aria-selected', 'false');
-      });
-      document.getElementById(`backend-tab-${tabName}`).classList.remove('hidden');
-      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-      activeBtn.classList.add('border-indigo-600', 'text-indigo-600', 'font-extrabold');
-      activeBtn.classList.remove('border-transparent', 'text-slate-600');
-      activeBtn.setAttribute('aria-selected', 'true');
+    function updateCmsCounts() {
+      setText('cms-count-hotspots', appDB.hotspots.length);
+      setText('cms-count-infographics', appDB.infographics.length);
+      setText('cms-count-questions', appDB.questions.length);
+      setText('cms-count-results', loadResults().length);
+    }
+
+    function cmsGoHome() {
+      cmsCurrent = 'home';
+      document.getElementById('cms-home').classList.remove('hidden');
+      document.querySelectorAll('.cms-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById('cms-back-btn').classList.add('hidden');
+      document.getElementById('cms-lang-bar').classList.add('hidden');
+      setText('cms-section-sub', t('cmsDesc'));
+      updateCmsCounts();
+      document.getElementById('cms-scroll').scrollTop = 0;
+    }
+
+    function cmsOpen(section, opts = {}) {
+      cmsCurrent = section;
+      document.getElementById('cms-home').classList.add('hidden');
+      document.querySelectorAll('.cms-section').forEach(el => el.classList.toggle('hidden', el.id !== `cms-sec-${section}`));
+      document.getElementById('cms-back-btn').classList.remove('hidden');
+      document.getElementById('cms-lang-bar').classList.toggle('hidden', !CMS_FORM_PREFIX[section]);
+      setText('cms-section-sub', t(CMS_TITLE_KEY[section]));
+      if (section === 'results') { loadReportMeta(); renderResultsTable(); }
+      if (section === 'settings') populateBackendSelectDropdowns(true);
+      if (CMS_FORM_PREFIX[section]) {
+        renderCMSLists();
+        if (opts.keepForm) cmsShowForm(section); else cmsShowList(section);
+      }
+      document.getElementById('cms-scroll').scrollTop = 0;
+    }
+
+    function cmsShowList(kind) {
+      const pre = CMS_FORM_PREFIX[kind];
+      document.getElementById(`${pre}-list-view`).classList.remove('hidden');
+      document.getElementById(`${pre}-form-view`).classList.add('hidden');
+      renderCMSLists();
+      document.getElementById('cms-scroll').scrollTop = 0;
+    }
+
+    function cmsShowForm(kind) {
+      const pre = CMS_FORM_PREFIX[kind];
+      document.getElementById(`${pre}-list-view`).classList.add('hidden');
+      document.getElementById(`${pre}-form-view`).classList.remove('hidden');
+      document.getElementById('cms-scroll').scrollTop = 0;
+    }
+
+    function cmsNewItem(kind) {
+      populateBackendSelectDropdowns();
+      if (kind === 'hotspots') { resetHotspotForm(); renderHotspotQuestionPicker([], null); }
+      if (kind === 'infographics') resetInfographicForm();
+      if (kind === 'questions') resetQuestionForm();
+      cmsShowForm(kind);
     }
 
     function populateBackendSelectDropdowns(keepSelection) {
       const infoSel = document.getElementById('inp-hs-infographic');
-      const qSel = document.getElementById('inp-hs-question');
-      const prevInfo = infoSel.value, prevQ = qSel.value;
-      infoSel.innerHTML = appDB.infographics.map(i =>
-        `<option value="${esc(i.id)}">${esc(L(i, 'title'))}</option>`).join('');
-      qSel.innerHTML = appDB.questions.map((q, idx) => {
-        const text = String(L(q, 'question') || '');
-        return `<option value="${esc(q.id)}">Q${idx + 1}: ${esc(text.length > 48 ? text.slice(0, 48) + '…' : text)}</option>`;
-      }).join('');
-      if (keepSelection) { if (prevInfo) infoSel.value = prevInfo; if (prevQ) qSel.value = prevQ; }
-
+      const prevInfo = infoSel.value;
+      infoSel.innerHTML = appDB.infographics.map(i => `<option value="${esc(i.id)}">${esc(L(i, 'title'))}</option>`).join('');
+      if (keepSelection && prevInfo) infoSel.value = prevInfo;
       document.getElementById('set-mission-budget').value = appDB.settings.missionBudget;
       document.getElementById('set-mission-time').value = appDB.settings.missionTime;
       document.getElementById('set-collapse-threshold').value = appDB.settings.collapseThreshold;
+    }
+
+    // Senarai semak soalan untuk satu penanda (maks. 5; soalan penanda lain dikelabukan)
+    function renderHotspotQuestionPicker(selectedIds, editingId) {
+      const box = document.getElementById('inp-hs-questions');
+      const usedBy = {};
+      appDB.hotspots.forEach(h => { if (h.id !== editingId) (h.questionIds || []).forEach(id => { usedBy[id] = L(h, 'title'); }); });
+      const sel = new Set(selectedIds || []);
+      box.innerHTML = appDB.questions.map((q, idx) => {
+        const other = usedBy[q.id];
+        const text = String(L(q, 'question') || '');
+        return `<label class="flex items-start gap-2.5 px-3 py-2 ${other ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer hover:bg-white'}">
+          <input type="checkbox" value="${esc(q.id)}" ${sel.has(q.id) ? 'checked' : ''} ${other ? 'disabled' : ''} class="mt-0.5 w-4 h-4 accent-indigo-600 shrink-0">
+          <span class="text-xs text-slate-800"><b class="font-mono-code">Q${idx + 1}</b> ${esc(text)}
+            ${other ? `<span class="block text-[10px] font-bold text-slate-500 mt-0.5">${esc(t('usedBy', { name: other }))}</span>` : ''}</span>
+        </label>`;
+      }).join('');
+      const update = () => setText('hs-q-picked', `${box.querySelectorAll('input:checked').length} / ${MAX_Q_PER_HOTSPOT}`);
+      box.querySelectorAll('input[type=checkbox]').forEach(cb => {
+        cb.onchange = () => {
+          if (cb.checked && box.querySelectorAll('input:checked').length > MAX_Q_PER_HOTSPOT) {
+            cb.checked = false;
+            showToast(t('tMaxQ'), 'rose');
+          }
+          update();
+        };
+      });
+      update();
+    }
+    function pickedHotspotQuestionIds() {
+      return [...document.querySelectorAll('#inp-hs-questions input:checked')].map(cb => cb.value).slice(0, MAX_Q_PER_HOTSPOT);
     }
 
     // --- CRUD HOTSPOT ---
@@ -4167,7 +4861,7 @@
         level: 'secondary',
         category: document.getElementById('inp-hs-category').value,
         infographicId: document.getElementById('inp-hs-infographic').value,
-        questionId: document.getElementById('inp-hs-question').value,
+        questionIds: pickedHotspotQuestionIds(),
         x: num('inp-hs-x', 0),
         y: num('inp-hs-y', 4),
         z: num('inp-hs-z', 0)
@@ -4182,24 +4876,25 @@
       if (!saveDatabase()) return;
       rebuild3DHotspotMarkers();
       resetHotspotForm();
-      renderCMSLists();
+      cmsShowList('hotspots');
       showToast(t('tHsSaved'), 'emerald');
     }
 
     function editHotspot(id) {
       const hs = appDB.hotspots.find(h => h.id === id);
       if (!hs) return;
+      populateBackendSelectDropdowns();
       document.getElementById('edit-hs-id').value = hs.id;
       document.getElementById('inp-hs-title').value = L(hs, 'title') || '';
       document.getElementById('inp-hs-category').value = hs.category;
       document.getElementById('inp-hs-infographic').value = hs.infographicId;
-      document.getElementById('inp-hs-question').value = hs.questionId;
       document.getElementById('inp-hs-x').value = hs.x;
       document.getElementById('inp-hs-y').value = hs.y;
       document.getElementById('inp-hs-z').value = hs.z;
       document.getElementById('inp-hs-summary').value = L(hs, 'summary') || '';
       setText('hs-form-heading', t('hsFormHeadingEdit'));
-      document.getElementById('inp-hs-title').focus();
+      renderHotspotQuestionPicker(hs.questionIds || [], hs.id);
+      cmsShowForm('hotspots');
     }
 
     function deleteHotspot(id) {
@@ -4279,7 +4974,7 @@
       if (!saveDatabase()) return;
       populateBackendSelectDropdowns(true);
       resetInfographicForm();
-      renderCMSLists();
+      cmsShowList('infographics');
       showToast(t('tInfoSaved'), 'emerald');
     }
 
@@ -4293,7 +4988,7 @@
       document.getElementById('inp-info-url').value = info.imageUrl || '';
       document.getElementById('inp-info-desc').value = L(info, 'description') || '';
       document.getElementById('inp-info-bullets').value = (L(info, 'bullets') || []).join('\n');
-      document.getElementById('inp-info-title').focus();
+      cmsShowForm('infographics');
     }
 
     function deleteInfographic(id) {
@@ -4335,9 +5030,8 @@
       else appDB.questions.push(qData);
 
       if (!saveDatabase()) return;
-      populateBackendSelectDropdowns(true);
       resetQuestionForm();
-      renderCMSLists();
+      cmsShowList('questions');
       showToast(t('tQSaved'), 'emerald');
     }
 
@@ -4351,7 +5045,7 @@
       document.getElementById('inp-q-correct').value = q.correctIndex;
       document.getElementById('inp-q-points').value = q.points || 250;
       document.getElementById('inp-q-exp').value = L(q, 'explanation') || '';
-      document.getElementById('inp-q-text').focus();
+      cmsShowForm('questions');
     }
 
     function deleteQuestion(id) {
@@ -4359,6 +5053,7 @@
       const q = appDB.questions.find(x => x.id === id);
       if (!q || !confirm(t('cDelete', { title: String(L(q, 'question')).slice(0, 60) }))) return;
       appDB.questions = appDB.questions.filter(x => x.id !== id);
+      appDB.hotspots.forEach(h => { h.questionIds = (h.questionIds || []).filter(qid => qid !== id); });
       saveDatabase();
       populateBackendSelectDropdowns(true);
       renderCMSLists();
@@ -4434,65 +5129,70 @@
     }
 
     // Butang Edit/Padam guna data-action + data-id (bukan onclick dengan id) supaya selamat
-    function actionButtons(kind, id, wide) {
+    function actionButtons(kind, id) {
       return `
-        <button data-action="edit" data-kind="${kind}" data-id="${esc(id)}" class="${wide ? 'flex-1 ' : ''}px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-xs font-bold text-indigo-700 hover:text-white border border-indigo-200">${esc(t('edit'))}</button>
-        <button data-action="delete" data-kind="${kind}" data-id="${esc(id)}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-xs font-bold text-rose-700 hover:text-white border border-rose-200">${esc(t('del'))}</button>`;
+        <button data-action="edit" data-kind="${kind}" data-id="${esc(id)}" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-xs font-bold text-indigo-700 hover:text-white border border-indigo-200">${esc(t('edit'))}</button>
+        <button data-action="delete" data-kind="${kind}" data-id="${esc(id)}" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-xs font-bold text-rose-700 hover:text-white border border-rose-200">${esc(t('del'))}</button>`;
     }
+    const qNumber = (id) => appDB.questions.findIndex(q => q.id === id) + 1;
+    function hotspotUsingQuestion(qid) { return appDB.hotspots.find(h => (h.questionIds || []).includes(qid)); }
 
     function renderCMSLists() {
-      const matchesFilter = () => true;
-
-      // 1. Senarai hotspot
-      const filteredHs = appDB.hotspots.filter(matchesFilter);
-      setText('cms-hs-count', filteredHs.length);
-      document.getElementById('cms-hotspots-list').innerHTML = filteredHs.map(hs => `
-        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full ${catStyle(hs.category).dot}" aria-hidden="true"></span>
-              <span class="text-xs font-extrabold text-slate-900">${esc(L(hs, 'title'))}</span>
-              <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">(${esc(hs.x)}, ${esc(hs.y)}, ${esc(hs.z)})</span>
+      updateCmsCounts();
+      // 1. Penanda 3D — kad penuh
+      setText('cms-hs-count', appDB.hotspots.length);
+      document.getElementById('cms-hotspots-list').innerHTML = appDB.hotspots.map(hs => {
+        const info = appDB.infographics.find(i => i.id === hs.infographicId);
+        const qs = hotspotQuestions(hs);
+        return `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-3 h-3 rounded-full ${catStyle(hs.category).dot} shrink-0" aria-hidden="true"></span>
+              <span class="text-sm font-extrabold text-slate-900">${esc(L(hs, 'title'))}</span>
             </div>
-            <p class="text-[11px] text-slate-600 mt-1 line-clamp-1">${esc(L(hs, 'summary'))}</p>
+            <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600 shrink-0">(${esc(hs.x)}, ${esc(hs.y)}, ${esc(hs.z)})</span>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">${actionButtons('hotspot', hs.id)}</div>
-        </div>
-      `).join('');
+          <p class="text-xs text-slate-600 leading-relaxed">${esc(L(hs, 'summary'))}</p>
+          <div class="text-[11px] text-slate-700"><b>${esc(t('linkedNote'))}:</b> ${esc(info ? L(info, 'title') : '—')}</div>
+          <div class="text-[11px] text-slate-700"><b>${esc(t('linkedQs'))} (${qs.length}/${MAX_Q_PER_HOTSPOT}):</b>
+            <ol class="list-decimal pl-5 mt-1 space-y-0.5">${qs.map(q => `<li><span class="font-mono-code text-indigo-700">Q${qNumber(q.id)}</span> ${esc(L(q, 'question'))}</li>`).join('')}</ol>
+          </div>
+          <div class="flex items-center gap-1.5 pt-2 border-t border-slate-100">${actionButtons('hotspot', hs.id)}</div>
+        </div>`;
+      }).join('');
 
-      // 2. Senarai infografik
-      const filteredInfo = appDB.infographics.filter(matchesFilter);
-      setText('cms-info-count', filteredInfo.length);
-      document.getElementById('cms-infographics-list').innerHTML = filteredInfo.map(info => `
+      // 2. Nota bergambar — kad penuh (rajah, penerangan & semua isi penting)
+      setText('cms-info-count', appDB.infographics.length);
+      document.getElementById('cms-infographics-list').innerHTML = appDB.infographics.map(info => `
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
           ${renderInfographicVisualHTML(info)}
-          <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
-            <div>
-              <div class="flex items-center justify-between gap-1 mb-1">
-                <span class="text-[10px] font-extrabold text-sky-700 uppercase">${esc(L(info, 'tag'))}</span>
-              </div>
-              <h4 class="text-xs font-extrabold text-slate-900 mt-0.5">${esc(L(info, 'title'))}</h4>
-            </div>
-            <div class="flex items-center gap-2 pt-2 border-t border-slate-200">${actionButtons('infographic', info.id, true)}</div>
+          <div class="p-4 flex flex-col gap-2">
+            <span class="self-start text-[10px] font-extrabold text-sky-700 uppercase bg-sky-50 px-2 py-0.5 rounded">${esc(L(info, 'tag'))}</span>
+            <h4 class="text-sm font-extrabold text-slate-900">${esc(L(info, 'title'))}</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">${esc(L(info, 'description'))}</p>
+            <ul class="list-disc pl-4 space-y-1 text-[11px] text-slate-700">${(L(info, 'bullets') || []).map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+            <div class="flex items-center gap-1.5 pt-2 border-t border-slate-100">${actionButtons('infographic', info.id)}</div>
           </div>
-        </div>
-      `).join('');
+        </div>`).join('');
 
-      // 3. Senarai soalan
-      const filteredQ = appDB.questions.filter(matchesFilter);
-      setText('cms-q-count', filteredQ.length);
-      document.getElementById('cms-questions-list').innerHTML = filteredQ.map((q, idx) => {
+      // 3. Bank soalan — kad penuh (soalan, 4 pilihan, jawapan, penerangan, penanda)
+      setText('cms-q-count', appDB.questions.length);
+      document.getElementById('cms-questions-list').innerHTML = appDB.questions.map((q, idx) => {
         const opts = L(q, 'options') || [];
+        const hs = hotspotUsingQuestion(q.id);
         return `
-        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex items-start justify-between gap-3">
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[10px] font-mono-code font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">Q${idx + 1} • +${esc(q.points)} ${esc(t('pts'))}</span>
-            </div>
-            <p class="text-xs font-extrabold text-slate-900 mt-1">${esc(L(q, 'question'))}</p>
-            <p class="text-[11px] font-bold text-emerald-700 mt-1">✔ ${esc(t('answer'))}: ${esc(opts[q.correctIndex])}</p>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-mono-code font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300">Q${idx + 1} • +${esc(q.points)} ${esc(t('pts'))}</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded ${hs ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-slate-100 text-slate-500'}">📍 ${esc(hs ? L(hs, 'title') : t('notUsed'))}</span>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">${actionButtons('question', q.id)}</div>
+          <p class="text-sm font-extrabold text-slate-900 leading-snug">${esc(L(q, 'question'))}</p>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">${opts.map((o, i) => `
+            <li class="flex gap-2 items-start rounded-lg px-2.5 py-1.5 border ${i === Number(q.correctIndex) ? 'bg-emerald-50 border-emerald-400 text-emerald-900 font-bold' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+              <span class="font-mono-code font-extrabold">${'ABCD'[i]}</span><span>${esc(o)}${i === Number(q.correctIndex) ? ' ✔' : ''}</span></li>`).join('')}</ol>
+          <p class="text-xs text-slate-600 leading-relaxed"><b>${esc(t('explanationLbl'))}:</b> ${esc(L(q, 'explanation') || '—')}</p>
+          <div class="flex items-center gap-1.5 pt-2 border-t border-slate-100">${actionButtons('question', q.id)}</div>
         </div>`;
       }).join('');
     }
