@@ -181,9 +181,25 @@
         <li class="bg-white/80 border border-sky-200 rounded-xl px-3 py-2" data-i18n="welcomeP4">🛡️ 8.5 Langkah mengurangkan risiko</li>
       </ul>
 
-      <button onclick="startApp()" class="mx-auto px-8 py-3 rounded-2xl bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-700 hover:to-emerald-700 text-white text-sm font-extrabold shadow-lg transition" data-i18n="startBtn">
-        Mula Meneroka →
-      </button>
+      <!-- Maklumat murid (wajib) untuk rekod jawapan -->
+      <div class="max-w-xl mx-auto w-full flex flex-col gap-3">
+        <div id="resume-box" class="hidden bg-emerald-50 border border-emerald-300 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs text-emerald-900"><span data-i18n="resumeAs">Sesi terakhir:</span> <b id="resume-name">—</b> <span id="resume-progress" class="text-emerald-700"></span></div>
+          <button onclick="resumeSession()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold" data-i18n="resumeBtn">Teruskan Sesi →</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div class="sm:col-span-2">
+            <label for="welcome-name" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="studentName">Nama Murid / Kumpulan *</label>
+            <input id="welcome-name" type="text" maxlength="60" autocomplete="off" data-i18n-ph="studentNamePh" placeholder="cth: Aisyah binti Ahmad" class="w-full bg-white border-2 border-sky-300 rounded-xl px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-600" onkeydown="if(event.key==='Enter')startApp()">
+          </div>
+          <div>
+            <label for="welcome-class" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repClass">Kelas</label>
+            <input id="welcome-class" type="text" maxlength="30" autocomplete="off" data-i18n-ph="repClassPh" placeholder="cth: 4 Bestari" class="w-full bg-white border-2 border-sky-300 rounded-xl px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-sky-600" onkeydown="if(event.key==='Enter')startApp()">
+          </div>
+        </div>
+        <p id="welcome-error" class="hidden text-xs font-bold text-rose-600" data-i18n="nameRequired">Sila masukkan nama murid atau kumpulan dahulu.</p>
+        <button onclick="startApp()" class="mx-auto px-8 py-3 rounded-2xl bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-700 hover:to-emerald-700 text-white text-sm font-extrabold shadow-lg transition" data-i18n="startNewBtn">Mula Sesi Baharu →</button>
+      </div>
       </div>
     </div>
   </div>
@@ -221,6 +237,12 @@
 
     <!-- Tengah: Bahasa, Tahap, Mod & Meter Risiko -->
     <div class="glass-panel rounded-2xl px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-3 pointer-events-auto">
+      <!-- Status murid -->
+      <button id="student-chip" onclick="openStatusModal()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-extrabold flex items-center gap-1.5 max-w-[220px]" aria-haspopup="dialog">
+        <span aria-hidden="true">👤</span><span id="student-chip-name" class="truncate">—</span>
+        <span class="font-mono-code px-1.5 py-0.5 rounded-md bg-white border border-emerald-300 shrink-0">📍 <span id="student-chip-progress">0/7</span></span>
+      </button>
+
       <!-- Suis Bahasa -->
       <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-300" role="group" aria-label="Bahasa / Language">
         <button onclick="setLanguage('ms')" class="lang-btn-ms px-2 py-1.5 rounded-lg text-xs font-extrabold transition">BM</button>
@@ -423,10 +445,8 @@
         </div>
       </div>
 
-      <!-- Nama kumpulan (untuk rekod keputusan guru) -->
-      <div>
-        <label for="mission-group" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600" data-i18n="groupLabel">Nama Kumpulan / Murid</label>
-        <input id="mission-group" type="text" maxlength="40" data-i18n-ph="groupPh" placeholder="cth: 4 Bestari – Kumpulan 3" class="w-full mt-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500">
+      <div class="bg-emerald-50 border border-emerald-300 rounded-xl px-3 py-2 text-xs text-emerald-900 flex items-center gap-2">
+        <span aria-hidden="true">👤</span><span class="font-extrabold truncate" id="mission-student">—</span>
       </div>
 
       <!-- Senario misi (Menengah) -->
@@ -745,6 +765,35 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- MODAL: STATUS MURID (PENANDA YANG SUDAH DIJAWAB)                      -->
+  <!-- ===================================================================== -->
+  <div id="modal-status" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="status-title">
+    <div class="glass-panel-solid rounded-3xl max-w-xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border-2 border-emerald-300 modal-text">
+      <div class="shrink-0 px-5 py-4 border-b border-emerald-200 flex items-center justify-between gap-3 bg-gradient-to-r from-emerald-100 via-teal-50 to-sky-100">
+        <div class="min-w-0">
+          <h2 id="status-title" class="text-lg font-extrabold text-slate-900" data-i18n="statusTitle">Status Murid</h2>
+          <p class="text-xs text-slate-600 truncate"><b id="status-name">—</b> • <span id="status-class">—</span></p>
+        </div>
+        <button onclick="closeModal('modal-status')" class="w-9 h-9 shrink-0 rounded-full bg-white hover:bg-rose-100 text-slate-700 hover:text-rose-600 border border-slate-300 flex items-center justify-center font-bold" data-i18n-aria="close" aria-label="Tutup">✕</button>
+      </div>
+      <div class="flex-1 min-h-0 overflow-y-auto p-5 space-y-4">
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5"><div class="text-[10px] font-bold uppercase text-slate-500" data-i18n="stMarkers">Penanda Dijawab</div><div id="st-markers" class="text-xl font-extrabold text-emerald-700 font-mono-code">0/7</div></div>
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5"><div class="text-[10px] font-bold uppercase text-slate-500" data-i18n="stCorrect">Jawapan Betul</div><div id="st-correct" class="text-xl font-extrabold text-sky-700 font-mono-code">0/0</div></div>
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5"><div class="text-[10px] font-bold uppercase text-slate-500" data-i18n="stMissions">Misi Berjaya</div><div id="st-missions" class="text-xl font-extrabold text-amber-700 font-mono-code">0/0</div></div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden"><div id="st-bar" class="h-full bg-emerald-500 transition-all" style="width:0%"></div></div>
+        <ul id="status-marker-list" class="flex flex-col gap-2"></ul>
+        <p id="status-retry-note" class="text-[11px] text-slate-500"></p>
+      </div>
+      <div class="shrink-0 px-5 py-3.5 border-t border-emerald-200 bg-emerald-50 flex flex-wrap items-center justify-between gap-2">
+        <button onclick="endSession()" class="px-4 py-2 rounded-xl bg-white hover:bg-rose-50 border border-rose-300 text-rose-700 text-xs font-bold" data-i18n="endSession">Tamat Sesi / Tukar Murid</button>
+        <button onclick="closeModal('modal-status')" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold" data-i18n="close">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- MODAL 5: CMS GURU — MENU KAD → SEKSYEN BERASINGAN                     -->
   <!-- ===================================================================== -->
   <div id="modal-backend" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-md flex items-center justify-center p-2 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="cms-title">
@@ -981,60 +1030,72 @@
           </div>
         </div>
 
-        <!-- ================= SEKSYEN: REKOD & LAPORAN ================= -->
+        <!-- ================= SEKSYEN: REKOD & LAPORAN (MENGIKUT MURID) ================= -->
         <div id="cms-sec-results" class="cms-section hidden p-4 sm:p-6 space-y-4">
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
-            <h3 class="text-sm font-extrabold text-slate-900" data-i18n="reportInfoHeading">Maklumat Laporan</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <div>
-                <label for="rep-school" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repSchool">Nama Sekolah</label>
-                <input id="rep-school" type="text" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
-              </div>
-              <div>
-                <label for="rep-class" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repClass">Kelas</label>
-                <input id="rep-class" type="text" data-i18n-ph="repClassPh" placeholder="cth: 4 Bestari" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
-              </div>
-              <div>
-                <label for="rep-teacher" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repTeacher">Nama Guru</label>
-                <input id="rep-teacher" type="text" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
-              </div>
-              <div class="grid grid-cols-2 gap-2">
+          <div id="rec-list-view" class="space-y-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
+              <h3 class="text-sm font-extrabold text-slate-900" data-i18n="reportInfoHeading">Maklumat Laporan</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div>
-                  <label for="rep-from" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repFrom">Dari</label>
-                  <input id="rep-from" type="date" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2 py-2 text-xs text-slate-900" onchange="renderResultsTable()">
+                  <label for="rep-school" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repSchool">Nama Sekolah</label>
+                  <input id="rep-school" type="text" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
                 </div>
                 <div>
-                  <label for="rep-to" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repTo">Hingga</label>
-                  <input id="rep-to" type="date" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2 py-2 text-xs text-slate-900" onchange="renderResultsTable()">
+                  <label for="rep-class" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repClassFilter">Kelas (tapis)</label>
+                  <input id="rep-class" type="text" data-i18n-ph="repClassAll" placeholder="Semua kelas" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900" oninput="renderResultsTable()">
+                </div>
+                <div>
+                  <label for="rep-teacher" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repTeacher">Nama Guru</label>
+                  <input id="rep-teacher" type="text" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label for="rep-from" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repFrom">Dari</label>
+                    <input id="rep-from" type="date" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2 py-2 text-xs text-slate-900" onchange="renderResultsTable()">
+                  </div>
+                  <div>
+                    <label for="rep-to" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="repTo">Hingga</label>
+                    <input id="rep-to" type="date" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2 py-2 text-xs text-slate-900" onchange="renderResultsTable()">
+                  </div>
                 </div>
               </div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button onclick="exportResultsPDF()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow" data-i18n="resultsPdfClass">📄 Laporan Kelas (PDF)</button>
+                <button onclick="exportResultsCSV('summary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow" data-i18n="csvSummary">⬇️ CSV Ringkasan Murid</button>
+                <button onclick="exportResultsCSV('answers')" class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-400 text-emerald-800 text-xs font-extrabold" data-i18n="csvAnswers">⬇️ CSV Semua Jawapan</button>
+                <button onclick="clearResults()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 text-xs font-bold" data-i18n="resultsClear">Kosongkan Rekod</button>
+              </div>
+              <p class="text-[11px] text-slate-500" data-i18n="resultsPdfHint">Laporan PDF dibuka dalam tetingkap cetak. Pilih "Simpan sebagai PDF" sebagai pencetak.</p>
             </div>
-            <div class="flex flex-wrap gap-2 pt-1">
-              <button onclick="exportResultsPDF()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow" data-i18n="resultsPdf">📄 Jana Laporan PDF</button>
-              <button onclick="exportResultsCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow" data-i18n="resultsExport">⬇️ Eksport CSV (Excel)</button>
-              <button onclick="clearResults()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 text-xs font-bold" data-i18n="resultsClear">Kosongkan Rekod</button>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
+              <h3 class="text-sm font-extrabold text-slate-900"><span data-i18n="recListHeading">Rekod Murid</span> (<span id="results-count">0</span>)</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left">
+                  <thead class="text-slate-600 uppercase text-[10px]">
+                    <tr class="border-b border-slate-200">
+                      <th class="py-2 pr-3" data-i18n="colName">Nama</th>
+                      <th class="py-2 pr-3" data-i18n="repClass">Kelas</th>
+                      <th class="py-2 pr-3" data-i18n="colLast">Kemas Kini</th>
+                      <th class="py-2 pr-3" data-i18n="stMarkers">Penanda Dijawab</th>
+                      <th class="py-2 pr-3" data-i18n="stCorrect">Jawapan Betul</th>
+                      <th class="py-2 pr-3" data-i18n="stMissions">Misi Berjaya</th>
+                      <th class="py-2 pr-3" data-i18n="colBest">Skor Terbaik</th>
+                      <th class="py-2 pr-3" data-i18n="colAction">Tindakan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="results-table-body" class="text-slate-800"></tbody>
+                </table>
+              </div>
             </div>
-            <p class="text-[11px] text-slate-500" data-i18n="resultsPdfHint">Laporan PDF dibuka dalam tetingkap cetak. Pilih "Simpan sebagai PDF" (Save as PDF) sebagai pencetak.</p>
           </div>
-          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
-            <h3 class="text-sm font-extrabold text-slate-900"><span data-i18n="resultsHeading">Rekod Keputusan Misi</span> (<span id="results-count">0</span>)</h3>
-            <div class="overflow-x-auto">
-              <table class="w-full text-xs text-left">
-                <thead class="text-slate-600 uppercase text-[10px]">
-                  <tr class="border-b border-slate-200">
-                    <th class="py-2 pr-3" data-i18n="colDate">Tarikh</th>
-                    <th class="py-2 pr-3" data-i18n="colGroup">Kumpulan</th>
-                    <th class="py-2 pr-3" data-i18n="colScenario">Senario</th>
-                    <th class="py-2 pr-3" data-i18n="colMeasures">Langkah Dipilih</th>
-                    <th class="py-2 pr-3" data-i18n="colRisk">Risiko</th>
-                    <th class="py-2 pr-3" data-i18n="colQuiz">Kuiz Betul</th>
-                    <th class="py-2 pr-3" data-i18n="colScore">Skor</th>
-                    <th class="py-2 pr-3" data-i18n="colResult">Keputusan</th>
-                  </tr>
-                </thead>
-                <tbody id="results-table-body" class="text-slate-800"></tbody>
-              </table>
+
+          <!-- Butiran seorang murid -->
+          <div id="rec-detail-view" class="hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button onclick="showRecordList()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold" data-i18n="backToRecords">← Semua Rekod</button>
+              <button id="rec-detail-print" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow" data-i18n="printIndividual">🖨️ Cetak Laporan Individu (PDF)</button>
             </div>
+            <div id="rec-detail-body" class="space-y-4"></div>
           </div>
         </div>
 
@@ -1055,6 +1116,13 @@
               <input id="set-collapse-threshold" type="number" min="50" max="95" value="78" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono-code text-slate-900">
               <span class="text-[11px] text-slate-600" data-i18n="setThresholdHint">Apabila Indeks Risiko mencapai nilai ini, gerakan jisim berlaku.</span>
             </div>
+            <label class="flex items-start justify-between gap-3 bg-amber-50 border border-amber-300 rounded-xl p-3 cursor-pointer">
+              <span>
+                <span class="block text-sm font-bold text-slate-800" data-i18n="setRetry">Benarkan murid "Cuba Lagi" kuiz penanda</span>
+                <span class="block text-[11px] text-slate-600 mt-0.5" data-i18n="setRetryHint">Jika dimatikan, penanda yang sudah dijawab hanya memaparkan jawapan murid. Semua cubaan tetap direkodkan.</span>
+              </span>
+              <input id="set-allow-retry" type="checkbox" class="mt-1 w-5 h-5 accent-emerald-600 shrink-0">
+            </label>
             <button onclick="saveGlobalSettings()" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow" data-i18n="setSave">Simpan Tetapan</button>
           </div>
         </div>
@@ -1103,7 +1171,6 @@
         welcomeP2: '🌧️ 8.2 Faktor fizikal dan faktor manusia',
         welcomeP3: '🏘️ 8.4 Kesan di Asia Tenggara',
         welcomeP4: '🛡️ 8.5 Langkah mengurangkan risiko',
-        startBtn: 'Mula Meneroka →',
         svgProcRain: 'Hujan lebat meresap ke dalam tanih', svgProcLoose: 'Akar tidak mencengkam • struktur tanah longgar', svgProcGravity: 'Tarikan graviti: tanah bergerak cepat menuruni cerun curam',
         svgSeep: 'Air hujan meresap ke dalam tanih', svgFlowDown: 'Air bergerak menuruni cerun → aliran lumpur',
         svgRootsGrip: '✔ Akar mencengkam tanah', svgBareSoil: '✖ Tanah terdedah, mudah terhakis',
@@ -1111,7 +1178,6 @@
         welcomeBadge: '🌏 Geografi Tingkatan 4 • Bab 8',
         welcomeTo: 'Selamat Datang ke',
         welcomeDesc: 'Terokai bukit 3D, kaji faktor gerakan jisim, periksa penanda lapangan dan pilih langkah terbaik untuk menyelamatkan kampung di kaki bukit.',
-        
         
         
         
@@ -1128,7 +1194,6 @@
         showPanel: 'Kawalan',
         collapsePanel: 'Lipat panel',
         
-        
         slice3d: 'Keratan 3D',
         showPins: 'Papar Pin',
         camOverview: 'Pandangan Penuh',
@@ -1140,7 +1205,6 @@
         close: 'Tutup',
         closeWindow: 'Tutup',
         keyIndicators: 'Petunjuk Lapangan & Langkah Tindakan',
-        
         hubTitle: '📚 Nota Bergambar Bab 8: Gerakan Jisim',
         hubSub: 'Selari dengan buku teks Geografi Tingkatan 4 (m/s 102–113) • diurus melalui CMS Guru',
         quizLoading: 'Memuatkan soalan...',
@@ -1176,7 +1240,6 @@
         
         
         
-        
         hsFormHeading: 'Tambah / Edit Penanda 3D',
         hsFormHeadingEdit: 'Edit Penanda 3D',
         hsTitle: 'Tajuk Penanda',
@@ -1192,7 +1255,6 @@
         hsSummary: 'Ringkasan Lapangan',
         hsSummaryPh: 'Penerangan ringkas yang dipaparkan apabila murid klik penanda 3D ini...',
         hsSave: 'Simpan Penanda',
-        
         
         infoFormHeading: 'Tambah / Edit Nota Bergambar',
         infoTitle: 'Tajuk Nota',
@@ -1300,35 +1362,57 @@
         correctAns: 'Jawapan betul', explanationLbl: 'Penerangan',
         reportInfoHeading: 'Maklumat Laporan', repSchool: 'Nama Sekolah', repClass: 'Kelas', repClassPh: 'cth: 4 Bestari',
         repTeacher: 'Nama Guru', repFrom: 'Dari', repTo: 'Hingga',
-        resultsPdf: '📄 Jana Laporan PDF',
         resultsPdfHint: 'Laporan dibuka dalam tetingkap cetak. Pilih "Simpan sebagai PDF" (Save as PDF) sebagai pencetak.',
         repTitle: 'LAPORAN PRESTASI MISI DISASTHINK',
         repSubtitle: 'Geografi Tingkatan 4 • Bab 8: Proses dan Kesan Gerakan Jisim',
         repPeriod: 'Tempoh', repAll: 'Semua rekod', repGenerated: 'Dijana pada',
-        repSummary: 'A. Ringkasan Prestasi', repTotal: 'Jumlah misi', repSuccessRate: 'Kadar kejayaan',
-        repAvgScore: 'Purata skor', repAvgRisk: 'Purata risiko sebelum ribut', repAvgQuiz: 'Purata kuiz betul', repGoalAll: 'Capai 3/3 objektif',
-        repMeasures: 'B. Langkah 8.5 yang Dipilih', repMeasuresNote: 'Bilangan misi yang memilih setiap langkah (daripada {n} misi).',
-        repScenarios: 'C. Prestasi Mengikut Senario', repMissions: 'Misi', repSuccess: 'Berjaya',
-        repDetail: 'D. Rekod Terperinci', repNo: 'Bil.', repObj: 'Objektif',
-        repNotesHead: 'E. Nota untuk Guru',
+        repSummary: 'A. Ringkasan Prestasi', repSuccessRate: 'Kadar kejayaan',
+        repAvgScore: 'Purata skor', 
+        repMeasuresNote: 'Bilangan misi yang memilih setiap langkah (daripada {n} misi).',
+        repMissions: 'Misi', repSuccess: 'Berjaya',
+        repNo: 'Bil.', repObj: 'Objektif',
         repNote1: 'Indeks Risiko, kos RM dan kekuatan setiap langkah ialah model permainan untuk pembelajaran, bukan data sebenar.',
-        repNote2: 'Objektif: (1) periksa 4 penanda 3D, (2) jawab 3 soalan penanda dengan betul, (3) turunkan Indeks Risiko ke ≤ 35% sebelum ribut.',
         repNote3: 'Misi "Berjaya" bermaksud Indeks Risiko kekal di bawah ambang gerakan jisim ({t}%) semasa ujian hujan lebat.',
         repPrepared: 'Disediakan oleh', repChecked: 'Disemak oleh', repName: 'Nama', repDateLbl: 'Tarikh',
         tNoResults: 'Tiada rekod untuk dilaporkan.',
         tPopupBlocked: 'Tetingkap cetak disekat. Benarkan pop-up untuk halaman ini dan cuba lagi.',
-        groupLabel: 'Nama Kumpulan / Murid',
-        groupPh: 'cth: 4 Bestari – Kumpulan 3',
+        resumeAs: 'Sesi terakhir:', resumeBtn: 'Teruskan Sesi →', studentName: 'Nama Murid / Kumpulan *', studentNamePh: 'cth: Aisyah binti Ahmad',
+        nameRequired: 'Sila masukkan nama murid atau kumpulan dahulu.', startNewBtn: 'Mula Sesi Baharu →',
+        statusTitle: 'Status Murid', stMarkers: 'Penanda Dijawab', stCorrect: 'Jawapan Betul', stMissions: 'Misi Berjaya',
+        endSession: 'Tamat Sesi / Tukar Murid', setRetry: 'Benarkan murid "Cuba Lagi" kuiz penanda',
+        setRetryHint: 'Jika dimatikan, penanda yang sudah dijawab hanya memaparkan jawapan murid. Semua cubaan tetap direkodkan.',
+        repClassFilter: 'Kelas (tapis)', repClassAll: 'Semua kelas', resultsPdfClass: '📄 Laporan Kelas (PDF)',
+        csvSummary: '⬇️ CSV Ringkasan Murid', csvAnswers: '⬇️ CSV Semua Jawapan', recListHeading: 'Rekod Murid',
+        colName: 'Nama', colLast: 'Kemas Kini', colBest: 'Skor Terbaik', colAction: 'Tindakan', colMarker: 'Penanda',
+        backToRecords: '← Semua Rekod', printIndividual: '🖨️ Cetak Laporan Individu (PDF)', view: 'Lihat', print: 'Cetak',
+        mkNotStarted: 'Belum dijawab', mkPartial: 'Sedang dijawab ({a}/{n})', mkDone: 'Selesai • {c}/{n} betul',
+        retryAllowedNote: 'Guru membenarkan "Cuba Lagi" bagi penanda yang sudah dijawab.',
+        retryLockedNote: 'Penanda yang sudah dijawab dikunci. Hanya guru boleh membenarkan "Cuba Lagi".',
+        hsQuizContinue: '🧠 Sambung Kuiz ({a}/{n} dijawab)', hsQuizDone: '✔ Sudah Dijawab ({c}/{n} betul) — Lihat Jawapan',
+        attemptLbl: 'Cubaan {n}', cEndSession: 'Tamatkan sesi {name}? Semua jawapan tetap disimpan untuk guru.',
+        cDeleteRecord: 'Padam rekod "{name}"? Tindakan ini tidak boleh dibatalkan.', tSessionStarted: '👋 Selamat datang, {name}!',
+        tNeedSession: 'Sila mulakan sesi dengan nama murid dahulu.',
+        yourAnswer: 'Jawapan murid', 
+        indTitle: 'LAPORAN INDIVIDU MURID', indSummary: 'A. Ringkasan Prestasi', indAnswers: 'B. Jawapan Kuiz Mengikut Penanda',
+        indMissions: 'C. Rekod Misi', indComment: 'D. Ulasan Guru', parentSign: 'Ibu Bapa / Penjaga',
+        sessionStart: 'Mula sesi', lastUpdate: 'Kemas kini terakhir', pctCorrect: 'Peratus betul', bestScore: 'Skor misi terbaik',
+        noMissions: 'Tiada misi dimainkan.', colQuestion: 'Soalan', colStudentAns: 'Jawapan Murid', colCorrectAns: 'Jawapan Betul', colMark: 'Status',
+        repStudents: 'Jumlah murid', repAvgMarkers: 'Purata penanda dijawab', repAvgCorrectPct: 'Purata peratus betul', repMissionsTotal: 'Jumlah misi',
+        repStudentTable: 'B. Senarai Murid', repItem: 'C. Analisis Item Soalan',
+        repItemNote: 'Peratus murid yang menjawab dengan betul (cubaan terkini). Soalan berperatus rendah perlu diberi perhatian semasa PdP.',
+        repAnsweredBy: 'Dijawab', repMeasures2: 'D. Langkah 8.5 yang Dipilih dalam Misi', repScenarios2: 'E. Prestasi Misi Mengikut Senario', repNotesHead2: 'F. Nota untuk Guru',
+        repNote2b: 'Objektif misi: (1) periksa 4 penanda 3D, (2) jawab 3 soalan penanda dengan betul, (3) turunkan Indeks Risiko ke ≤ 35% sebelum ribut.',
+        repNote4: 'Statistik jawapan menggunakan cubaan terkini bagi setiap penanda. Semua cubaan disenaraikan dalam laporan individu.',
+        
         scenarioLabel: 'Senario Kawasan',
         presetTypes: 'Rajah: Empat Jenis Gerakan Jisim',
         presetEffects: 'Rajah: Kesan Aliran Lumpur & Tanah Runtuh',
         presetMeasures: 'Rajah: Langkah Mengurangkan Risiko',
-        resultsHeading: 'Rekod Keputusan Misi',
-        resultsExport: '⬇️ Eksport CSV (Excel)',
+        
         resultsClear: 'Kosongkan Rekod',
         resultsEmpty: 'Belum ada rekod misi.',
-        colDate: 'Tarikh', colGroup: 'Kumpulan', colScenario: 'Senario', colMeasures: 'Langkah Dipilih',
-        colRisk: 'Risiko (Sebelum → Ribut)', colQuiz: 'Kuiz Betul', colScore: 'Skor', colResult: 'Keputusan', colObjectives: 'Objektif Tercapai',
+        colDate: 'Tarikh', colScenario: 'Senario', colMeasures: 'Langkah Dipilih',
+        colRisk: 'Risiko (Sebelum → Ribut)', colScore: 'Skor', colResult: 'Keputusan', 
         resultWin: 'Berjaya', resultLose: 'Gagal',
         cClearResults: 'Padam SEMUA rekod keputusan misi dalam pelayar ini? Eksport CSV dahulu jika perlu.',
         tResultsCleared: 'Rekod keputusan dikosongkan.',
@@ -1360,7 +1444,6 @@
         welcomeP2: '🌧️ 8.2 Physical and human factors',
         welcomeP3: '🏘️ 8.4 Effects in Southeast Asia',
         welcomeP4: '🛡️ 8.5 Measures to reduce risk',
-        startBtn: 'Start Exploring →',
         svgProcRain: 'Heavy rain seeps into the soil', svgProcLoose: 'Roots cannot grip • soil structure loose', svgProcGravity: 'Gravity: soil moves quickly down the steep slope',
         svgSeep: 'Rainwater seeps into the soil', svgFlowDown: 'Water moves downslope → mudflow',
         svgRootsGrip: '✔ Roots grip the soil', svgBareSoil: '✖ Exposed soil, easily eroded',
@@ -1368,7 +1451,6 @@
         welcomeBadge: '🌏 Form 4 Geography • Chapter 8',
         welcomeTo: 'Welcome to',
         welcomeDesc: 'Explore the 3D hillside, study the factors of mass movement, inspect field markers and choose the best measures to save the village at the foot of the hill.',
-        
         
         
         
@@ -1385,7 +1467,6 @@
         showPanel: 'Controls',
         collapsePanel: 'Collapse panel',
         
-        
         slice3d: '3D Slice',
         showPins: 'Show Pins',
         camOverview: 'Overview',
@@ -1397,7 +1478,6 @@
         close: 'Close',
         closeWindow: 'Close Window',
         keyIndicators: 'Key Field Indicators & Action Steps',
-        
         hubTitle: '📚 Visual Notes Chapter 8: Mass Movement',
         hubSub: 'Aligned with the Form 4 Geography textbook (p. 102–113) • managed via the Teacher CMS',
         quizLoading: 'Loading question...',
@@ -1433,7 +1513,6 @@
         
         
         
-        
         hsFormHeading: 'Add / Edit 3D Marker',
         hsFormHeadingEdit: 'Edit 3D Marker',
         hsTitle: 'Marker Title',
@@ -1449,7 +1528,6 @@
         hsSummary: 'Short Field Summary',
         hsSummaryPh: 'Brief description shown when a student clicks this 3D marker...',
         hsSave: 'Save Marker',
-        
         
         infoFormHeading: 'Add / Edit Visual Note',
         infoTitle: 'Note Title',
@@ -1499,7 +1577,6 @@
         defaultTag: 'Geo-Guide',
         defaultSummary: 'Field inspection marker on the slope.',
         defaultBullet: 'Monitor slope conditions regularly during heavy rain.',
-        
         
         
         
@@ -1554,35 +1631,57 @@
         correctAns: 'Correct answer', explanationLbl: 'Explanation',
         reportInfoHeading: 'Report Details', repSchool: 'School Name', repClass: 'Class', repClassPh: 'e.g., 4 Bestari',
         repTeacher: 'Teacher Name', repFrom: 'From', repTo: 'To',
-        resultsPdf: '📄 Generate PDF Report',
         resultsPdfHint: 'The report opens in a print window. Choose "Save as PDF" as the printer.',
         repTitle: 'DISASTHINK MISSION PERFORMANCE REPORT',
         repSubtitle: 'Form 4 Geography • Chapter 8: Processes and Effects of Mass Movement',
         repPeriod: 'Period', repAll: 'All records', repGenerated: 'Generated on',
-        repSummary: 'A. Performance Summary', repTotal: 'Total missions', repSuccessRate: 'Success rate',
-        repAvgScore: 'Average score', repAvgRisk: 'Average risk before storm', repAvgQuiz: 'Average correct quizzes', repGoalAll: 'Met all 3 objectives',
-        repMeasures: 'B. Measures (8.5) Chosen', repMeasuresNote: 'Number of missions that chose each measure (out of {n} missions).',
-        repScenarios: 'C. Performance by Scenario', repMissions: 'Missions', repSuccess: 'Success',
-        repDetail: 'D. Detailed Records', repNo: 'No.', repObj: 'Objectives',
-        repNotesHead: 'E. Notes for Teachers',
+        repSummary: 'A. Performance Summary', repSuccessRate: 'Success rate',
+        repAvgScore: 'Average score', 
+        repMeasuresNote: 'Number of missions that chose each measure (out of {n} missions).',
+        repMissions: 'Missions', repSuccess: 'Success',
+        repNo: 'No.', repObj: 'Objectives',
         repNote1: 'The Risk Index, RM costs and the strength of each measure are a game model for learning, not real data.',
-        repNote2: 'Objectives: (1) inspect 4 3D markers, (2) answer 3 marker questions correctly, (3) reduce the Risk Index to ≤ 35% before the storm.',
         repNote3: 'A "Success" mission means the Risk Index stayed below the mass movement threshold ({t}%) during the heavy rain test.',
         repPrepared: 'Prepared by', repChecked: 'Checked by', repName: 'Name', repDateLbl: 'Date',
         tNoResults: 'There are no records to report.',
         tPopupBlocked: 'The print window was blocked. Allow pop-ups for this page and try again.',
-        groupLabel: 'Group / Student Name',
-        groupPh: 'e.g., 4 Bestari – Group 3',
+        resumeAs: 'Last session:', resumeBtn: 'Continue Session →', studentName: 'Student / Group Name *', studentNamePh: 'e.g., Aisyah binti Ahmad',
+        nameRequired: 'Please enter a student or group name first.', startNewBtn: 'Start New Session →',
+        statusTitle: 'Student Status', stMarkers: 'Markers Answered', stCorrect: 'Correct Answers', stMissions: 'Missions Won',
+        endSession: 'End Session / Change Student', setRetry: 'Allow students to "Try Again" marker quizzes',
+        setRetryHint: 'If off, markers already answered only show the student\'s answers. Every attempt is still recorded.',
+        repClassFilter: 'Class (filter)', repClassAll: 'All classes', resultsPdfClass: '📄 Class Report (PDF)',
+        csvSummary: '⬇️ CSV Student Summary', csvAnswers: '⬇️ CSV All Answers', recListHeading: 'Student Records',
+        colName: 'Name', colLast: 'Last Update', colBest: 'Best Score', colAction: 'Actions', colMarker: 'Marker',
+        backToRecords: '← All Records', printIndividual: '🖨️ Print Individual Report (PDF)', view: 'View', print: 'Print',
+        mkNotStarted: 'Not answered', mkPartial: 'In progress ({a}/{n})', mkDone: 'Done • {c}/{n} correct',
+        retryAllowedNote: 'The teacher allows "Try Again" for markers already answered.',
+        retryLockedNote: 'Answered markers are locked. Only the teacher can allow "Try Again".',
+        hsQuizContinue: '🧠 Continue Quiz ({a}/{n} answered)', hsQuizDone: '✔ Answered ({c}/{n} correct) — View Answers',
+        attemptLbl: 'Attempt {n}', cEndSession: 'End {name}\'s session? All answers stay saved for the teacher.',
+        cDeleteRecord: 'Delete the record "{name}"? This cannot be undone.', tSessionStarted: '👋 Welcome, {name}!',
+        tNeedSession: 'Please start a session with a student name first.',
+        yourAnswer: 'Student answer', 
+        indTitle: 'INDIVIDUAL STUDENT REPORT', indSummary: 'A. Performance Summary', indAnswers: 'B. Quiz Answers by Marker',
+        indMissions: 'C. Mission Records', indComment: 'D. Teacher\'s Comments', parentSign: 'Parent / Guardian',
+        sessionStart: 'Session started', lastUpdate: 'Last updated', pctCorrect: 'Percentage correct', bestScore: 'Best mission score',
+        noMissions: 'No missions played.', colQuestion: 'Question', colStudentAns: 'Student Answer', colCorrectAns: 'Correct Answer', colMark: 'Status',
+        repStudents: 'Total students', repAvgMarkers: 'Average markers answered', repAvgCorrectPct: 'Average % correct', repMissionsTotal: 'Total missions',
+        repStudentTable: 'B. Student List', repItem: 'C. Question Item Analysis',
+        repItemNote: 'Percentage of students answering correctly (latest attempt). Questions with low percentages need attention in class.',
+        repAnsweredBy: 'Answered', repMeasures2: 'D. Measures (8.5) Chosen in Missions', repScenarios2: 'E. Mission Performance by Scenario', repNotesHead2: 'F. Notes for Teachers',
+        repNote2b: 'Mission objectives: (1) inspect 4 3D markers, (2) answer 3 marker questions correctly, (3) reduce the Risk Index to ≤ 35% before the storm.',
+        repNote4: 'Answer statistics use the latest attempt for each marker. All attempts are listed in the individual report.',
+        
         scenarioLabel: 'Area Scenario',
         presetTypes: 'Diagram: Four Types of Mass Movement',
         presetEffects: 'Diagram: Effects of Mudflows & Landslides',
         presetMeasures: 'Diagram: Risk Reduction Measures',
-        resultsHeading: 'Mission Results Log',
-        resultsExport: '⬇️ Export CSV (Excel)',
+        
         resultsClear: 'Clear Log',
         resultsEmpty: 'No mission results yet.',
-        colDate: 'Date', colGroup: 'Group', colScenario: 'Scenario', colMeasures: 'Measures Chosen',
-        colRisk: 'Risk (Before → Storm)', colQuiz: 'Quizzes Correct', colScore: 'Score', colResult: 'Result', colObjectives: 'Objectives Met',
+        colDate: 'Date', colScenario: 'Scenario', colMeasures: 'Measures Chosen',
+        colRisk: 'Risk (Before → Storm)', colScore: 'Score', colResult: 'Result', 
         resultWin: 'Success', resultLose: 'Failed',
         cClearResults: 'Delete ALL mission results in this browser? Export CSV first if needed.',
         tResultsCleared: 'Results log cleared.',
@@ -1721,6 +1820,7 @@
         missionBudget: 10000,
         missionTime: 90,
         collapseThreshold: 78,
+        allowRetry: false,
         dataVersion: 6
       },
       infographics: [
@@ -2920,6 +3020,7 @@
       uiLang = lang;
       try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* abaikan */ }
       applyStaticI18n();
+      if (typeof refreshStudentUI === 'function') refreshStudentUI();
       applyLevelText();
       if (scene) rebuild3DHotspotMarkers();
       updateAllUILists();
@@ -2930,7 +3031,9 @@
         // Kembali ke senarai seksyen semasa (borang dikosongkan supaya teks bahasa lama tidak
         // tersimpan ke dalam versi bahasa baharu)
         resetHotspotForm(); resetInfographicForm(); resetQuestionForm();
+        const detailId = (cmsCurrent === 'results' && !document.getElementById('rec-detail-view').classList.contains('hidden')) ? document.getElementById('rec-detail-view').dataset.id : null;
         if (cmsCurrent === 'home') cmsGoHome(); else cmsOpen(cmsCurrent);
+        if (detailId) showRecordDetail(detailId);
       }
       const hub = document.getElementById('modal-infographics-hub');
       if (!hub.classList.contains('hidden')) {
@@ -2945,12 +3048,6 @@
       }
       updateHeaderOffset();
       if (changed) showToast(t('tLangChanged'), 'sky');
-    }
-
-    // Tutup skrin alu-aluan dan mula
-    function startApp() {
-      closeModal('modal-level-select');
-      updateHeaderOffset();
     }
 
     // Gunakan semula semua teks & senarai (dipanggil semasa mula dan selepas tukar bahasa)
@@ -3536,12 +3633,19 @@
         bulletsUl.appendChild(li);
       });
 
-      // Butang kuiz penanda (bilangan soalan sebenar penanda ini)
-      const nQ = hotspotQuestions(hs).length;
+      // Butang kuiz penanda: belum mula / sambung / sudah dijawab (lihat jawapan)
+      const prog = markerProgress(getCurrentRecord(), hs);
       const qBtn = document.getElementById('hs-modal-quiz-btn');
-      qBtn.disabled = nQ === 0;
-      qBtn.classList.toggle('opacity-50', nQ === 0);
-      setText('hs-modal-quiz-label', nQ ? t('hsQuizBtnN', { n: nQ }) : t('hsQuizBtnNone'));
+      qBtn.disabled = prog.n === 0;
+      qBtn.classList.toggle('opacity-50', prog.n === 0);
+      qBtn.classList.toggle('from-emerald-500', prog.done);
+      qBtn.classList.toggle('to-teal-600', prog.done);
+      qBtn.classList.toggle('from-amber-500', !prog.done);
+      qBtn.classList.toggle('to-orange-500', !prog.done);
+      setText('hs-modal-quiz-label', !prog.n ? t('hsQuizBtnNone')
+        : prog.done ? t('hsQuizDone', { c: prog.correct, n: prog.n })
+        : prog.answered ? t('hsQuizContinue', { a: prog.answered, n: prog.n })
+        : t('hsQuizBtnN', { n: prog.n }));
 
       document.getElementById('modal-hotspot').classList.remove('hidden');
     }
@@ -3819,6 +3923,7 @@
         // Keluar dari misi: pulihkan bukit supaya mod Eksplorasi bermula bersih
         if (prevMode === 'mission') resetSimulation({ silent: true });
       } else {
+        if (!requireSession()) { simState.mode = prevMode; return; }
         btnMission.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500 text-white shadow flex items-center gap-1.5';
         btnExplore.className = inactive;
         sandboxPanel.classList.add('hidden');
@@ -3953,7 +4058,7 @@
       const risk = missionState.preStormRisk != null ? missionState.preStormRisk : simState.riskIndex;
       return {
         inspect: missionState.inspectedHotspots.size >= g.inspect,
-        quiz: missionState.answeredQuestions.size >= g.quiz,
+        quiz: recordStats(getCurrentRecord()).correct >= g.quiz,
         risk: risk <= MISSION_RISK_TARGET
       };
     }
@@ -3963,7 +4068,7 @@
       const g = levelGoals();
       return [
         tx.obj1.replace('{n}', Math.min(g.inspect, missionState.inspectedHotspots.size)).replace('{m}', g.inspect),
-        tx.obj2.replace('{n}', Math.min(g.quiz, missionState.answeredQuestions.size)).replace('{m}', g.quiz),
+        tx.obj2.replace('{n}', Math.min(g.quiz, recordStats(getCurrentRecord()).correct)).replace('{m}', g.quiz),
         tx.obj3
       ];
     }
@@ -4075,12 +4180,11 @@
 
       saveMissionResult({
         date: new Date().toISOString(),
-        group: (document.getElementById('mission-group').value || '').trim(),
         scenario: missionState.scenario ? missionState.scenario.id : '',
         measures: [...missionState.purchased],
         riskBefore: missionState.preStormRisk,
         riskStorm: simState.riskIndex,
-        quizCorrect: missionState.answeredQuestions.size,
+        quizCorrect: recordStats(getCurrentRecord()).correct,
         inspected: missionState.inspectedHotspots.size,
         objectives: [obj.inspect, obj.quiz, obj.risk].filter(Boolean).length,
         score: missionState.score,
@@ -4092,30 +4196,217 @@
     }
 
     // =========================================================================
-    // 6b. REKOD KEPUTUSAN MISI (UNTUK GURU / PBD)
+    // 6b. SESI MURID & REKOD JAWAPAN (UNTUK GURU / PBD)
+    //     Satu rekod bagi setiap murid/kumpulan: semua jawapan kuiz (setiap cubaan)
+    //     dan semua misi yang dimainkan.
     // =========================================================================
-    function loadResults() {
-      try { const r = JSON.parse(localStorage.getItem(RESULTS_KEY) || '[]'); return Array.isArray(r) ? r : []; }
-      catch (e) { return []; }
-    }
-    function saveMissionResult(rec) {
-      const all = loadResults();
-      all.push(rec);
-      while (all.length > 500) all.shift();
+    const RECORDS_KEY = 'disasthink_records_v2';
+    const CURRENT_KEY = 'disasthink_current_session';
+    let currentRecordId = null;
+
+    function newRecordId() { return 'rec-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+    function loadRecords() {
       try {
-        localStorage.setItem(RESULTS_KEY, JSON.stringify(all));
-        showToast(t('tResultSaved'), 'sky');
-      } catch (e) { showToast(t('tStorageFull'), 'rose'); }
+        const raw = localStorage.getItem(RECORDS_KEY);
+        if (raw) { const r = JSON.parse(raw); return Array.isArray(r) ? r : []; }
+        // Migrasi rekod misi versi lama (satu baris = satu misi) → satu rekod bagi setiap nama
+        const old = JSON.parse(localStorage.getItem(RESULTS_KEY) || '[]');
+        if (!Array.isArray(old) || !old.length) return [];
+        const byName = {};
+        old.forEach(m => {
+          const name = String(m.group || '').trim() || t('defaultGroup');
+          const rec = byName[name] || (byName[name] = { id: newRecordId(), name, cls: '', startedAt: m.date, updatedAt: m.date, attempts: {}, answers: [], missions: [] });
+          rec.missions.push(m);
+          if (m.date > rec.updatedAt) rec.updatedAt = m.date;
+          if (m.date < rec.startedAt) rec.startedAt = m.date;
+        });
+        const list = Object.values(byName);
+        localStorage.setItem(RECORDS_KEY, JSON.stringify(list));
+        return list;
+      } catch (e) { return []; }
     }
+    function saveRecords(list) {
+      try { localStorage.setItem(RECORDS_KEY, JSON.stringify(list)); return true; }
+      catch (e) { showToast(t('tStorageFull'), 'rose'); return false; }
+    }
+    function getCurrentRecord() {
+      return currentRecordId ? (loadRecords().find(r => r.id === currentRecordId) || null) : null;
+    }
+    function updateCurrentRecord(fn) {
+      const list = loadRecords();
+      const rec = list.find(r => r.id === currentRecordId);
+      if (!rec) return null;
+      rec.attempts = rec.attempts || {}; rec.answers = rec.answers || []; rec.missions = rec.missions || [];
+      fn(rec);
+      rec.updatedAt = new Date().toISOString();
+      saveRecords(list);
+      return rec;
+    }
+
+    // ---------- Kemajuan penanda & statistik murid ----------
+    function attemptOf(rec, hsId) { return (rec && rec.attempts && rec.attempts[hsId]) || 1; }
+    function markerProgress(rec, hs) {
+      const qs = hotspotQuestions(hs);
+      const att = attemptOf(rec, hs.id);
+      const byQ = {};
+      ((rec && rec.answers) || []).filter(a => a.hs === hs.id && a.attempt === att).forEach(a => { byQ[a.q] = a; });
+      const answered = qs.filter(q => byQ[q.id]).length;
+      const correct = qs.filter(q => byQ[q.id] && byQ[q.id].correct).length;
+      return { n: qs.length, answered, correct, done: qs.length > 0 && answered >= qs.length, attempt: att, byQ, qs };
+    }
+    function recordStats(rec) {
+      let done = 0, answered = 0, correct = 0, totalQ = 0;
+      appDB.hotspots.forEach(hs => {
+        const p = markerProgress(rec, hs);
+        if (p.done) done++;
+        answered += p.answered; correct += p.correct; totalQ += p.n;
+      });
+      const missions = (rec && rec.missions) || [];
+      return {
+        done, total: appDB.hotspots.length, answered, correct, totalQ,
+        pct: answered ? Math.round(correct / answered * 100) : 0,
+        missions: missions.length, won: missions.filter(m => m.survived).length,
+        best: missions.reduce((a, m) => Math.max(a, Number(m.score) || 0), 0)
+      };
+    }
+
+    // ---------- Sesi: mula, sambung, tamat ----------
+    function showWelcome() {
+      const id = (() => { try { return localStorage.getItem(CURRENT_KEY); } catch (e) { return null; } })();
+      const rec = id ? loadRecords().find(r => r.id === id) : null;
+      document.getElementById('resume-box').classList.toggle('hidden', !rec);
+      if (rec) {
+        const st = recordStats(rec);
+        setText('resume-name', rec.name + (rec.cls ? ` (${rec.cls})` : ''));
+        setText('resume-progress', `• 📍 ${st.done}/${st.total}`);
+      }
+      document.getElementById('welcome-error').classList.add('hidden');
+      document.getElementById('modal-level-select').classList.remove('hidden');
+    }
+
+    function startApp() {
+      const nameEl = document.getElementById('welcome-name');
+      const name = nameEl.value.trim();
+      if (!name) {
+        document.getElementById('welcome-error').classList.remove('hidden');
+        nameEl.focus();
+        return;
+      }
+      const cls = document.getElementById('welcome-class').value.trim();
+      const now = new Date().toISOString();
+      const list = loadRecords();
+      const rec = { id: newRecordId(), name, cls, startedAt: now, updatedAt: now, attempts: {}, answers: [], missions: [] };
+      list.push(rec);
+      if (!saveRecords(list)) return;
+      beginSession(rec.id, true);
+      showToast(t('tSessionStarted', { name }), 'emerald');
+    }
+
+    function resumeSession() {
+      let id = null;
+      try { id = localStorage.getItem(CURRENT_KEY); } catch (e) { /* abaikan */ }
+      if (id && loadRecords().some(r => r.id === id)) beginSession(id, false);
+    }
+
+    function beginSession(id, isNew) {
+      currentRecordId = id;
+      try { localStorage.setItem(CURRENT_KEY, id); } catch (e) { /* abaikan */ }
+      closeModal('modal-level-select');
+      if (isNew) {
+        missionState.inspectedHotspots.clear();
+        if (simState.mode === 'mission') setAppMode('explore');
+      }
+      refreshStudentUI();
+      updateHeaderOffset();
+    }
+
+    function endSession() {
+      const rec = getCurrentRecord();
+      if (rec && !confirm(t('cEndSession', { name: rec.name }))) return;
+      currentRecordId = null;
+      try { localStorage.removeItem(CURRENT_KEY); } catch (e) { /* abaikan */ }
+      ['modal-status', 'modal-quiz', 'modal-hotspot', 'modal-debrief'].forEach(closeModal);
+      if (simState.mode === 'mission') setAppMode('explore');
+      document.getElementById('welcome-name').value = '';
+      refreshStudentUI();
+      showWelcome();
+    }
+
+    // Pastikan ada sesi sebelum murid menjawab / bermain misi
+    function requireSession() {
+      if (getCurrentRecord()) return true;
+      showToast(t('tNeedSession'), 'amber');
+      showWelcome();
+      return false;
+    }
+
+    // ---------- Paparan status murid ----------
+    function refreshStudentUI() {
+      const rec = getCurrentRecord();
+      const st = recordStats(rec);
+      setText('student-chip-name', rec ? rec.name : '—');
+      setText('student-chip-progress', `${st.done}/${st.total}`);
+      setText('mission-student', rec ? `${rec.name}${rec.cls ? ' • ' + rec.cls : ''}` : '—');
+      updateAllUILists();
+      if (simState.mode === 'mission') updateMissionHUD();
+      if (!document.getElementById('modal-status').classList.contains('hidden')) renderStatusModal();
+    }
+
+    function openStatusModal() {
+      if (!requireSession()) return;
+      renderStatusModal();
+      document.getElementById('modal-status').classList.remove('hidden');
+    }
+
+    function renderStatusModal() {
+      const rec = getCurrentRecord();
+      if (!rec) return;
+      const st = recordStats(rec);
+      setText('status-name', rec.name);
+      setText('status-class', rec.cls || '—');
+      setText('st-markers', `${st.done}/${st.total}`);
+      setText('st-correct', `${st.correct}/${st.answered}`);
+      setText('st-missions', `${st.won}/${st.missions}`);
+      document.getElementById('st-bar').style.width = `${st.total ? (st.done / st.total) * 100 : 0}%`;
+      const ul = document.getElementById('status-marker-list');
+      ul.innerHTML = '';
+      appDB.hotspots.forEach(hs => {
+        const p = markerProgress(rec, hs);
+        const state = p.done ? 'done' : p.answered ? 'partial' : 'none';
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <button class="w-full text-left flex items-center gap-3 rounded-xl border px-3 py-2.5 transition ${state === 'done' ? 'bg-emerald-50 border-emerald-300 hover:bg-emerald-100' : state === 'partial' ? 'bg-amber-50 border-amber-300 hover:bg-amber-100' : 'bg-white border-slate-200 hover:bg-slate-50'}">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center text-sm font-extrabold shrink-0 ${state === 'done' ? 'bg-emerald-500 text-white' : state === 'partial' ? 'bg-amber-400 text-slate-900' : 'bg-slate-200 text-slate-500'}">${state === 'done' ? '✔' : state === 'partial' ? '◐' : '○'}</span>
+            <span class="flex-1 min-w-0"><span class="block text-xs font-extrabold text-slate-900 truncate"></span>
+              <span class="block text-[11px] text-slate-600"></span></span>
+            ${p.attempt > 1 ? `<span class="text-[10px] font-bold text-slate-500 shrink-0">${esc(t('attemptLbl', { n: p.attempt }))}</span>` : ''}
+          </button>`;
+        li.querySelector('.text-xs').textContent = L(hs, 'title');
+        li.querySelector('.text-\\[11px\\]').textContent = state === 'done' ? t('mkDone', { c: p.correct, n: p.n })
+          : state === 'partial' ? t('mkPartial', { a: p.answered, n: p.n }) : t('mkNotStarted');
+        li.querySelector('button').onclick = () => { closeModal('modal-status'); onHotspotClicked(hs.id); };
+        ul.appendChild(li);
+      });
+      setText('status-retry-note', appDB.settings.allowRetry ? t('retryAllowedNote') : t('retryLockedNote'));
+    }
+
+    // ---------- Rekod misi ke dalam rekod murid ----------
+    function saveMissionResult(m) {
+      const rec = updateCurrentRecord(r => { r.missions.push(m); });
+      if (rec) showToast(t('tResultSaved'), 'sky');
+      refreshStudentUI();
+    }
+
+    // ---------- Pembantu teks ----------
     function scenarioName(id) {
       const sc = SCENARIOS.find(s => s.id === id);
       return sc ? (sc.title[uiLang] || sc.title.ms).replace(/^\S+\s/, '') : '—';
     }
     function measureNames(level, ids) {
-      const lvl = MITIGATIONS;
       return (ids || []).map(id => {
-        const m = lvl.find(x => x.id === id);
-        return m ? (m.nameKey ? t(m.nameKey) : (m.title[uiLang] || m.title.ms).replace(/^\S+\s/, '')) : id;
+        const m = MITIGATIONS.find(x => x.id === id);
+        return m ? t(m.nameKey) : id;
       }).join(', ');
     }
     function fmtDate(iso) {
@@ -4124,39 +4415,15 @@
       const p = n => String(n).padStart(2, '0');
       return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
     }
-    function resultRow(r) {
-      return [
-        fmtDate(r.date),
-        r.group || t('defaultGroup'),
-        r.scenario ? scenarioName(r.scenario) : '—',
-        measureNames(r.level, r.measures) || '—',
-        `${r.riskBefore}% → ${r.riskStorm}%`,
-        String(r.quizCorrect),
-        String(r.score),
-        r.survived ? t('resultWin') : t('resultLose')
-      ];
-    }
-    function renderResultsTable() {
-      const body = document.getElementById('results-table-body');
-      if (!body) return;
-      const all = filteredResults();
-      setText('results-count', all.length);
-      if (!all.length) {
-        body.innerHTML = `<tr><td colspan="8" class="py-3 text-slate-500">${esc(t('resultsEmpty'))}</td></tr>`;
-        return;
-      }
-      body.innerHTML = all.slice().reverse().slice(0, 100).map(r => {
-        const cells = resultRow(r);
-        return `<tr class="border-b border-slate-100 align-top">${cells.map((c, i) =>
-          `<td class="py-1.5 pr-3 ${i === 7 ? (r.survived ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold') : ''}">${esc(c)}</td>`).join('')}</tr>`;
-      }).join('');
-    }
-    // ---------- MAKLUMAT LAPORAN & PENAPIS TARIKH ----------
+    const optText = (q, idx) => (idx == null || idx < 0) ? '' : ((L(q, 'options') || [])[idx] || '');
+    const optLabel = (q, idx) => (idx == null || idx < 0) ? '' : `${'ABCD'[idx]}. ${optText(q, idx)}`;
+
+    // ---------- Senarai & butiran rekod dalam CMS ----------
     const REPORT_KEY = 'disasthink_report_meta';
     function loadReportMeta() {
       let meta = {};
       try { meta = JSON.parse(localStorage.getItem(REPORT_KEY) || '{}') || {}; } catch (e) { meta = {}; }
-      [['rep-school', 'school'], ['rep-class', 'cls'], ['rep-teacher', 'teacher']].forEach(([id, k]) => {
+      [['rep-school', 'school'], ['rep-teacher', 'teacher']].forEach(([id, k]) => {
         const el = document.getElementById(id);
         el.value = meta[k] || '';
         el.oninput = () => {
@@ -4165,55 +4432,186 @@
         };
       });
     }
-    function filteredResults() {
+    function reportMeta() {
+      return {
+        school: document.getElementById('rep-school').value.trim(),
+        teacher: document.getElementById('rep-teacher').value.trim(),
+        clsFilter: document.getElementById('rep-class').value.trim()
+      };
+    }
+    function filteredRecords() {
       const from = document.getElementById('rep-from').value;
       const to = document.getElementById('rep-to').value;
-      return loadResults().filter(r => {
-        const d = String(r.date || '').slice(0, 10);
-        return (!from || d >= from) && (!to || d <= to);
+      const cls = document.getElementById('rep-class').value.trim().toLowerCase();
+      return loadRecords().filter(r => {
+        const d = String(r.updatedAt || r.startedAt || '').slice(0, 10);
+        return (!from || d >= from) && (!to || d <= to) && (!cls || String(r.cls || '').toLowerCase().includes(cls));
+      }).sort((a, b) => String(a.cls || '').localeCompare(String(b.cls || '')) || String(a.name).localeCompare(String(b.name)));
+    }
+
+    function renderResultsTable() {
+      const body = document.getElementById('results-table-body');
+      if (!body) return;
+      const all = filteredRecords();
+      setText('results-count', all.length);
+      if (!all.length) {
+        body.innerHTML = `<tr><td colspan="8" class="py-3 text-slate-500">${esc(t('resultsEmpty'))}</td></tr>`;
+        return;
+      }
+      body.innerHTML = all.map(r => {
+        const st = recordStats(r);
+        return `<tr class="border-b border-slate-100 align-middle">
+          <td class="py-2 pr-3 font-bold">${esc(r.name)}${r.id === currentRecordId ? ' <span class="text-[10px] text-emerald-700">●</span>' : ''}</td>
+          <td class="py-2 pr-3">${esc(r.cls || '—')}</td>
+          <td class="py-2 pr-3 whitespace-nowrap">${esc(fmtDate(r.updatedAt))}</td>
+          <td class="py-2 pr-3 font-mono-code">${st.done}/${st.total}</td>
+          <td class="py-2 pr-3 font-mono-code">${st.correct}/${st.answered} (${st.pct}%)</td>
+          <td class="py-2 pr-3 font-mono-code">${st.won}/${st.missions}</td>
+          <td class="py-2 pr-3 font-mono-code">${st.best}</td>
+          <td class="py-2 pr-3 whitespace-nowrap">
+            <button data-rec-action="view" data-id="${esc(r.id)}" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 font-bold">${esc(t('view'))}</button>
+            <button data-rec-action="print" data-id="${esc(r.id)}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 font-bold">${esc(t('print'))}</button>
+            <button data-rec-action="delete" data-id="${esc(r.id)}" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 font-bold" aria-label="${esc(t('del'))}">🗑</button>
+          </td></tr>`;
+      }).join('');
+    }
+
+    function onRecordsTableClick(e) {
+      const btn = e.target.closest('button[data-rec-action]');
+      if (!btn) return;
+      const { recAction, id } = btn.dataset;
+      if (recAction === 'view') showRecordDetail(id);
+      else if (recAction === 'print') printIndividualReport(id);
+      else if (recAction === 'delete') deleteRecord(id);
+    }
+
+    function showRecordList() {
+      document.getElementById('rec-list-view').classList.remove('hidden');
+      document.getElementById('rec-detail-view').classList.add('hidden');
+      renderResultsTable();
+      document.getElementById('cms-scroll').scrollTop = 0;
+    }
+
+    // Kumpul jawapan mengikut penanda & cubaan untuk paparan/laporan
+    function answersByMarker(rec) {
+      return appDB.hotspots.map(hs => {
+        const attempts = {};
+        (rec.answers || []).filter(a => a.hs === hs.id).forEach(a => { (attempts[a.attempt] = attempts[a.attempt] || []).push(a); });
+        const nums = Object.keys(attempts).map(Number).sort((a, b) => b - a);
+        return { hs, progress: markerProgress(rec, hs), attempts: nums.map(n => ({ n, list: attempts[n] })) };
       });
     }
 
-    // ---------- LAPORAN PDF (TETINGKAP CETAK → "SIMPAN SEBAGAI PDF") ----------
-    function exportResultsPDF() {
-      const rows = filteredResults();
-      if (!rows.length) return showToast(t('tNoResults'), 'amber');
-      const meta = {
-        school: document.getElementById('rep-school').value.trim(),
-        cls: document.getElementById('rep-class').value.trim(),
-        teacher: document.getElementById('rep-teacher').value.trim()
-      };
-      const from = document.getElementById('rep-from').value, to = document.getElementById('rep-to').value;
-      const fmtD = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString(uiLang === 'ms' ? 'ms-MY' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); };
-      const period = (from || to) ? `${from ? fmtD(from) : '…'} – ${to ? fmtD(to) : '…'}` : t('repAll');
-      const n = rows.length;
-      const win = rows.filter(r => r.survived).length;
-      const avg = (f) => n ? rows.reduce((a, r) => a + (Number(f(r)) || 0), 0) / n : 0;
-      const allObj = rows.filter(r => Number(r.objectives) === 3).length;
-      const threshold = Number(appDB.settings.collapseThreshold) || 78;
+    function showRecordDetail(id) {
+      const rec = loadRecords().find(r => r.id === id);
+      if (!rec) return;
+      const st = recordStats(rec);
+      const box = document.getElementById('rec-detail-body');
+      const card = (l, v, c) => `<div class="bg-white border border-slate-200 rounded-xl p-3"><div class="text-[10px] font-bold uppercase text-slate-500">${esc(l)}</div><div class="text-xl font-extrabold font-mono-code ${c}">${esc(v)}</div></div>`;
+      let html = `
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="text-lg font-extrabold text-slate-900">${esc(rec.name)}</h3>
+          <p class="text-xs text-slate-600">${esc(t('repClass'))}: <b>${esc(rec.cls || '—')}</b> • ${esc(t('sessionStart'))}: ${esc(fmtDate(rec.startedAt))} • ${esc(t('lastUpdate'))}: ${esc(fmtDate(rec.updatedAt))}</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+            ${card(t('stMarkers'), `${st.done}/${st.total}`, 'text-emerald-700')}
+            ${card(t('stCorrect'), `${st.correct}/${st.answered}`, 'text-sky-700')}
+            ${card(t('pctCorrect'), `${st.pct}%`, 'text-indigo-700')}
+            ${card(t('stMissions'), `${st.won}/${st.missions}`, 'text-amber-700')}
+          </div>
+        </div>`;
+      answersByMarker(rec).forEach(({ hs, progress, attempts }) => {
+        html += `<div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h4 class="text-sm font-extrabold text-slate-900">📍 ${esc(L(hs, 'title'))}</h4>
+            <span class="text-[11px] font-bold ${progress.done ? 'text-emerald-700' : progress.answered ? 'text-amber-700' : 'text-slate-500'}">${esc(progress.done ? t('mkDone', { c: progress.correct, n: progress.n }) : progress.answered ? t('mkPartial', { a: progress.answered, n: progress.n }) : t('mkNotStarted'))}</span>
+          </div>`;
+        if (!attempts.length) html += `<p class="text-xs text-slate-500">${esc(t('mkNotStarted'))}</p>`;
+        attempts.forEach(({ n, list }) => {
+          html += `${attempts.length > 1 ? `<div class="text-[11px] font-extrabold text-slate-500 mt-2 mb-1">${esc(t('attemptLbl', { n }))}</div>` : ''}
+          <div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-[10px] uppercase text-slate-500 border-b border-slate-200">
+            <th class="text-left py-1.5 pr-2">#</th><th class="text-left py-1.5 pr-2">${esc(t('colQuestion'))}</th><th class="text-left py-1.5 pr-2">${esc(t('colStudentAns'))}</th><th class="text-left py-1.5 pr-2">${esc(t('colCorrectAns'))}</th><th class="py-1.5"></th></tr></thead><tbody>
+            ${list.map(a => { const q = appDB.questions.find(x => x.id === a.q); return `<tr class="border-b border-slate-100 align-top">
+              <td class="py-1.5 pr-2 font-mono-code text-indigo-700">Q${qNumber(a.q) || '?'}</td>
+              <td class="py-1.5 pr-2">${esc(q ? L(q, 'question') : a.q)}</td>
+              <td class="py-1.5 pr-2 ${a.correct ? 'text-emerald-700' : 'text-rose-700'} font-bold">${esc(q ? optLabel(q, a.chosen) : a.chosen)}</td>
+              <td class="py-1.5 pr-2">${esc(q ? optLabel(q, Number(q.correctIndex)) : '')}</td>
+              <td class="py-1.5 text-center font-extrabold ${a.correct ? 'text-emerald-600' : 'text-rose-600'}">${a.correct ? '✔' : '✖'}</td></tr>`; }).join('')}
+          </tbody></table></div>`;
+        });
+        html += `</div>`;
+      });
+      const ms = rec.missions || [];
+      html += `<div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm"><h4 class="text-sm font-extrabold text-slate-900 mb-2">🎯 ${esc(t('indMissions').replace(/^[A-Z]\.\s*/, ''))}</h4>
+        ${ms.length ? `<div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-[10px] uppercase text-slate-500 border-b border-slate-200">
+          <th class="text-left py-1.5 pr-2">${esc(t('colDate'))}</th><th class="text-left py-1.5 pr-2">${esc(t('colScenario'))}</th><th class="text-left py-1.5 pr-2">${esc(t('colMeasures'))}</th><th class="text-left py-1.5 pr-2">${esc(t('colRisk'))}</th><th class="text-left py-1.5 pr-2">${esc(t('colScore'))}</th><th class="text-left py-1.5">${esc(t('colResult'))}</th></tr></thead><tbody>
+          ${ms.map(m => `<tr class="border-b border-slate-100 align-top"><td class="py-1.5 pr-2 whitespace-nowrap">${esc(fmtDate(m.date))}</td><td class="py-1.5 pr-2">${esc(m.scenario ? scenarioName(m.scenario) : '—')}</td><td class="py-1.5 pr-2">${esc(measureNames(null, m.measures) || '—')}</td><td class="py-1.5 pr-2 font-mono-code">${esc(`${m.riskBefore}% → ${m.riskStorm}%`)}</td><td class="py-1.5 pr-2 font-mono-code">${esc(m.score)}</td><td class="py-1.5 font-bold ${m.survived ? 'text-emerald-700' : 'text-rose-700'}">${esc(m.survived ? t('resultWin') : t('resultLose'))}</td></tr>`).join('')}
+          </tbody></table></div>` : `<p class="text-xs text-slate-500">${esc(t('noMissions'))}</p>`}</div>`;
+      box.innerHTML = html;
+      document.getElementById('rec-detail-print').onclick = () => printIndividualReport(id);
+      document.getElementById('rec-detail-view').dataset.id = id;
+      document.getElementById('rec-list-view').classList.add('hidden');
+      document.getElementById('rec-detail-view').classList.remove('hidden');
+      document.getElementById('cms-scroll').scrollTop = 0;
+    }
 
-      const kpis = [
-        [t('repTotal'), String(n)],
-        [t('repSuccessRate'), `${Math.round(win / n * 100)}%`, `${win}/${n}`],
-        [t('repAvgScore'), Math.round(avg(r => r.score)).toLocaleString('en-US')],
-        [t('repAvgRisk'), `${Math.round(avg(r => r.riskBefore))}%`],
-        [t('repAvgQuiz'), avg(r => r.quizCorrect).toFixed(1)],
-        [t('repGoalAll'), `${allObj}/${n}`]
-      ];
-      const measureRows = MITIGATIONS.map(m => {
-        const c = rows.filter(r => (r.measures || []).includes(m.id)).length;
-        return { name: t(m.nameKey), c, pct: Math.round(c / n * 100) };
-      }).sort((a, b) => b.c - a.c);
-      const scenRows = SCENARIOS.map(sc => {
-        const rs = rows.filter(r => r.scenario === sc.id);
-        const w = rs.filter(r => r.survived).length;
-        const sAvg = rs.length ? Math.round(rs.reduce((a, r) => a + (Number(r.score) || 0), 0) / rs.length) : 0;
-        return { name: (sc.title[uiLang] || sc.title.ms).replace(/^\S+\s/, ''), n: rs.length, w, avg: sAvg };
-      }).filter(x => x.n);
+    function deleteRecord(id) {
+      const list = loadRecords();
+      const rec = list.find(r => r.id === id);
+      if (!rec || !confirm(t('cDeleteRecord', { name: rec.name }))) return;
+      saveRecords(list.filter(r => r.id !== id));
+      if (id === currentRecordId) { currentRecordId = null; try { localStorage.removeItem(CURRENT_KEY); } catch (e) { /* abaikan */ } }
+      renderResultsTable();
+      updateCmsCounts();
+      refreshStudentUI();
+    }
 
-      const e = esc;
-      const html = `<!DOCTYPE html><html lang="${uiLang}"><head><meta charset="UTF-8"><title>${e(t('repTitle'))}</title>
-<style>
+    function clearResults() {
+      if (!confirm(t('cClearResults'))) return;
+      try { localStorage.removeItem(RECORDS_KEY); localStorage.removeItem(RESULTS_KEY); localStorage.removeItem(CURRENT_KEY); } catch (e) { /* abaikan */ }
+      saveRecords([]);
+      currentRecordId = null;
+      renderResultsTable();
+      updateCmsCounts();
+      refreshStudentUI();
+      showToast(t('tResultsCleared'), 'amber');
+    }
+
+    // ---------- CSV (ringkasan murid / semua jawapan) ----------
+    function downloadCSV(rows, filename) {
+      const csvCell = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const blob = new Blob(['\ufeff' + rows.map(r => r.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(t('tExported'), 'sky');
+    }
+    function exportResultsCSV(kind) {
+      const recs = filteredRecords();
+      if (!recs.length) return showToast(t('tNoResults'), 'amber');
+      const day = new Date().toISOString().slice(0, 10);
+      if (kind === 'answers') {
+        const rows = [[t('colName'), t('repClass'), t('colDate'), t('colMarker'), t('attemptLbl', { n: '' }).trim(), 'Q', t('colQuestion'), t('colStudentAns'), t('colCorrectAns'), t('colMark'), t('pts')]];
+        recs.forEach(r => (r.answers || []).forEach(a => {
+          const q = appDB.questions.find(x => x.id === a.q);
+          const hs = appDB.hotspots.find(h => h.id === a.hs);
+          rows.push([r.name, r.cls || '', fmtDate(a.at), hs ? L(hs, 'title') : a.hs, a.attempt, `Q${qNumber(a.q) || '?'}`,
+            q ? L(q, 'question') : a.q, q ? optLabel(q, a.chosen) : a.chosen, q ? optLabel(q, Number(q.correctIndex)) : '',
+            a.correct ? t('resultWin') : t('quizWrong').replace(/^\S+\s/, ''), a.correct ? a.pts : 0]);
+        }));
+        return downloadCSV(rows, `disasthink-jawapan-${day}.csv`);
+      }
+      const rows = [[t('colName'), t('repClass'), t('sessionStart'), t('lastUpdate'), t('stMarkers'), t('stCorrect'), t('pctCorrect'), t('repMissionsTotal'), t('stMissions'), t('colBest')]];
+      recs.forEach(r => {
+        const st = recordStats(r);
+        rows.push([r.name, r.cls || '', fmtDate(r.startedAt), fmtDate(r.updatedAt), `${st.done}/${st.total}`, `${st.correct}/${st.answered}`, `${st.pct}%`, st.missions, st.won, st.best]);
+      });
+      downloadCSV(rows, `disasthink-ringkasan-murid-${day}.csv`);
+    }
+
+    // ---------- Cetakan (PDF melalui tetingkap cetak) ----------
+    const REPORT_CSS = `
   @page { size: A4 portrait; margin: 14mm 12mm 16mm; }
   * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #0f172a; font-size: 10pt; margin: 0; }
@@ -4226,96 +4624,172 @@
   .meta td { padding: 4px 6px; border: 1px solid #cbd5e1; font-size: 9.5pt; }
   .meta td.k { background: #f1f5f9; font-weight: 700; width: 18%; }
   h2 { font-size: 11.5pt; color: #0c4a6e; border-bottom: 2px solid #0ea5e9; padding-bottom: 3px; margin: 16px 0 8px; break-after: avoid; }
+  h3 { font-size: 10pt; margin: 12px 0 4px; color: #0f172a; break-after: avoid; }
   .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .kpi { border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; background: #f8fafc; }
   .kpi .l { font-size: 8.5pt; color: #475569; font-weight: 600; }
   .kpi .v { font-size: 16pt; font-weight: 800; color: #0f172a; margin-top: 2px; }
   .kpi .s { font-size: 8pt; color: #64748b; }
   .bar-row { display: grid; grid-template-columns: 42% 1fr 70px; align-items: center; gap: 8px; margin: 4px 0; font-size: 9pt; }
-  .bar { height: 10px; background: #e2e8f0; border-radius: 6px; overflow: hidden; }
+  .bar { height: 10px; background: #e2e8f0; border-radius: 6px; overflow: hidden; display: block; }
   .bar > i { display: block; height: 100%; background: #0ea5e9; }
+  .bar.lo > i { background: #f43f5e; } .bar.mid > i { background: #f59e0b; } .bar.hi > i { background: #10b981; }
   .note { font-size: 8.5pt; color: #64748b; margin: 2px 0 6px; }
   .grid th, .grid td { border: 1px solid #cbd5e1; padding: 4px 5px; font-size: 8.5pt; vertical-align: top; text-align: left; }
   .grid th { background: #e0f2fe; color: #0c4a6e; font-weight: 700; }
   .grid tr:nth-child(even) td { background: #f8fafc; }
   .grid tr { break-inside: avoid; }
-  .ok { color: #047857; font-weight: 700; } .no { color: #b91c1c; font-weight: 700; }
+  .ok { color: #047857; font-weight: 700; } .no { color: #b91c1c; font-weight: 700; } .muted { color: #64748b; }
   .c { text-align: center !important; } .r { text-align: right !important; }
   ul.notes { margin: 0; padding-left: 18px; font-size: 9pt; color: #334155; } ul.notes li { margin: 3px 0; }
+  .lines div { border-bottom: 1px dotted #94a3b8; height: 22px; }
   .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 22px; break-inside: avoid; }
   .sign div { font-size: 9pt; } .sign .line { border-bottom: 1px solid #0f172a; height: 34px; margin-bottom: 4px; }
   .foot { margin-top: 18px; font-size: 8pt; color: #64748b; border-top: 1px solid #cbd5e1; padding-top: 6px; display: flex; justify-content: space-between; }
-</style></head><body>
-  <div class="band"><div><h1>${e(t('repTitle'))}</h1><p>${e(t('repSubtitle'))}</p></div><div class="logo">DISAS<span style="color:#0ea5e9">THINK</span></div></div>
-  <table class="meta"><tr><td class="k">${e(t('repSchool'))}</td><td>${e(meta.school || '—')}</td><td class="k">${e(t('repClass'))}</td><td>${e(meta.cls || '—')}</td></tr>
-  <tr><td class="k">${e(t('repTeacher'))}</td><td>${e(meta.teacher || '—')}</td><td class="k">${e(t('repPeriod'))}</td><td>${e(period)}</td></tr></table>
+  .pagebreak { break-before: page; }`;
 
-  <h2>${e(t('repSummary'))}</h2>
-  <div class="kpis">${kpis.map(k => `<div class="kpi"><div class="l">${e(k[0])}</div><div class="v">${e(k[1])}</div>${k[2] ? `<div class="s">${e(k[2])}</div>` : ''}</div>`).join('')}</div>
-
-  <h2>${e(t('repMeasures'))}</h2>
-  <p class="note">${e(t('repMeasuresNote', { n }))}</p>
-  ${measureRows.map(m => `<div class="bar-row"><span>${e(m.name)}</span><span class="bar"><i style="width:${m.pct}%"></i></span><span class="r">${m.c} (${m.pct}%)</span></div>`).join('')}
-
-  <h2>${e(t('repScenarios'))}</h2>
-  <table class="grid"><thead><tr><th>${e(t('colScenario'))}</th><th class="c">${e(t('repMissions'))}</th><th class="c">${e(t('repSuccess'))}</th><th class="c">${e(t('repSuccessRate'))}</th><th class="c">${e(t('repAvgScore'))}</th></tr></thead>
-  <tbody>${scenRows.map(s => `<tr><td>${e(s.name)}</td><td class="c">${s.n}</td><td class="c">${s.w}</td><td class="c">${Math.round(s.w / s.n * 100)}%</td><td class="c">${s.avg.toLocaleString('en-US')}</td></tr>`).join('')}</tbody></table>
-
-  <h2>${e(t('repDetail'))}</h2>
-  <table class="grid"><thead><tr><th class="c">${e(t('repNo'))}</th><th>${e(t('colDate'))}</th><th>${e(t('colGroup'))}</th><th>${e(t('colScenario'))}</th><th>${e(t('colMeasures'))}</th><th class="c">${e(t('colRisk'))}</th><th class="c">${e(t('colQuiz'))}</th><th class="c">${e(t('repObj'))}</th><th class="c">${e(t('colScore'))}</th><th class="c">${e(t('colResult'))}</th></tr></thead>
-  <tbody>${rows.map((r, i) => `<tr><td class="c">${i + 1}</td><td>${e(fmtDate(r.date))}</td><td>${e(r.group || t('defaultGroup'))}</td><td>${e(r.scenario ? scenarioName(r.scenario) : '—')}</td><td>${e(measureNames(null, r.measures) || '—')}</td><td class="c">${e(`${r.riskBefore}% → ${r.riskStorm}%`)}</td><td class="c">${e(r.quizCorrect)}</td><td class="c">${e(r.objectives)}/3</td><td class="c">${e(r.score)}</td><td class="c ${r.survived ? 'ok' : 'no'}">${e(r.survived ? t('resultWin') : t('resultLose'))}</td></tr>`).join('')}</tbody></table>
-
-  <h2>${e(t('repNotesHead'))}</h2>
-  <ul class="notes"><li>${e(t('repNote2'))}</li><li>${e(t('repNote3', { t: threshold }))}</li><li>${e(t('repNote1'))}</li></ul>
-
-  <div class="sign">
-    <div><b>${e(t('repPrepared'))}:</b><div class="line"></div>${e(t('repName'))}: ${e(meta.teacher || '')}<br>${e(t('repDateLbl'))}:</div>
-    <div><b>${e(t('repChecked'))}:</b><div class="line"></div>${e(t('repName'))}:<br>${e(t('repDateLbl'))}:</div>
-  </div>
-  <div class="foot"><span>DISASTHINK • ${e(t('repSubtitle'))}</span><span>${e(t('repGenerated'))}: ${e(fmtDate(new Date().toISOString()))}</span></div>
-  <script>window.onload = function () { setTimeout(function () { window.focus(); window.print(); }, 300); };<\/script>
-</body></html>`;
-
+    function openPrintWindow(title, bodyHtml) {
+      const html = `<!DOCTYPE html><html lang="${uiLang}"><head><meta charset="UTF-8"><title>${esc(title)}</title><style>${REPORT_CSS}</style></head><body>${bodyHtml}
+  <script>window.onload = function () { setTimeout(function () { window.focus(); window.print(); }, 300); };<\/script></body></html>`;
       const w = window.open('', '_blank');
-      if (w) {
-        w.document.open(); w.document.write(html); w.document.close();
-        return;
-      }
-      // Pop-up disekat → cetak melalui iframe tersembunyi
+      if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
       try {
         const fr = document.createElement('iframe');
         fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
         document.body.appendChild(fr);
         fr.contentDocument.open(); fr.contentDocument.write(html.replace(/<script>[\s\S]*?<\/script>/, '')); fr.contentDocument.close();
         setTimeout(() => { fr.contentWindow.focus(); fr.contentWindow.print(); setTimeout(() => fr.remove(), 2000); }, 400);
-      } catch (err) {
-        showToast(t('tPopupBlocked'), 'rose');
-      }
+      } catch (err) { showToast(t('tPopupBlocked'), 'rose'); }
     }
 
-    function exportResultsCSV() {
-      const all = filteredResults();
-      const head = [t('colDate'), t('colGroup'), t('colScenario'), t('colMeasures'), t('colRisk'), t('colQuiz'), t('colScore'), t('colResult'), t('colObjectives')];
-      const csvCell = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
-      const lines = [head.map(csvCell).join(',')].concat(all.map(r => resultRow(r).concat(`${r.objectives}/3`).map(csvCell).join(',')));
-      // BOM supaya Excel membaca huruf dengan betul
-      const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `disasthink-keputusan-misi-${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast(t('tExported'), 'sky');
+    function reportBand(title) {
+      return `<div class="band"><div><h1>${esc(title)}</h1><p>${esc(t('repSubtitle'))}</p></div><div class="logo">DISAS<span style="color:#0ea5e9">THINK</span></div></div>`;
     }
-    function clearResults() {
-      if (!confirm(t('cClearResults'))) return;
-      try { localStorage.removeItem(RESULTS_KEY); } catch (e) { /* abaikan */ }
-      renderResultsTable();
-      updateCmsCounts();
-      showToast(t('tResultsCleared'), 'amber');
+    function reportFoot() {
+      return `<div class="foot"><span>DISASTHINK • ${esc(t('repSubtitle'))}</span><span>${esc(t('repGenerated'))}: ${esc(fmtDate(new Date().toISOString()))}</span></div>`;
+    }
+    const pctBarClass = (p) => p < 50 ? 'lo' : p < 75 ? 'mid' : 'hi';
+
+    // ---------- Laporan individu ----------
+    function printIndividualReport(id) {
+      const rec = loadRecords().find(r => r.id === id);
+      if (!rec) return;
+      const meta = reportMeta();
+      const st = recordStats(rec);
+      const e = esc;
+      const kpis = [
+        [t('stMarkers'), `${st.done}/${st.total}`],
+        [t('stCorrect'), `${st.correct}/${st.answered}`],
+        [t('pctCorrect'), `${st.pct}%`],
+        [t('repMissionsTotal'), String(st.missions)],
+        [t('stMissions'), `${st.won}/${st.missions}`],
+        [t('bestScore'), String(st.best)]
+      ];
+      let answersHtml = '';
+      answersByMarker(rec).forEach(({ hs, progress, attempts }) => {
+        answersHtml += `<h3>📍 ${e(L(hs, 'title'))} <span class="muted" style="font-weight:600">— ${e(progress.done ? t('mkDone', { c: progress.correct, n: progress.n }) : progress.answered ? t('mkPartial', { a: progress.answered, n: progress.n }) : t('mkNotStarted'))}</span></h3>`;
+        if (!attempts.length) return;
+        attempts.forEach(({ n, list }) => {
+          answersHtml += `${attempts.length > 1 ? `<div class="note"><b>${e(t('attemptLbl', { n }))}</b></div>` : ''}
+          <table class="grid"><thead><tr><th class="c" style="width:7%">Q</th><th style="width:43%">${e(t('colQuestion'))}</th><th style="width:21%">${e(t('colStudentAns'))}</th><th style="width:21%">${e(t('colCorrectAns'))}</th><th class="c" style="width:8%">${e(t('colMark'))}</th></tr></thead><tbody>
+          ${list.map(a => { const q = appDB.questions.find(x => x.id === a.q); return `<tr><td class="c">Q${qNumber(a.q) || '?'}</td><td>${e(q ? L(q, 'question') : a.q)}</td><td class="${a.correct ? 'ok' : 'no'}">${e(q ? optLabel(q, a.chosen) : a.chosen)}</td><td>${e(q ? optLabel(q, Number(q.correctIndex)) : '')}</td><td class="c ${a.correct ? 'ok' : 'no'}">${a.correct ? '✔' : '✖'}</td></tr>`; }).join('')}
+          </tbody></table>`;
+        });
+      });
+      const ms = rec.missions || [];
+      const body = `${reportBand(t('indTitle'))}
+  <table class="meta"><tr><td class="k">${e(t('colName'))}</td><td>${e(rec.name)}</td><td class="k">${e(t('repClass'))}</td><td>${e(rec.cls || '—')}</td></tr>
+  <tr><td class="k">${e(t('repSchool'))}</td><td>${e(meta.school || '—')}</td><td class="k">${e(t('repTeacher'))}</td><td>${e(meta.teacher || '—')}</td></tr>
+  <tr><td class="k">${e(t('sessionStart'))}</td><td>${e(fmtDate(rec.startedAt))}</td><td class="k">${e(t('lastUpdate'))}</td><td>${e(fmtDate(rec.updatedAt))}</td></tr></table>
+  <h2>${e(t('indSummary'))}</h2>
+  <div class="kpis">${kpis.map(k => `<div class="kpi"><div class="l">${e(k[0])}</div><div class="v">${e(k[1])}</div></div>`).join('')}</div>
+  <h2>${e(t('indAnswers'))}</h2>${answersHtml}
+  <h2>${e(t('indMissions'))}</h2>
+  ${ms.length ? `<table class="grid"><thead><tr><th class="c">${e(t('repNo'))}</th><th>${e(t('colDate'))}</th><th>${e(t('colScenario'))}</th><th>${e(t('colMeasures'))}</th><th class="c">${e(t('colRisk'))}</th><th class="c">${e(t('repObj'))}</th><th class="c">${e(t('colScore'))}</th><th class="c">${e(t('colResult'))}</th></tr></thead><tbody>
+  ${ms.map((m, i) => `<tr><td class="c">${i + 1}</td><td>${e(fmtDate(m.date))}</td><td>${e(m.scenario ? scenarioName(m.scenario) : '—')}</td><td>${e(measureNames(null, m.measures) || '—')}</td><td class="c">${e(`${m.riskBefore}% → ${m.riskStorm}%`)}</td><td class="c">${e(m.objectives)}/3</td><td class="c">${e(m.score)}</td><td class="c ${m.survived ? 'ok' : 'no'}">${e(m.survived ? t('resultWin') : t('resultLose'))}</td></tr>`).join('')}
+  </tbody></table>` : `<p class="note">${e(t('noMissions'))}</p>`}
+  <h2>${e(t('indComment'))}</h2>
+  <div class="lines"><div></div><div></div><div></div></div>
+  <div class="sign">
+    <div><b>${e(t('repTeacher'))}:</b><div class="line"></div>${e(t('repName'))}: ${e(meta.teacher || '')}<br>${e(t('repDateLbl'))}:</div>
+    <div><b>${e(t('parentSign'))}:</b><div class="line"></div>${e(t('repName'))}:<br>${e(t('repDateLbl'))}:</div>
+  </div>
+  ${reportFoot()}`;
+      openPrintWindow(`${t('indTitle')} — ${rec.name}`, body);
+    }
+
+    // ---------- Laporan kelas ----------
+    function exportResultsPDF() {
+      const recs = filteredRecords();
+      if (!recs.length) return showToast(t('tNoResults'), 'amber');
+      const meta = reportMeta();
+      const e = esc;
+      const from = document.getElementById('rep-from').value, to = document.getElementById('rep-to').value;
+      const period = (from || to) ? `${from || '…'} – ${to || '…'}` : t('repAll');
+      const stats = recs.map(r => ({ r, st: recordStats(r) }));
+      const n = recs.length;
+      const avg = (f) => n ? stats.reduce((a, x) => a + f(x), 0) / n : 0;
+      const missions = recs.flatMap(r => r.missions || []);
+      const mN = missions.length, mWon = missions.filter(m => m.survived).length;
+      const threshold = Number(appDB.settings.collapseThreshold) || 78;
+
+      const kpis = [
+        [t('repStudents'), String(n)],
+        [t('repAvgMarkers'), `${avg(x => x.st.done).toFixed(1)} / ${appDB.hotspots.length}`],
+        [t('repAvgCorrectPct'), `${Math.round(avg(x => x.st.pct))}%`],
+        [t('repMissionsTotal'), String(mN)],
+        [t('repSuccessRate'), mN ? `${Math.round(mWon / mN * 100)}%` : '—', mN ? `${mWon}/${mN}` : ''],
+        [t('repAvgScore'), mN ? Math.round(missions.reduce((a, m) => a + (Number(m.score) || 0), 0) / mN).toLocaleString('en-US') : '—']
+      ];
+      // Analisis item (cubaan terkini setiap penanda)
+      const items = [];
+      appDB.hotspots.forEach(hs => hotspotQuestions(hs).forEach(q => {
+        let answered = 0, correct = 0;
+        recs.forEach(r => { const a = markerProgress(r, hs).byQ[q.id]; if (a) { answered++; if (a.correct) correct++; } });
+        items.push({ q, hs, answered, correct, pct: answered ? Math.round(correct / answered * 100) : null });
+      }));
+      const measureRows = MITIGATIONS.map(m => {
+        const c = missions.filter(x => (x.measures || []).includes(m.id)).length;
+        return { name: t(m.nameKey), c, pct: mN ? Math.round(c / mN * 100) : 0 };
+      }).sort((a, b) => b.c - a.c);
+      const scenRows = SCENARIOS.map(sc => {
+        const rs = missions.filter(m => m.scenario === sc.id);
+        const w = rs.filter(m => m.survived).length;
+        return { name: (sc.title[uiLang] || sc.title.ms).replace(/^\S+\s/, ''), n: rs.length, w, avg: rs.length ? Math.round(rs.reduce((a, m) => a + (Number(m.score) || 0), 0) / rs.length) : 0 };
+      }).filter(x => x.n);
+
+      const body = `${reportBand(t('repTitle'))}
+  <table class="meta"><tr><td class="k">${e(t('repSchool'))}</td><td>${e(meta.school || '—')}</td><td class="k">${e(t('repClass'))}</td><td>${e(meta.clsFilter || t('repClassAll'))}</td></tr>
+  <tr><td class="k">${e(t('repTeacher'))}</td><td>${e(meta.teacher || '—')}</td><td class="k">${e(t('repPeriod'))}</td><td>${e(period)}</td></tr></table>
+  <h2>${e(t('repSummary'))}</h2>
+  <div class="kpis">${kpis.map(k => `<div class="kpi"><div class="l">${e(k[0])}</div><div class="v">${e(k[1])}</div>${k[2] ? `<div class="s">${e(k[2])}</div>` : ''}</div>`).join('')}</div>
+
+  <h2>${e(t('repStudentTable'))}</h2>
+  <table class="grid"><thead><tr><th class="c">${e(t('repNo'))}</th><th>${e(t('colName'))}</th><th>${e(t('repClass'))}</th><th class="c">${e(t('stMarkers'))}</th><th class="c">${e(t('stCorrect'))}</th><th class="c">%</th><th class="c">${e(t('stMissions'))}</th><th class="c">${e(t('colBest'))}</th></tr></thead><tbody>
+  ${stats.map((x, i) => `<tr><td class="c">${i + 1}</td><td>${e(x.r.name)}</td><td>${e(x.r.cls || '—')}</td><td class="c">${x.st.done}/${x.st.total}</td><td class="c">${x.st.correct}/${x.st.answered}</td><td class="c ${x.st.pct >= 75 ? 'ok' : x.st.pct < 50 && x.st.answered ? 'no' : ''}">${x.st.pct}%</td><td class="c">${x.st.won}/${x.st.missions}</td><td class="c">${x.st.best}</td></tr>`).join('')}
+  </tbody></table>
+
+  <h2 class="pagebreak">${e(t('repItem'))}</h2>
+  <p class="note">${e(t('repItemNote'))}</p>
+  <table class="grid"><thead><tr><th class="c" style="width:6%">Q</th><th style="width:20%">${e(t('colMarker'))}</th><th>${e(t('colQuestion'))}</th><th class="c" style="width:9%">${e(t('repAnsweredBy'))}</th><th style="width:22%">${e(t('pctCorrect'))}</th></tr></thead><tbody>
+  ${items.map(it => `<tr><td class="c">Q${qNumber(it.q.id)}</td><td>${e(L(it.hs, 'title'))}</td><td>${e(L(it.q, 'question'))}</td><td class="c">${it.answered}</td><td>${it.pct == null ? '<span class="muted">—</span>' : `<span class="bar ${pctBarClass(it.pct)}" style="display:inline-block;width:60%;vertical-align:middle"><i style="width:${it.pct}%"></i></span> <b>${it.pct}%</b>`}</td></tr>`).join('')}
+  </tbody></table>
+
+  ${mN ? `<h2>${e(t('repMeasures2'))}</h2>
+  <p class="note">${e(t('repMeasuresNote', { n: mN }))}</p>
+  ${measureRows.map(m => `<div class="bar-row"><span>${e(m.name)}</span><span class="bar"><i style="width:${m.pct}%"></i></span><span class="r">${m.c} (${m.pct}%)</span></div>`).join('')}
+  <h2>${e(t('repScenarios2'))}</h2>
+  <table class="grid"><thead><tr><th>${e(t('colScenario'))}</th><th class="c">${e(t('repMissions'))}</th><th class="c">${e(t('repSuccess'))}</th><th class="c">${e(t('repSuccessRate'))}</th><th class="c">${e(t('repAvgScore'))}</th></tr></thead>
+  <tbody>${scenRows.map(s => `<tr><td>${e(s.name)}</td><td class="c">${s.n}</td><td class="c">${s.w}</td><td class="c">${Math.round(s.w / s.n * 100)}%</td><td class="c">${s.avg.toLocaleString('en-US')}</td></tr>`).join('')}</tbody></table>` : ''}
+
+  <h2>${e(t('repNotesHead2'))}</h2>
+  <ul class="notes"><li>${e(t('repNote4'))}</li><li>${e(t('repNote2b'))}</li><li>${e(t('repNote3', { t: threshold }))}</li><li>${e(t('repNote1'))}</li></ul>
+  <div class="sign">
+    <div><b>${e(t('repPrepared'))}:</b><div class="line"></div>${e(t('repName'))}: ${e(meta.teacher || '')}<br>${e(t('repDateLbl'))}:</div>
+    <div><b>${e(t('repChecked'))}:</b><div class="line"></div>${e(t('repName'))}:<br>${e(t('repDateLbl'))}:</div>
+  </div>
+  ${reportFoot()}`;
+      openPrintWindow(t('repTitle'), body);
     }
 
     // =========================================================================
@@ -4581,21 +5055,31 @@
         .map(id => appDB.questions.find(q => q.id === id)).filter(Boolean).slice(0, MAX_Q_PER_HOTSPOT);
     }
 
-    function openHotspotQuiz(hotspotId) {
+    function openHotspotQuiz(hotspotId, opts = {}) {
+      if (!requireSession()) return;
       const hs = appDB.hotspots.find(h => h.id === hotspotId);
       const qs = hotspotQuestions(hs);
       if (!qs.length) return showToast(t('quizNoQs'), 'amber');
+      if (opts.retry) {
+        if (!appDB.settings.allowRetry) return;
+        updateCurrentRecord(r => { r.attempts[hs.id] = attemptOf(r, hs.id) + 1; });
+        refreshStudentUI();
+      }
+      const p = markerProgress(getCurrentRecord(), hs);
       quizSession.hotspotId = hotspotId;
       quizSession.ids = qs.map(q => q.id);
-      quizSession.idx = 0;
-      quizSession.results = [];
-      quizSession.score = 0;
-      setText('quiz-hotspot-name', `📍 ${L(hs, 'title')}`);
-      setText('quiz-running-score', '0');
-      renderCurrentQuestion();
+      quizSession.attempt = p.attempt;
+      // Jawapan yang sudah direkodkan dalam cubaan semasa dimuatkan semula (sambung kuiz)
+      quizSession.results = quizSession.ids.map(id => p.byQ[id] ? { id, correct: p.byQ[id].correct, chosen: p.byQ[id].chosen } : undefined);
+      quizSession.score = qs.reduce((a, q) => a + (p.byQ[q.id] && p.byQ[q.id].correct ? (Number(q.points) || 250) : 0), 0);
+      setText('quiz-hotspot-name', `📍 ${L(hs, 'title')}${p.attempt > 1 ? ' • ' + t('attemptLbl', { n: p.attempt }) : ''}`);
+      setText('quiz-running-score', quizSession.score);
       document.getElementById('modal-quiz').classList.remove('hidden');
+      if (p.done) { showQuizSummary(); return; }
+      quizSession.idx = quizSession.results.findIndex(r => !r);
+      renderCurrentQuestion();
     }
-    function retryHotspotQuiz() { if (quizSession.hotspotId) openHotspotQuiz(quizSession.hotspotId); }
+    function retryHotspotQuiz() { if (quizSession.hotspotId) openHotspotQuiz(quizSession.hotspotId, { retry: true }); }
 
     function currentQuizQuestion() {
       return appDB.questions.find(q => q.id === quizSession.ids[quizSession.idx]);
@@ -4642,6 +5126,10 @@
       const isCorrect = selectedIdx === correctIdx;
       const pts = Number(q.points) || 250;
       quizSession.results[quizSession.idx] = { id: q.id, correct: isCorrect, chosen: selectedIdx };
+      // Rekod setiap jawapan serta-merta ke dalam rekod murid
+      updateCurrentRecord(r => {
+        r.answers.push({ hs: quizSession.hotspotId, q: q.id, attempt: quizSession.attempt || 1, chosen: selectedIdx, correct: isCorrect, pts: isCorrect ? pts : 0, at: new Date().toISOString() });
+      });
 
       document.getElementById('quiz-options-container').querySelectorAll('button').forEach((b, idx) => {
         b.disabled = true;
@@ -4668,14 +5156,17 @@
         fbTitle.className = 'font-extrabold text-sm mb-1 text-rose-700';
       }
       setText('quiz-feedback-desc', L(q, 'explanation') || '');
+      refreshStudentUI();
       document.getElementById('btn-next-question').disabled = false;
       document.getElementById('quiz-progress-bar').style.width = `${((quizSession.idx + 1) / quizSession.ids.length) * 100}%`;
     }
 
     function nextQuizQuestion() {
       if (!quizAnsweredCurrent) return;
-      if (quizSession.idx < quizSession.ids.length - 1) {
-        quizSession.idx++;
+      const nextIdx = quizSession.results.findIndex((r, i) => !r && i > quizSession.idx);
+      const anyLeft = nextIdx >= 0 ? nextIdx : quizSession.results.findIndex(r => !r);
+      if (anyLeft >= 0) {
+        quizSession.idx = anyLeft;
         renderCurrentQuestion();
       } else {
         showQuizSummary();
@@ -4685,6 +5176,7 @@
     function showQuizSummary() {
       const n = quizSession.ids.length;
       const c = quizSession.results.filter(r => r && r.correct).length;
+      setText('quiz-running-score', quizSession.score);
       const ratio = c / n;
       setText('quiz-summary-icon', ratio >= 0.8 ? '🏆' : ratio >= 0.5 ? '🏅' : '📘');
       setText('quiz-summary-title', ratio >= 0.8 ? t('quizSumGreat') : ratio >= 0.5 ? t('quizSumGood') : t('quizSumTry'));
@@ -4692,21 +5184,27 @@
       const ul = document.getElementById('quiz-summary-list');
       ul.innerHTML = '';
       quizSession.results.forEach((r, i) => {
+        if (!r) return;
         const q = appDB.questions.find(x => x.id === r.id);
+        if (!q) return;
         const li = document.createElement('li');
         li.className = `rounded-xl border p-3 ${r.correct ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'}`;
         const head = document.createElement('div');
         head.className = `font-extrabold ${r.correct ? 'text-emerald-800' : 'text-rose-800'}`;
         head.textContent = `${r.correct ? '✔' : '✖'} ${i + 1}. ${L(q, 'question')}`;
+        const yours = document.createElement('div');
+        yours.className = `mt-1 ${r.correct ? 'text-emerald-800' : 'text-rose-800'}`;
+        yours.textContent = `${t('yourAnswer')}: ${optLabel(q, r.chosen)}`;
         const ans = document.createElement('div');
-        ans.className = 'mt-1 text-slate-700';
-        ans.textContent = `${t('correctAns')}: ${(L(q, 'options') || [])[Number(q.correctIndex)] || ''}`;
-        li.append(head, ans);
+        ans.className = 'text-slate-700';
+        ans.textContent = `${t('correctAns')}: ${optLabel(q, Number(q.correctIndex))}`;
+        li.append(head, yours, ans);
         ul.appendChild(li);
       });
       document.getElementById('quiz-question-view').classList.add('hidden');
       document.getElementById('quiz-summary-view').classList.remove('hidden');
-      document.getElementById('btn-quiz-retry').classList.remove('hidden');
+      // "Cuba Lagi" hanya jika guru membenarkannya dalam Tetapan Misi
+      document.getElementById('btn-quiz-retry').classList.toggle('hidden', !appDB.settings.allowRetry);
       const nextBtn = document.getElementById('btn-next-question');
       nextBtn.textContent = t('quizClose');
       nextBtn.disabled = false;
@@ -4754,7 +5252,7 @@
       setText('cms-count-hotspots', appDB.hotspots.length);
       setText('cms-count-infographics', appDB.infographics.length);
       setText('cms-count-questions', appDB.questions.length);
-      setText('cms-count-results', loadResults().length);
+      setText('cms-count-results', loadRecords().length);
     }
 
     function cmsGoHome() {
@@ -4775,7 +5273,7 @@
       document.getElementById('cms-back-btn').classList.remove('hidden');
       document.getElementById('cms-lang-bar').classList.toggle('hidden', !CMS_FORM_PREFIX[section]);
       setText('cms-section-sub', t(CMS_TITLE_KEY[section]));
-      if (section === 'results') { loadReportMeta(); renderResultsTable(); }
+      if (section === 'results') { loadReportMeta(); showRecordList(); }
       if (section === 'settings') populateBackendSelectDropdowns(true);
       if (CMS_FORM_PREFIX[section]) {
         renderCMSLists();
@@ -4815,6 +5313,7 @@
       document.getElementById('set-mission-budget').value = appDB.settings.missionBudget;
       document.getElementById('set-mission-time').value = appDB.settings.missionTime;
       document.getElementById('set-collapse-threshold').value = appDB.settings.collapseThreshold;
+      document.getElementById('set-allow-retry').checked = !!appDB.settings.allowRetry;
     }
 
     // Senarai semak soalan untuk satu penanda (maks. 5; soalan penanda lain dikelabukan)
@@ -5071,6 +5570,7 @@
       appDB.settings.missionBudget = clampInt(document.getElementById('set-mission-budget').value, 0, 1000000, 10000);
       appDB.settings.missionTime = clampInt(document.getElementById('set-mission-time').value, 10, 3600, 90);
       appDB.settings.collapseThreshold = clampInt(document.getElementById('set-collapse-threshold').value, 50, 95, 78);
+      appDB.settings.allowRetry = document.getElementById('set-allow-retry').checked;
       populateBackendSelectDropdowns(true);
       saveDatabase();
       recalculateRisk();
@@ -5212,13 +5712,17 @@
 
     function updateAllUILists() {
       setText('badge-infographics-count', getLevelInfographics().length);
+      const rec = (typeof getCurrentRecord === 'function') ? getCurrentRecord() : null;
       const sidebarList = document.getElementById('sidebar-hotspot-list');
-      sidebarList.innerHTML = getLevelHotspots().map(hs => `
-        <button data-hs-id="${esc(hs.id)}" class="w-full text-left px-2.5 py-2 rounded-xl bg-white/90 hover:bg-sky-100 border border-sky-200 flex items-center gap-2 transition shadow-sm">
+      sidebarList.innerHTML = getLevelHotspots().map(hs => {
+        const p = markerProgress(rec, hs);
+        const mark = p.done ? '<span class="text-emerald-600 font-extrabold shrink-0" title="✔">✔</span>' : p.answered ? `<span class="text-[10px] font-mono-code font-bold text-amber-700 shrink-0">${p.answered}/${p.n}</span>` : '';
+        return `
+        <button data-hs-id="${esc(hs.id)}" class="w-full text-left px-2.5 py-2 rounded-xl ${p.done ? 'bg-emerald-50 border-emerald-300' : 'bg-white/90 border-sky-200'} hover:bg-sky-100 border flex items-center gap-2 transition shadow-sm">
           <span class="w-2.5 h-2.5 rounded-full ${catStyle(hs.category).dot} shrink-0" aria-hidden="true"></span>
-          <span class="text-xs font-bold text-slate-800 truncate">${esc(L(hs, 'title'))}</span>
-        </button>
-      `).join('');
+          <span class="text-xs font-bold text-slate-800 truncate flex-1">${esc(L(hs, 'title'))}</span>${mark}
+        </button>`;
+      }).join('');
     }
 
     // =========================================================================
@@ -5337,7 +5841,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (simState.isPickingCoordinate) return cancelCoordinatePicker();
-      for (const id of ['modal-quiz', 'modal-hotspot', 'modal-infographics-hub', 'modal-backend']) {
+      for (const id of ['modal-quiz', 'modal-status', 'modal-hotspot', 'modal-infographics-hub', 'modal-backend']) {
         if (!document.getElementById(id).classList.contains('hidden')) { closeModal(id); return; }
       }
     });
@@ -5365,8 +5869,11 @@
         if (btn) onHotspotClicked(btn.dataset.hsId);
       });
 
+      document.getElementById('results-table-body').addEventListener('click', onRecordsTableClick);
       initThreeJS();
       refreshAllUI();
+      refreshStudentUI();
+      showWelcome();
       syncSliderUI();
     });
   </script>
