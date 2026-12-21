@@ -225,6 +225,7 @@
             <button id="btn-resume" onclick="resumeSession()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold" data-i18n="resumeBtn">Teruskan Sesi →</button>
           </div>
           <p class="text-[11px] text-slate-600" data-i18n="studentLoginHint">Pilih guru, kelas dan nama anda.</p>
+          <p id="cls-link-note" class="hidden mb-2 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-bold" role="status"></p>
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
             <div>
               <label for="sel-guru" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="roleTeacher">Guru</label>
@@ -2066,6 +2067,15 @@
         itemsAnswered: '{n} jawapan', ideasPendingBadge: '{n} cadangan TP6 menunggu penilaian',
         errBAD_CODE: 'Kod kelas salah. Semak kod yang dipaparkan oleh guru.', errNO_CLASS_CODE: 'Kelas ini belum dibuka. Minta guru anda menjana kod kelas.',
         errSTUDENT_AUTH: 'Sesi murid tamat tempoh. Log masuk semula dengan kod kelas.',
+        clsLinkCopy: 'Salin pautan Classroom',
+        clsLinkHint: 'Pautan ini sudah mengandungi guru, kelas dan kod kelas. Murid hanya perlu memilih nama.',
+        clsShare: 'Kongsi ke Classroom',
+        clsShareHint: 'Buka Google Classroom dan jadikan pautan ini Tugasan atau Bahan.',
+        clsShareBody: 'Klik pautan, pilih nama anda dan mula meneroka. Tekan "Tandakan sebagai selesai" selepas siap.',
+        tClsLinkCopied: 'Pautan disalin. Tampal dalam Tugasan Google Classroom. Jika anda menjana kod baharu, salin semula pautan.',
+        clsLinkNoCode: 'Cipta kod kelas dahulu.',
+        clsLinkBad: 'Pautan kelas tidak sah atau sudah lama. Minta pautan terbaharu daripada guru.',
+        clsLinkWelcome: 'Kelas {kelas}: pilih nama anda, kemudian tekan Mula.',
         demoBtn: 'Panel Guru (Demo)',
         demoTeacher: 'Cikgu Demo',
         demoClass1: '4 Bestari (Contoh)',
@@ -2519,6 +2529,15 @@
         itemsAnswered: '{n} answers', ideasPendingBadge: '{n} TP6 proposals awaiting review',
         errBAD_CODE: 'Wrong class code. Check the code shown by your teacher.', errNO_CLASS_CODE: 'This class is not open yet. Ask your teacher to create a class code.',
         errSTUDENT_AUTH: 'Your student session has expired. Log in again with the class code.',
+        clsLinkCopy: 'Copy Classroom link',
+        clsLinkHint: 'This link already contains the teacher, class and class code. Students only pick their name.',
+        clsShare: 'Share to Classroom',
+        clsShareHint: 'Open Google Classroom and post this link as an Assignment or Material.',
+        clsShareBody: 'Click the link, pick your name and start exploring. Press "Mark as done" when finished.',
+        tClsLinkCopied: 'Link copied. Paste it into a Google Classroom Assignment. If you generate a new code, copy the link again.',
+        clsLinkNoCode: 'Create a class code first.',
+        clsLinkBad: 'This class link is invalid or out of date. Ask your teacher for the latest link.',
+        clsLinkWelcome: 'Class {kelas}: pick your name, then press Start.',
         demoBtn: 'Teacher Panel (Demo)',
         demoTeacher: 'Demo Teacher',
         demoClass1: '4 Bestari (Sample)',
@@ -7784,6 +7803,7 @@
         if (/[?&]demo=guru\b/.test(location.search) && st.guest !== false && isGuest()) startDemoPanel();
         fillLoginSelects();
         renderAdminLoginState();
+        applyClassLinkParams();
         if (st.contentVersion) syncContent(st.contentVersion);
       } catch (err) {
         directory = null;
@@ -7962,7 +7982,7 @@
       const settings = {};
       settings[DEMO_GURU] = { allowRetry: true, missionBudget: 10000, missionTime: 90, collapseThreshold: 78, quizCount: 5, shuffleOptions: true, openMarkers: [], testMode: false, testMinutes: 0, testStart: '' };
       return { role: 'guru', guruId: DEMO_GURU, gurus: [{ id: DEMO_GURU, nama: t('demoTeacher') }], kelas, murid, answers, missions, tp, ideas,
-        codes: { 'demo-k1': 'CONTOH', 'demo-k2': 'DEMO27' }, settings, rubric: null, contentVersion: 0 };
+        codes: { 'demo-k1': 'DM4B', 'demo-k2': 'DM4C' }, settings, rubric: null, contentVersion: 0 };
     }
     const MEASURES_DEMO = ['cover', 'terrace', 'plastic', 'gabion', 'drain', 'concrete', 'law', 'campaign'];
     async function saveGuestSetting(el) {
@@ -8552,7 +8572,9 @@
         <span class="text-[10px] font-bold uppercase text-slate-500">${esc(t('lblClassCode'))}</span>
         <span class="font-mono-code font-extrabold tracking-widest px-2 py-0.5 rounded-lg ${code ? 'bg-amber-100 border border-amber-300 text-amber-900' : 'bg-slate-100 border border-slate-300 text-slate-400'}">${esc(code || '— — — —')}</span>
         <button onclick="newClassCode('${esc(k.id)}', this)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-amber-50 border border-amber-300 text-amber-800 text-[11px] font-bold" title="${esc(t('codeNewHint'))}">${esc(code ? t('codeNew') : t('codeCreate'))}</button>
-        ${code ? `<button onclick="showCodeOverlay('${esc(k.id)}')" class="px-2 py-0.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-[11px] font-bold inline-flex items-center">${ico('maximize', 'w-3 h-3 mr-1')}${esc(t('codeShow'))}</button>` : ''}
+        ${code ? `<button onclick="showCodeOverlay('${esc(k.id)}')" class="px-2 py-0.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-[11px] font-bold inline-flex items-center">${ico('maximize', 'w-3 h-3 mr-1')}${esc(t('codeShow'))}</button>
+        <button onclick="copyClassLink('${esc(k.id)}')" class="px-2 py-0.5 rounded-lg bg-white hover:bg-emerald-50 border border-emerald-400 text-emerald-800 text-[11px] font-bold inline-flex items-center" title="${esc(t('clsLinkHint'))}">${ico('link', 'w-3 h-3 mr-1')}${esc(t('clsLinkCopy'))}</button>
+        <button onclick="shareClassLink('${esc(k.id)}')" class="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold inline-flex items-center" title="${esc(t('clsShareHint'))}">${ico('graduation-cap', 'w-3 h-3 mr-1')}${esc(t('clsShare'))}</button>` : ''}
       </span>`;
     }
     async function newClassCode(kelasId, btn) {
@@ -8568,6 +8590,59 @@
         } catch (err) { showToast(apiErrorText(err), 'rose'); }
       });
     }
+    // ---------- Pautan kelas untuk Google Classroom ----------
+    // ...?k=<kelasId>&kod=<kod>: guru, kelas dan kod diisi automatik; murid hanya pilih nama
+    function classLink(kelasId) {
+      const code = (panel && panel.codes && panel.codes[kelasId]) || '';
+      if (!code) return '';
+      const base = location.href.split('?')[0].split('#')[0];
+      const api = apiUrl() && apiUrl() !== DEFAULT_API_URL ? `&api=${encodeURIComponent(apiUrl())}` : '';
+      return `${base}?k=${encodeURIComponent(kelasId)}&kod=${encodeURIComponent(code)}${api}`;
+    }
+    async function copyText(txt) {
+      try { await navigator.clipboard.writeText(txt); return true; }
+      catch (e) {
+        const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+        ta.remove(); return ok;
+      }
+    }
+    async function copyClassLink(kelasId) {
+      const url = classLink(kelasId);
+      if (!url) return showToast(t('clsLinkNoCode'), 'rose');
+      if (await copyText(url)) showToast(t('tClsLinkCopied'), 'emerald');
+      else prompt(t('clsLinkCopy'), url);
+    }
+    function shareClassLink(kelasId) {
+      const url = classLink(kelasId);
+      if (!url) return showToast(t('clsLinkNoCode'), 'rose');
+      const k = kelasById(kelasId);
+      const title = `DISASTHINK — ${k ? k.nama : ''}`;
+      const body = t('clsShareBody');
+      window.open(`https://classroom.google.com/share?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`,
+        'classroom', 'width=640,height=720,noopener');
+    }
+    // Murid membuka pautan kelas: isi guru → kelas → kod, kemudian muatkan senarai nama
+    let classLinkApplied = false;
+    function applyClassLinkParams() {
+      if (classLinkApplied || studentSession || !directory) return;
+      const q = new URLSearchParams(location.search);
+      const kid = q.get('k'), kod = (q.get('kod') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+      if (!kid || !kod) return;
+      classLinkApplied = true;
+      const k = (directory.kelas || []).find(x => x.id === kid);
+      if (!k) { showWelcome('murid'); return loginMsg(t('clsLinkBad')); }
+      showWelcome('murid');
+      document.getElementById('sel-guru').value = k.guruId;
+      onSelGuru();
+      document.getElementById('sel-kelas').value = kid;
+      document.getElementById('sel-kod').value = kod;
+      onSelKelas(true);
+      const hint = document.getElementById('cls-link-note');
+      if (hint) { hint.textContent = t('clsLinkWelcome', { kelas: k.nama }); hint.classList.remove('hidden'); }
+    }
+
     function showCodeOverlay(kelasId) {
       const k = kelasById(kelasId);
       setText('code-overlay-class', k ? k.nama : '');
