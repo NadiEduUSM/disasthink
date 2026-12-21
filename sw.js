@@ -4,7 +4,7 @@
  * TIDAK disimpan di sini — jawapan dihantar terus atau melalui baris gilir dalam aplikasi.
  * Tukar CACHE apabila mengemas kini fail supaya salinan lama dibuang.
  */
-const CACHE = 'disasthink-v1';
+const CACHE = 'disasthink-v2';
 const CORE = [
   './', './index.html', './manifest.json',
   './lib/three.min.js', './lib/OrbitControls.js', './lib/tailwind-offline.css',
