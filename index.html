@@ -827,6 +827,15 @@
       </div>
 
       <ul id="debrief-objectives" class="text-left text-xs font-semibold text-slate-700 bg-white rounded-2xl border border-slate-200 p-3 space-y-1"></ul>
+      <div id="idea-box" class="text-left bg-fuchsia-50 border border-fuchsia-200 rounded-2xl p-3 flex flex-col gap-2">
+        <h3 class="text-xs font-extrabold text-fuchsia-900 flex items-center"><svg class="ico w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span data-i18n="ideaTitle">Cadangan Idea Anda (TP6)</span></h3>
+        <p class="text-[11px] text-fuchsia-900" data-i18n="ideaPrompt"></p>
+        <textarea id="idea-text" rows="3" maxlength="3000" data-i18n-ph="ideaPh" class="w-full bg-white border border-fuchsia-300 rounded-xl px-3 py-2 text-xs text-slate-900"></textarea>
+        <div class="flex items-center justify-between gap-2">
+          <span id="idea-status" class="text-[11px] font-bold text-slate-600"></span>
+          <button id="idea-send" onclick="submitIdea()" class="px-4 py-2 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-extrabold flex items-center"><svg class="ico w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg><span data-i18n="ideaSend">Hantar Cadangan</span></button>
+        </div>
+      </div>
 
       <div class="flex flex-wrap gap-3 justify-center pt-2">
         <button onclick="closeModal('modal-debrief'); startMissionMode();" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow" data-i18n="playAgain">
@@ -852,10 +861,11 @@
         <button onclick="closeModal('modal-status')" class="w-9 h-9 shrink-0 rounded-full bg-white hover:bg-rose-100 text-slate-700 hover:text-rose-600 border border-slate-300 flex items-center justify-center font-bold" data-i18n-aria="close" aria-label="Tutup"><svg class="ico w-4 h-4 m-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="flex-1 min-h-0 overflow-y-auto p-5 space-y-4">
-        <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
           <div class="bg-white border border-slate-200 rounded-xl p-2.5"><div class="text-[10px] font-bold uppercase text-slate-500" data-i18n="stMarkers">Penanda Dijawab</div><div id="st-markers" class="text-xl font-extrabold text-emerald-700 font-mono-code">0/7</div></div>
           <div class="bg-white border border-slate-200 rounded-xl p-2.5"><div class="text-[10px] font-bold uppercase text-slate-500" data-i18n="stCorrect">Jawapan Betul</div><div id="st-correct" class="text-xl font-extrabold text-sky-700 font-mono-code">0/0</div></div>
           <div class="bg-white border border-slate-200 rounded-xl p-2.5"><div class="text-[10px] font-bold uppercase text-slate-500" data-i18n="stMissions">Misi Berjaya</div><div id="st-missions" class="text-xl font-extrabold text-amber-700 font-mono-code">0/0</div></div>
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5"><div class="text-[10px] font-bold uppercase text-slate-500" data-i18n="stIdeas">Cadangan</div><div id="st-ideas" class="text-xl font-extrabold text-fuchsia-700 font-mono-code">0</div></div>
         </div>
         <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden"><div id="st-bar" class="h-full bg-emerald-500 transition-all" style="width:0%"></div></div>
         <ul id="status-marker-list" class="flex flex-col gap-2"></ul>
@@ -967,6 +977,11 @@
               <span class="text-base font-extrabold text-slate-900" data-i18n="cardQuestions"></span>
               <span class="text-xs text-slate-600" data-i18n="cardQuestionsDesc"></span>
               <span class="text-xs font-extrabold text-amber-700 mt-1"><span id="cms-count-questions">0</span> <span data-i18n="items">item</span></span>
+            </button>
+            <button onclick="cmsOpen('archive')" data-roles="admin" class="cms-card text-left bg-white hover:bg-orange-50 border-2 border-slate-200 hover:border-orange-400 rounded-2xl p-5 shadow-sm transition flex flex-col gap-2">
+              <span class="w-11 h-11 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center"><svg class="ico w-6 h-6 m-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span>
+              <span class="text-base font-extrabold text-slate-900" data-i18n="cardArchive"></span>
+              <span class="text-xs text-slate-600" data-i18n="cardArchiveDesc"></span>
             </button>
             <button onclick="cmsOpen('backup')" data-roles="admin" class="cms-card text-left bg-white hover:bg-rose-50 border-2 border-slate-200 hover:border-rose-400 rounded-2xl p-5 shadow-sm transition flex flex-col gap-2">
               <span class="w-11 h-11 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center"><svg class="ico w-6 h-6 m-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
@@ -1308,6 +1323,25 @@
           </div>
         </div>
 
+        <!-- ================= SEKSYEN: ARKIB TAHUN (ADMIN) ================= -->
+        <div id="cms-sec-archive" class="cms-section hidden p-4 sm:p-6">
+          <div class="max-w-xl mx-auto flex flex-col gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
+              <h3 class="text-sm font-extrabold text-slate-900 flex items-center"><svg class="ico w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span data-i18n="archTitle">Arkib Akhir Tahun</span></h3>
+              <p class="text-[11px] text-slate-600" data-i18n="archHint"></p>
+              <label for="arch-label" class="block text-xs font-bold text-slate-700" data-i18n="archLabel">Label arkib</label>
+              <input id="arch-label" type="text" maxlength="20" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm">
+              <label class="flex items-center gap-2 text-xs font-bold text-slate-700"><input id="arch-roster" type="checkbox" class="w-4 h-4 accent-rose-600"><span data-i18n="archClearRoster">Kosongkan juga senarai kelas dan murid</span></label>
+              <input id="arch-confirm" type="text" data-i18n-ph="archConfirmPh" class="w-full bg-rose-50 border border-rose-300 rounded-xl px-3 py-2 text-sm font-mono-code">
+              <button id="arch-btn" onclick="archiveYear(this)" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold flex items-center justify-center"><svg class="ico w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span data-i18n="archBtn">Arkibkan Sekarang</span></button>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+              <h3 class="text-sm font-extrabold text-slate-900 mb-2" data-i18n="archList">Arkib sedia ada</h3>
+              <ul id="arch-list" class="text-xs text-slate-700 space-y-1"></ul>
+            </div>
+          </div>
+        </div>
+
         <!-- ================= SEKSYEN: AKAUN & SAMBUNGAN ================= -->
         <div id="cms-sec-account" class="cms-section hidden p-4 sm:p-6">
           <div class="max-w-xl mx-auto flex flex-col gap-4">
@@ -1333,6 +1367,11 @@
                 <button onclick="copyStudentLink()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold flex items-center"><svg class="ico w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span data-i18n="copy">Salin</span></button>
               </div>
               <p class="text-[11px] text-slate-500" data-i18n="accLinkHint"></p>
+              <div class="border-t border-slate-200 pt-3 flex flex-col gap-2">
+                <h4 class="text-xs font-extrabold text-slate-900 flex items-center"><svg class="ico w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><span data-i18n="sumTitle">Helaian Ringkasan (Looker Studio)</span></h4>
+                <p class="text-[11px] text-slate-500" data-i18n="sumHint"></p>
+                <button onclick="pushSummaryNow(this)" class="py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-extrabold flex items-center justify-center"><svg class="ico w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span data-i18n="sumBtn">Kemas Kini Ringkasan Sekarang</span></button>
+              </div>
               <div class="border-t border-slate-200 pt-3 flex flex-col gap-2">
                 <h4 class="text-xs font-extrabold text-slate-900" data-i18n="embedSection">Benamkan URL ke Dalam Fail</h4>
                 <p id="acc-embed-status" class="text-xs font-bold"></p>
@@ -1373,6 +1412,14 @@
               </span>
               <input id="set-allow-retry" type="checkbox" class="mt-1 w-5 h-5 accent-emerald-600 shrink-0">
             </label>
+            <div>
+              <label for="set-quiz-count" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="setQuizCount">Bilangan soalan setiap penanda</label>
+              <input id="set-quiz-count" type="number" min="1" max="10" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono-code text-slate-900">
+            </div>
+            <label class="flex items-start gap-3 bg-slate-50 border border-slate-300 rounded-xl p-3 cursor-pointer">
+              <span class="flex-1 text-sm font-bold text-slate-800" data-i18n="setShuffle">Kocok susunan pilihan jawapan</span>
+              <input id="set-shuffle" type="checkbox" class="mt-1 w-5 h-5 accent-emerald-600 shrink-0">
+            </label>
             <button id="set-save-btn" onclick="saveGlobalSettings()" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow" data-i18n="setSave">Simpan Tetapan</button>
           </div>
         </div>
@@ -1401,7 +1448,7 @@
     // =========================================================================
     // 0. IKON GARISAN (Lucide — lesen ISC, https://lucide.dev) — disimpan dalam fail, berfungsi luar talian
     // =========================================================================
-    const ICONS = {"award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/>","book-open": "<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>","brain": "<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294\"/><path d=\"M17.996 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.465\"/><path d=\"M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.465\"/><path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\"/>","brick-wall": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M12 9v6\"/><path d=\"M16 15v6\"/><path d=\"M16 3v6\"/><path d=\"M3 15h18\"/><path d=\"M3 9h18\"/><path d=\"M8 15v6\"/><path d=\"M8 3v6\"/>","chart-no-axes-column-increasing": "<path d=\"M5 21v-6\"/><path d=\"M12 21V9\"/><path d=\"M19 21V3\"/>","check": "<path d=\"M20 6 9 17l-5-5\"/>","circle": "<circle cx=\"12\" cy=\"12\" r=\"10\"/>","circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","circle-dashed": "<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\"/><path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\"/><path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\"/><path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\"/><path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\"/><path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\"/><path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\"/><path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\"/>","circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\"/><path d=\"M12 17h.01\"/>","circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>","clipboard-list": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","cloud-lightning": "<path d=\"M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973\"/><path d=\"m13 12-3 5h4l-3 5\"/>","cloud-rain": "<path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\"/><path d=\"M16 14v6\"/><path d=\"M8 14v6\"/><path d=\"M12 16v6\"/>","construction": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"8\" rx=\"1\"/><path d=\"M17 14v7\"/><path d=\"M7 14v7\"/><path d=\"M17 3v3\"/><path d=\"M7 3v3\"/><path d=\"M10 14 2.3 6.3\"/><path d=\"m14 6 7.7 7.7\"/><path d=\"m8 6 8 8\"/>","copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","crosshair": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"22\" x2=\"18\" y1=\"12\" y2=\"12\"/><line x1=\"6\" x2=\"2\" y1=\"12\" y2=\"12\"/><line x1=\"12\" x2=\"12\" y1=\"6\" y2=\"2\"/><line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"18\"/>","crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\"/><path d=\"M5 21h14\"/>","database": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5v14a9 3 0 0 0 18 0V5\"/><path d=\"M3 12a9 3 0 0 0 18 0\"/>","delete": "<path d=\"M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z\"/><path d=\"m12 9 6 6\"/><path d=\"m18 9-6 6\"/>","download": "<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05\"/><path d=\"M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>","edit": "<path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"/><path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\"/>","file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","gauge": "<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","home": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>","info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\"/><path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\"/><path d=\"m9 15 6-6\"/>","log-in": "<path d=\"m10 17 5-5-5-5\"/><path d=\"M15 12H3\"/><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/>","log-out": "<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","megaphone": "<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"/><path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\"/><path d=\"M8 6v8\"/>","mountain": "<path d=\"M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z\"/>","pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","pickaxe": "<path d=\"m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999\"/><path d=\"M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024\"/><path d=\"M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069\"/><path d=\"M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z\"/>","printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","road": "<path d=\"M12 17v4\"/><path d=\"M12 5V3\"/><path d=\"M12 9v3\"/><path d=\"M2.077 18.449A2 2 0 0 0 4 21h16a2 2 0 0 0 1.924-2.55l-4-14A2 2 0 0 0 16 3H8a2 2 0 0 0-1.924 1.45z\"/>","rose": "<path d=\"M17 10h-1a4 4 0 1 1 4-4v.534\"/><path d=\"M17 6h1a4 4 0 0 1 1.42 7.74l-2.29.87a6 6 0 0 1-5.339-10.68l2.069-1.31\"/><path d=\"M4.5 17c2.8-.5 4.4 0 5.5.8s1.8 2.2 2.3 3.7c-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2\"/><path d=\"M9.77 12C4 15 2 22 2 22\"/><circle cx=\"17\" cy=\"8\" r=\"2\"/>","rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><circle cx=\"6\" cy=\"5\" r=\"3\"/>","save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>","scale": "<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>","school": "<path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M18 4.933V21\"/><path d=\"m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6\"/><path d=\"m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11\"/><path d=\"M6 4.933V21\"/><circle cx=\"12\" cy=\"9\" r=\"2\"/>","search": "<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>","shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/><path d=\"M21 12h1\"/><path d=\"M18.5 4.5 18 5\"/><path d=\"M2 12h1\"/><path d=\"M12 2v1\"/><path d=\"m4.929 4.929.707.707\"/><path d=\"M12 12v6\"/>","sliders-horizontal": "<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\"/><path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\"/><path d=\"M5 21h14\"/>","stone": "<path d=\"M11.264 2.205A4 4 0 0 0 6.42 4.211l-4 8a4 4 0 0 0 1.359 5.117l6 4a4 4 0 0 0 4.438 0l6-4a4 4 0 0 0 1.576-4.592l-2-6a4 4 0 0 0-2.53-2.53z\"/><path d=\"M11.99 22 14 12l7.822 3.184\"/><path d=\"M14 12 8.47 2.302\"/>","summary": "<path d=\"M15 4H7\"/><path d=\"m18 16 3 3-3 3\"/><path d=\"M3 4v13a2 2 0 0 0 2 2h16\"/><path d=\"M7 14h7\"/><path d=\"M7 9h12\"/>","tag": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","trash-2": "<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","trees": "<path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0\"/><path d=\"M7 16v6\"/><path d=\"M13 19v3\"/><path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\"/>","triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>","upload": "<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","view": "<path d=\"M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2\"/><path d=\"M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><path d=\"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0\"/>","wifi-off": "<path d=\"M12 20h.01\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/><path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\"/><path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\"/><path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\"/><path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\"/><path d=\"m2 2 20 20\"/>","wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\"/>","x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","zap": "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>"};
+    const ICONS = {"archive": "<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"/><path d=\"M10 12h4\"/>","award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/>","book-open": "<path d=\"M12 5v16\"/><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\"/>","brain": "<path d=\"M12 18V5\"/><path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\"/><path d=\"M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294\"/><path d=\"M17.996 5.125a4 4 0 0 1 2.526 5.77\"/><path d=\"M18 18a4 4 0 0 0 2-7.465\"/><path d=\"M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517\"/><path d=\"M6 18a4 4 0 0 1-2-7.465\"/><path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\"/>","brick-wall": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M12 9v6\"/><path d=\"M16 15v6\"/><path d=\"M16 3v6\"/><path d=\"M3 15h18\"/><path d=\"M3 9h18\"/><path d=\"M8 15v6\"/><path d=\"M8 3v6\"/>","chart-column": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","chart-no-axes-column-increasing": "<path d=\"M5 21v-6\"/><path d=\"M12 21V9\"/><path d=\"M19 21V3\"/>","check": "<path d=\"M20 6 9 17l-5-5\"/>","circle": "<circle cx=\"12\" cy=\"12\" r=\"10\"/>","circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","circle-dashed": "<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\"/><path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\"/><path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\"/><path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\"/><path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\"/><path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\"/><path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\"/><path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\"/>","circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\"/><path d=\"M12 17h.01\"/>","circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>","clipboard-list": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","cloud-lightning": "<path d=\"M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973\"/><path d=\"m13 12-3 5h4l-3 5\"/>","cloud-rain": "<path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\"/><path d=\"M16 14v6\"/><path d=\"M8 14v6\"/><path d=\"M12 16v6\"/>","construction": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"8\" rx=\"1\"/><path d=\"M17 14v7\"/><path d=\"M7 14v7\"/><path d=\"M17 3v3\"/><path d=\"M7 3v3\"/><path d=\"M10 14 2.3 6.3\"/><path d=\"m14 6 7.7 7.7\"/><path d=\"m8 6 8 8\"/>","copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","crosshair": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"22\" x2=\"18\" y1=\"12\" y2=\"12\"/><line x1=\"6\" x2=\"2\" y1=\"12\" y2=\"12\"/><line x1=\"12\" x2=\"12\" y1=\"6\" y2=\"2\"/><line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"18\"/>","crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\"/><path d=\"M5 21h14\"/>","database": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5v14a9 3 0 0 0 18 0V5\"/><path d=\"M3 12a9 3 0 0 0 18 0\"/>","delete": "<path d=\"M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z\"/><path d=\"m12 9 6 6\"/><path d=\"m18 9-6 6\"/>","download": "<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05\"/><path d=\"M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>","edit": "<path d=\"M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7\"/><path d=\"M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z\"/>","file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","gauge": "<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","home": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>","info": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","layers": "<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","link": "<path d=\"m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13\"/><path d=\"m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11\"/><path d=\"m9 15 6-6\"/>","log-in": "<path d=\"m10 17 5-5-5-5\"/><path d=\"M15 12H3\"/><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/>","log-out": "<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","megaphone": "<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"/><path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\"/><path d=\"M8 6v8\"/>","mountain": "<path d=\"M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z\"/>","pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","pickaxe": "<path d=\"m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999\"/><path d=\"M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024\"/><path d=\"M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069\"/><path d=\"M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z\"/>","printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","road": "<path d=\"M12 17v4\"/><path d=\"M12 5V3\"/><path d=\"M12 9v3\"/><path d=\"M2.077 18.449A2 2 0 0 0 4 21h16a2 2 0 0 0 1.924-2.55l-4-14A2 2 0 0 0 16 3H8a2 2 0 0 0-1.924 1.45z\"/>","rose": "<path d=\"M17 10h-1a4 4 0 1 1 4-4v.534\"/><path d=\"M17 6h1a4 4 0 0 1 1.42 7.74l-2.29.87a6 6 0 0 1-5.339-10.68l2.069-1.31\"/><path d=\"M4.5 17c2.8-.5 4.4 0 5.5.8s1.8 2.2 2.3 3.7c-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2\"/><path d=\"M9.77 12C4 15 2 22 2 22\"/><circle cx=\"17\" cy=\"8\" r=\"2\"/>","rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","route": "<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><circle cx=\"6\" cy=\"5\" r=\"3\"/>","save": "<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>","scale": "<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>","school": "<path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M18 4.933V21\"/><path d=\"m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6\"/><path d=\"m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11\"/><path d=\"M6 4.933V21\"/><circle cx=\"12\" cy=\"9\" r=\"2\"/>","search": "<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","send": "<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\"/><path d=\"M20.7 3.3 9.34 14.66\"/>","settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>","shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/><path d=\"M21 12h1\"/><path d=\"M18.5 4.5 18 5\"/><path d=\"M2 12h1\"/><path d=\"M12 2v1\"/><path d=\"m4.929 4.929.707.707\"/><path d=\"M12 12v6\"/>","sliders-horizontal": "<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\"/><path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\"/><path d=\"M5 21h14\"/>","stone": "<path d=\"M11.264 2.205A4 4 0 0 0 6.42 4.211l-4 8a4 4 0 0 0 1.359 5.117l6 4a4 4 0 0 0 4.438 0l6-4a4 4 0 0 0 1.576-4.592l-2-6a4 4 0 0 0-2.53-2.53z\"/><path d=\"M11.99 22 14 12l7.822 3.184\"/><path d=\"M14 12 8.47 2.302\"/>","summary": "<path d=\"M15 4H7\"/><path d=\"m18 16 3 3-3 3\"/><path d=\"M3 4v13a2 2 0 0 0 2 2h16\"/><path d=\"M7 14h7\"/><path d=\"M7 9h12\"/>","tag": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","trash-2": "<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","trees": "<path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0\"/><path d=\"M7 16v6\"/><path d=\"M13 19v3\"/><path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\"/>","triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/><path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/><path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>","upload": "<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","view": "<path d=\"M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2\"/><path d=\"M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><path d=\"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0\"/>","wifi-off": "<path d=\"M12 20h.01\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/><path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\"/><path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\"/><path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\"/><path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\"/><path d=\"m2 2 20 20\"/>","wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\"/>","x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","zap": "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>"};
     function ico(name, cls) {
       const body = ICONS[name] || ICONS['circle'] || '';
       return `<svg class="ico ${cls || 'w-4 h-4'}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
@@ -1624,16 +1671,16 @@
         quizNoQs: 'Penanda ini belum mempunyai soalan. Tambah soalan melalui CMS Guru.',
         hsQuizBtnN: 'Jawab {n} Soalan Penanda Ini', hsQuizBtnNone: 'Tiada soalan untuk penanda ini',
         cmsMenu: '← Menu CMS', items: 'item', records: 'rekod', addNew: '＋ Tambah Baharu',
-        cardHotspots: 'Penanda 3D', cardHotspotsDesc: 'Kedudukan penanda di bukit, nota berkaitan dan 5 soalan bagi setiap penanda.',
+        cardHotspots: 'Penanda 3D', cardHotspotsDesc: 'Kedudukan penanda di bukit, nota berkaitan dan bank sehingga 10 soalan bagi setiap penanda.',
         cardInfographics: 'Nota Bergambar', cardInfographicsDesc: 'Nota subtopik 8.1–8.5 dengan rajah, penerangan dan isi penting.',
         cardQuestions: 'Bank Soalan', cardQuestionsDesc: 'Semua soalan kuiz dengan pilihan jawapan, jawapan betul dan penerangan.',
         cardResults: 'Rekod & Laporan Misi', cardResultsDesc: 'Keputusan setiap kumpulan. Eksport ke CSV atau laporan PDF.',
         cardSettings: 'Tetapan Misi', cardSettingsDesc: 'Peruntukan, tempoh kiraan detik dan ambang gerakan jisim.',
         cardBackup: 'Sandaran Data', cardBackupDesc: 'Eksport, import atau set semula semua kandungan.',
-        hsLinkedQs: 'Soalan Kuiz Penanda Ini (maks. 5)',
+        hsLinkedQs: 'Bank Soalan Penanda Ini (maks. 10; murid dapat soalan rawak)',
         hsLinkedQsHint: 'Setiap soalan hanya boleh digunakan oleh satu penanda. Soalan yang sudah digunakan penanda lain dikelabukan.',
         usedBy: 'Digunakan: {name}', notUsed: 'Belum digunakan', linkedNote: 'Nota', linkedQs: 'Soalan',
-        tMaxQ: 'Maksimum 5 soalan bagi setiap penanda.',
+        tMaxQ: 'Maksimum 10 soalan bagi setiap penanda.',
         correctAns: 'Jawapan betul', explanationLbl: 'Penerangan',
         reportInfoHeading: 'Maklumat Laporan', repSchool: 'Nama Sekolah', repClass: 'Kelas', repClassPh: 'cth: 4 Bestari',
         repTeacher: 'Nama Guru', repFrom: 'Dari', repTo: 'Hingga',
@@ -1785,7 +1832,30 @@
         svgSolif: 'Gelangsar Tanah', svgSolifSub: 'perlahan • kawasan glasier',
         modelNote: 'Nota: Indeks Risiko, kos RM, unit mm/jam dan kekuatan setiap langkah ialah MODEL PERMAINAN, bukan fakta buku teks. Buku teks menyatakan purata hujan melebihi 2,600 mm menggalakkan gerakan jisim (m/s 106).',
         rainNone: 'tiada hujan', rainLight: 'ringan', rainModerate: 'sederhana', rainHeavy: 'lebat', rainVeryHeavy: 'sangat lebat',
-        whyCreep: 'Cerun yang landai dan tanah yang mengandungi air menyebabkan tanah berganjak perlahan-lahan menuruni cerun; pokok, pagar dan tiang menjadi condong.'
+        whyCreep: 'Cerun yang landai dan tanah yang mengandungi air menyebabkan tanah berganjak perlahan-lahan menuruni cerun; pokok, pagar dan tiang menjadi condong.',
+        // --- Penambahbaikan v9: soalan rawak, kocok pilihan, semakan pelayan, cadangan TP6, arkib, ringkasan ---
+        indSummary: 'A. Ringkasan Prestasi', indTP: 'B. Tahap Penguasaan (TP)', indAnswers: 'C. Jawapan Kuiz Mengikut Penanda',
+        indIdeas: 'D. Cadangan Idea Murid (Bukti TP6)', indMissions: 'E. Rekod Misi', indComment: 'F. Ulasan Guru',
+        quizChecking: 'Menyemak jawapan…', quizPendingTitle: 'Jawapan disimpan',
+        quizPendingDesc: 'Tiada talian buat masa ini. Jawapan akan disemak oleh pelayan apabila talian pulih. Teruskan ke soalan seterusnya.',
+        quizPendingShort: 'Menunggu semakan pelayan', quizSumPending: 'Sebahagian jawapan menunggu semakan', quizNPending: '{n} menunggu semakan',
+        tKeysMissing: 'Kunci jawapan belum dimuatkan daripada pelayan. Semak sambungan dan log masuk semula.',
+        ideasHeading: 'Cadangan Idea Murid (Bukti TP6)', ideasHint: 'Baca cadangan murid dan tandakan sama ada memenuhi tafsiran TP6. Hanya cadangan "Memenuhi TP6" dikira dalam rubrik.',
+        ideasNone: 'Belum ada cadangan dihantar.', ideaPending: 'Belum dinilai', ideaMet: 'Memenuhi TP6', ideaNotMet: 'Belum memenuhi',
+        ideaMetBtn: 'Memenuhi TP6', ideaNotMetBtn: 'Belum memenuhi', ideaCommentPh: 'Ulasan guru (pilihan)', ideaNew: 'Cadangan baharu',
+        ideaCol: 'Cadangan Murid', ideaStatusCol: 'Penilaian', ideasApproved: 'Cadangan Diluluskan',
+        ideaTitle: 'Cadangan Idea Anda (TP6)', ideaPrompt: 'Cadangkan idea untuk mengurangkan risiko gerakan jisim di kawasan ini. Nyatakan langkah dan terangkan sebabnya.',
+        ideaPh: 'Contoh: Saya mencadangkan… kerana…', ideaSend: 'Hantar Cadangan', ideaTooShort: 'Tulis sekurang-kurangnya 30 aksara.',
+        ideaSent: 'Cadangan dihantar kepada guru.', ideaSentPreview: 'Mod pratonton: cadangan tidak dihantar.', stIdeas: 'Cadangan (TP6)',
+        rubMinIdeas: 'Min. cadangan diluluskan',
+        setQuizCount: 'Bilangan soalan setiap penanda (dipilih rawak daripada bank)', setShuffle: 'Kocok susunan pilihan jawapan (A–D) bagi setiap murid',
+        cardArchive: 'Arkib Tahun', cardArchiveDesc: 'Simpan data tahun ini ke helaian arkib dan mulakan tahun baharu.',
+        archTitle: 'Arkib Akhir Tahun', archLabel: 'Label arkib (contoh: 2026)', archClearRoster: 'Kosongkan juga senarai kelas dan murid (kekalkan guru)',
+        archConfirmPh: 'Taip ARKIB untuk mengesahkan', archBtn: 'Arkibkan Sekarang', archNeedConfirm: 'Taip ARKIB untuk mengesahkan.',
+        archHint: 'Jawapan, misi, TP, cadangan dan ringkasan disalin ke helaian "Arkib <label> - …" dalam Google Sheet yang sama, kemudian helaian aktif dikosongkan. Muat turun laporan PDF/CSV dahulu jika perlu.',
+        archDone: 'Arkib selesai: {n} baris jawapan disimpan.', archList: 'Arkib sedia ada', archNone: 'Belum ada arkib.',
+        sumTitle: 'Helaian Ringkasan (Looker Studio)', sumHint: 'Helaian "Ringkasan" dalam Google Sheet dikemas kini secara automatik setiap kali guru atau admin membuka rekod. Sambungkan Looker Studio kepada helaian ini untuk papan pemuka TP.',
+        sumBtn: 'Kemas Kini Ringkasan Sekarang', sumDone: 'Helaian Ringkasan dikemas kini ({n} murid).',
       },
       en: {
         loadErrTitle: 'The 3D model could not be loaded',
@@ -1970,16 +2040,16 @@
         quizNoQs: 'This marker has no questions yet. Add questions in the Teacher CMS.',
         hsQuizBtnN: 'Answer This Marker\'s {n} Questions', hsQuizBtnNone: 'No questions for this marker',
         cmsMenu: '← CMS Menu', items: 'items', records: 'records', addNew: '＋ Add New',
-        cardHotspots: '3D Markers', cardHotspotsDesc: 'Marker positions on the hill, linked note and 5 questions per marker.',
+        cardHotspots: '3D Markers', cardHotspotsDesc: 'Marker positions on the hill, linked note and a bank of up to 10 questions per marker.',
         cardInfographics: 'Visual Notes', cardInfographicsDesc: 'Notes for subtopics 8.1–8.5 with diagrams, descriptions and key points.',
         cardQuestions: 'Question Bank', cardQuestionsDesc: 'All quiz questions with options, correct answer and explanation.',
         cardResults: 'Mission Records & Reports', cardResultsDesc: 'Results for each group. Export to CSV or a PDF report.',
         cardSettings: 'Mission Settings', cardSettingsDesc: 'Allocation, countdown time and mass movement threshold.',
         cardBackup: 'Data Backup', cardBackupDesc: 'Export, import or reset all content.',
-        hsLinkedQs: 'Quiz Questions for This Marker (max 5)',
+        hsLinkedQs: 'Question Bank for This Marker (max. 10; students get random questions)',
         hsLinkedQsHint: 'Each question can only be used by one marker. Questions already used by another marker are greyed out.',
         usedBy: 'Used by: {name}', notUsed: 'Not used yet', linkedNote: 'Note', linkedQs: 'Questions',
-        tMaxQ: 'A marker can have at most 5 questions.',
+        tMaxQ: 'A marker can have at most 10 questions.',
         correctAns: 'Correct answer', explanationLbl: 'Explanation',
         reportInfoHeading: 'Report Details', repSchool: 'School Name', repClass: 'Class', repClassPh: 'e.g., 4 Bestari',
         repTeacher: 'Teacher Name', repFrom: 'From', repTo: 'To',
@@ -2131,7 +2201,30 @@
         svgSolif: 'Solifluction', svgSolifSub: 'slow • glacial areas',
         modelNote: 'Note: the Risk Index, RM costs, mm/hour units and the strength of each measure are a GAME MODEL, not textbook facts. The textbook states that average rainfall above 2,600 mm encourages mass movement (p. 106).',
         rainNone: 'no rain', rainLight: 'light', rainModerate: 'moderate', rainHeavy: 'heavy', rainVeryHeavy: 'very heavy',
-        whyCreep: 'A gentle slope and soil containing water made the soil shift slowly downslope; trees, fences and poles became tilted.'
+        whyCreep: 'A gentle slope and soil containing water made the soil shift slowly downslope; trees, fences and poles became tilted.',
+        // --- v9 improvements ---
+        indSummary: 'A. Performance Summary', indTP: 'B. Mastery Level (TP)', indAnswers: 'C. Quiz Answers by Marker',
+        indIdeas: 'D. Student Proposals (TP6 Evidence)', indMissions: 'E. Mission Records', indComment: 'F. Teacher\'s Comments',
+        quizChecking: 'Checking your answer…', quizPendingTitle: 'Answer saved',
+        quizPendingDesc: 'You are offline. The server will check this answer when the connection returns. Carry on to the next question.',
+        quizPendingShort: 'Waiting for server check', quizSumPending: 'Some answers are waiting to be checked', quizNPending: '{n} waiting',
+        tKeysMissing: 'The answer key has not loaded from the server. Check the connection and log in again.',
+        ideasHeading: 'Student Proposals (TP6 Evidence)', ideasHint: 'Read each proposal and mark whether it meets the TP6 descriptor. Only proposals marked "Meets TP6" count in the rubric.',
+        ideasNone: 'No proposals submitted yet.', ideaPending: 'Not reviewed', ideaMet: 'Meets TP6', ideaNotMet: 'Not yet',
+        ideaMetBtn: 'Meets TP6', ideaNotMetBtn: 'Not yet', ideaCommentPh: 'Teacher comment (optional)', ideaNew: 'New proposal',
+        ideaCol: 'Student Proposal', ideaStatusCol: 'Review', ideasApproved: 'Approved Proposals',
+        ideaTitle: 'Your Proposal (TP6)', ideaPrompt: 'Propose ideas to reduce the risk of mass movement in this area. State the measures and explain why.',
+        ideaPh: 'Example: I propose… because…', ideaSend: 'Submit Proposal', ideaTooShort: 'Write at least 30 characters.',
+        ideaSent: 'Proposal sent to your teacher.', ideaSentPreview: 'Preview mode: proposal not sent.', stIdeas: 'Proposals (TP6)',
+        rubMinIdeas: 'Min. approved proposals',
+        setQuizCount: 'Questions per marker (picked at random from the bank)', setShuffle: 'Shuffle answer options (A–D) for each student',
+        cardArchive: 'Year Archive', cardArchiveDesc: 'Save this year\'s data to archive sheets and start a new year.',
+        archTitle: 'End-of-Year Archive', archLabel: 'Archive label (e.g. 2026)', archClearRoster: 'Also clear classes and students (keep teachers)',
+        archConfirmPh: 'Type ARKIB to confirm', archBtn: 'Archive Now', archNeedConfirm: 'Type ARKIB to confirm.',
+        archHint: 'Answers, missions, TP, proposals and summary rows are copied to "Arkib <label> - …" sheets in the same Google Sheet, then the active sheets are cleared. Download PDF/CSV reports first if needed.',
+        archDone: 'Archive complete: {n} answer rows saved.', archList: 'Existing archives', archNone: 'No archives yet.',
+        sumTitle: 'Summary Sheet (Looker Studio)', sumHint: 'The "Ringkasan" sheet in Google Sheets updates automatically whenever a teacher or admin opens the records. Connect Looker Studio to this sheet for a TP dashboard.',
+        sumBtn: 'Update Summary Now', sumDone: 'Summary sheet updated ({n} students).',
       }
     };
 
@@ -2250,6 +2343,8 @@
         missionTime: 90,
         collapseThreshold: 78,
         allowRetry: false,
+        quizCount: 5,
+        shuffleOptions: true,
         dataVersion: 6
       },
       infographics: [
@@ -2445,7 +2540,7 @@
         // --- SOALAN SEKOLAH MENENGAH (GEOGRAFI T4 BAB 8, IKUT BUKU TEKS m/s 102–113) ---
         // 8.1 Konsep & jenis
         {
-          id: 'q-sec-1', level: 'secondary', correctIndex: 0, points: 200,
+          id: 'q-sec-1', level: 'secondary', points: 200,
           question: 'What is meant by mass movement?',
           options: [
             'The movement of material or regolith such as soil, rock and mud down a slope due to the Earth\'s gravity',
@@ -2453,7 +2548,6 @@
             'The breaking down of rock in its original place',
             'The movement of tectonic plates beneath the Earth\'s surface'
           ],
-          explanation: 'Textbook p. 104: mass movement is the downslope movement of material or regolith (soil, rock, mud) caused by gravity. Breaking down rock in place is weathering (Chapter 7).',
           ms: {
             question: 'Apakah maksud gerakan jisim?',
             options: [
@@ -2462,56 +2556,47 @@
               'Pemecahan batuan di tempat asalnya',
               'Pergerakan plat tektonik di bawah permukaan bumi'
             ],
-            explanation: 'Buku teks m/s 104: gerakan jisim ialah pergerakan bahan atau regolit (tanih, batuan, lumpur) menuruni cerun akibat tarikan graviti bumi. Pemecahan batuan di tempat asal ialah luluh hawa (Bab 7).'
           }
         },
         {
-          id: 'q-sec-2', level: 'secondary', correctIndex: 0, points: 200,
+          id: 'q-sec-2', level: 'secondary', points: 200,
           question: 'The statements below refer to a type of mass movement: • Tilted fence • Slow movement. What type is it?',
           options: ['Soil creep', 'Solifluction (gelangsar tanah)', 'Landslide', 'Mudflow'],
-          explanation: 'Soil creep is slow and its effect can be seen in tilted fences, electric poles and trees (p. 104). Solifluction is also slow, but it happens in glacial areas.',
           ms: {
             question: 'Pernyataan berikut merujuk kepada satu jenis gerakan jisim: • Pagar condong • Pergerakan perlahan. Apakah jenis gerakan jisim tersebut?',
             options: ['Kesotan tanih', 'Gelangsar tanah', 'Tanah runtuh', 'Aliran lumpur'],
-            explanation: 'Kesotan tanih berlaku secara perlahan dan kesannya dapat dilihat pada pagar, tiang elektrik dan pokok yang condong (m/s 104). Gelangsar tanah juga perlahan, tetapi berlaku di kawasan glasier.'
           }
         },
         {
-          id: 'q-sec-3', level: 'secondary', correctIndex: 1, points: 250,
+          id: 'q-sec-3', level: 'secondary', points: 250,
           question: 'In spring, the surface soil in a glacial area thaws while the layer below is still frozen. The wet surface moves downslope and leaves a bumpy slope. What is this?',
           options: ['Soil creep', 'Solifluction (gelangsar tanah)', 'Mudflow', 'Landslide'],
-          explanation: 'Solifluction happens in glacial areas in spring or summer when the surface layer thaws over a frozen layer. Examples: Mackenzie Valley (Canada) and Bethel (Alaska) (p. 104).',
           ms: {
             question: 'Pada musim bunga, lapisan tanah permukaan di kawasan glasier mencair tetapi lapisan di bawahnya masih beku. Permukaan yang lembap bergerak menuruni cerun dan meninggalkan cerun yang berlekuk dan berbonggol. Apakah kejadian ini?',
             options: ['Kesotan tanih', 'Gelangsar tanah', 'Aliran lumpur', 'Tanah runtuh'],
-            explanation: 'Gelangsar tanah berlaku di kawasan glasier pada musim bunga atau musim panas apabila lapisan permukaan mencair di atas lapisan yang masih beku. Contoh: Mackenzie Valley (Kanada) dan Bethel (Alaska) (m/s 104).'
           }
         },
         {
-          id: 'q-sec-4', level: 'secondary', correctIndex: 2, points: 200,
+          id: 'q-sec-4', level: 'secondary', points: 200,
           question: 'The mud flood on the Kuala Lumpur–Karak Highway in November 2015 is an example of which type of mass movement?',
           options: ['Soil creep', 'Solifluction (gelangsar tanah)', 'Mudflow', 'Weathering'],
-          explanation: 'The Karak Highway mud flood (November 2015) is the textbook example of a mudflow — a fast movement of mud down a slope (p. 105).',
           ms: {
             question: 'Kejadian banjir lumpur di Lebuh Raya Kuala Lumpur–Karak pada November 2015 ialah contoh jenis gerakan jisim yang mana?',
             options: ['Kesotan tanih', 'Gelangsar tanah', 'Aliran lumpur', 'Luluh hawa'],
-            explanation: 'Banjir lumpur di Lebuh Raya Kuala Lumpur–Karak (November 2015) ialah contoh aliran lumpur dalam buku teks — pergerakan lumpur yang pantas menuruni cerun (m/s 105).'
           }
         },
         // 8.2 Faktor
         {
-          id: 'q-sec-5', level: 'secondary', correctIndex: 2, points: 200,
+          id: 'q-sec-5', level: 'secondary', points: 200,
           question: 'Which of the following is a PHYSICAL factor that influences mass movement?',
           options: ['Logging', 'Quarrying', 'Heavy rain', 'Road construction'],
-          explanation: 'Heavy rain is a physical (natural) factor. Logging, quarrying and road construction are human factors (p. 106–107).',
           ms: {
             question: 'Manakah yang berikut merupakan faktor FIZIKAL yang mempengaruhi gerakan jisim?',
             options: ['Pembalakan', 'Pengkuarian', 'Hujan lebat', 'Pembinaan jalan raya'],
-            explanation: 'Hujan lebat ialah faktor fizikal (semula jadi). Pembalakan, pengkuarian dan pembinaan jalan raya ialah faktor manusia (m/s 106–107).'
           }
         },
         {
-          id: 'q-sec-6', level: 'secondary', correctIndex: 0, points: 250,
+          id: 'q-sec-6', level: 'secondary', points: 250,
           question: 'Why is slope cutting at high risk of causing mass movement?',
           options: [
             'The slope becomes steeper and the soil structure becomes loose and unstable',
@@ -2519,7 +2604,6 @@
             'More trees grow on the slope',
             'Rainwater can no longer reach the slope'
           ],
-          explanation: 'Cutting slopes for roads and highways makes the slope steeper and the soil loose and unstable, so landslides happen easily (p. 107).',
           ms: {
             question: 'Mengapakah pemotongan cerun berisiko tinggi menyebabkan gerakan jisim?',
             options: [
@@ -2528,11 +2612,10 @@
               'Lebih banyak pokok tumbuh di cerun',
               'Air hujan tidak lagi sampai ke cerun'
             ],
-            explanation: 'Pemotongan cerun untuk jalan raya dan lebuh raya menyebabkan cerun semakin curam serta struktur tanah longgar dan tidak stabil, maka tanah runtuh mudah berlaku (m/s 107).'
           }
         },
         {
-          id: 'q-sec-7', level: 'secondary', correctIndex: 1, points: 200,
+          id: 'q-sec-7', level: 'secondary', points: 200,
           question: 'Quarrying in hill areas is mainly carried out to obtain limestone. How does it cause landslides?',
           options: [
             'It plants more trees on the hill',
@@ -2540,7 +2623,6 @@
             'It lowers the temperature of the soil',
             'It makes the slope gentler'
           ],
-          explanation: 'Quarrying breaks rock and digs hills using explosives. The vibrations from blasting cause landslides (p. 107).',
           ms: {
             question: 'Pengkuarian di kawasan bukit dijalankan untuk mendapatkan batu kapur. Bagaimanakah aktiviti ini menyebabkan tanah runtuh?',
             options: [
@@ -2549,22 +2631,19 @@
               'Suhu tanah menjadi lebih rendah',
               'Cerun menjadi lebih landai'
             ],
-            explanation: 'Pengkuarian melibatkan pemecahan batuan dan pengorekan bukit menggunakan bahan letupan. Gegaran akibat letupan menyebabkan tanah runtuh (m/s 107).'
           }
         },
         {
-          id: 'q-sec-8', level: 'secondary', correctIndex: 2, points: 200,
+          id: 'q-sec-8', level: 'secondary', points: 200,
           question: 'According to the textbook, an average rainfall above how much encourages mass movement?',
           options: ['1,000 mm', '1,800 mm', '2,600 mm', '4,500 mm'],
-          explanation: 'A high average rainfall of more than 2,600 mm encourages mass movement (p. 106).',
           ms: {
             question: 'Menurut buku teks, purata hujan melebihi berapakah yang menggalakkan pergerakan jisim?',
             options: ['1,000 mm', '1,800 mm', '2,600 mm', '4,500 mm'],
-            explanation: 'Purata hujan yang tinggi melebihi 2,600 mm menggalakkan pergerakan jisim (m/s 106).'
           }
         },
         {
-          id: 'q-sec-9', level: 'secondary', correctIndex: 3, points: 250,
+          id: 'q-sec-9', level: 'secondary', points: 250,
           question: 'Besides road construction, which set lists three OTHER factors that influence mass movement?',
           options: [
             'Fishing, rice planting on flat land, tourism',
@@ -2572,7 +2651,6 @@
             'Building a tunnel, widening a highway, street lighting',
             'Slope height, lack of vegetation cover, quarrying'
           ],
-          explanation: 'The textbook lists eight factors: slope height, heavy rain, lack of vegetation cover, logging, road construction, quarrying, agriculture, and earthquakes & volcanic eruptions (p. 112).',
           ms: {
             question: 'Selain pembinaan jalan raya, set manakah menyenaraikan tiga faktor LAIN yang mempengaruhi gerakan jisim?',
             options: [
@@ -2581,23 +2659,20 @@
               'Membina terowong, melebarkan lebuh raya, lampu jalan',
               'Ketinggian cerun, kurang litupan tumbuhan, pengkuarian'
             ],
-            explanation: 'Buku teks menyenaraikan lapan faktor: ketinggian cerun, hujan lebat, kurang litupan tumbuhan, pembalakan, pembinaan jalan, pengkuarian, pertanian, serta gempa bumi dan letusan gunung berapi (m/s 112).'
           }
         },
         // 8.3 Proses
         {
-          id: 'q-sec-10', level: 'secondary', correctIndex: 1, points: 200,
+          id: 'q-sec-10', level: 'secondary', points: 200,
           question: 'Soil creep is a slow movement of soil on a gentle slope with an angle of about…',
           options: ['0° to 1°', '2° to 4°', '15° to 20°', '45° to 60°'],
-          explanation: 'Soil creep involves slow soil movement on gentle slopes with an angle between 2° and 4° (p. 108).',
           ms: {
             question: 'Kesotan tanih ialah pergerakan tanah secara perlahan di cerun landai yang bersudut kira-kira…',
             options: ['0° hingga 1°', '2° hingga 4°', '15° hingga 20°', '45° hingga 60°'],
-            explanation: 'Kesotan tanih melibatkan pergerakan tanah secara perlahan di cerun landai bersudut antara 2° hingga 4° (m/s 108).'
           }
         },
         {
-          id: 'q-sec-11', level: 'secondary', correctIndex: 2, points: 250,
+          id: 'q-sec-11', level: 'secondary', points: 250,
           question: 'Which sequence correctly describes how a mudflow happens?',
           options: [
             'Mud is deposited → soil mixes with rainwater → mud flows through a channel',
@@ -2605,7 +2680,6 @@
             'Loose surface soil mixes with rainwater → becomes mud → moves quickly through a channel or valley → is deposited at the foot of the hill',
             'Trees tilt slowly → soil freezes → rock falls freely'
           ],
-          explanation: 'A mudflow happens when loose surface soil mixes with rainwater and becomes mud, which moves quickly downslope through channels or valleys and is deposited at the foot of the hill (p. 108).',
           ms: {
             question: 'Urutan manakah yang betul tentang cara aliran lumpur terjadi?',
             options: [
@@ -2614,11 +2688,10 @@
               'Lapisan tanih longgar di permukaan cerun bercampur air hujan → menjadi lumpur → bergerak cepat melalui alur atau lurah → dimendapkan di kaki bukit',
               'Pokok condong perlahan-lahan → tanah membeku → batu jatuh bebas'
             ],
-            explanation: 'Aliran lumpur berlaku apabila lapisan tanih yang longgar di permukaan cerun bercampur dengan air hujan dan menjadi lumpur, lalu bergerak cepat menuruni cerun melalui alur atau lurah dan dimendapkan di kaki bukit (m/s 108).'
           }
         },
         {
-          id: 'q-sec-12', level: 'secondary', correctIndex: 0, points: 250,
+          id: 'q-sec-12', level: 'secondary', points: 250,
           question: 'Which statement correctly states the difference between soil creep and a landslide?',
           options: [
             'Soil creep is slow on gentle slopes; a landslide is fast on steep slopes',
@@ -2626,7 +2699,6 @@
             'Both only happen in glacial areas',
             'Both are caused by sea waves'
           ],
-          explanation: 'Soil creep is a slow movement on gentle slopes (2°–4°), while a landslide is a fast movement down steep slopes due to gravity (p. 108).',
           ms: {
             question: 'Pernyataan manakah yang menyatakan perbezaan antara kesotan tanih dengan tanah runtuh dengan betul?',
             options: [
@@ -2635,12 +2707,11 @@
               'Kedua-duanya hanya berlaku di kawasan glasier',
               'Kedua-duanya disebabkan oleh ombak laut'
             ],
-            explanation: 'Kesotan tanih ialah pergerakan perlahan di cerun landai (2°–4°), manakala tanah runtuh ialah pergerakan cepat menuruni cerun curam akibat tarikan graviti (m/s 108).'
           }
         },
         // 8.4 Kesan
         {
-          id: 'q-sec-13', level: 'secondary', correctIndex: 1, points: 250,
+          id: 'q-sec-13', level: 'secondary', points: 250,
           question: 'Which combination about the effects of mass movement on humans and the environment is CORRECT?',
           options: [
             'Humans: water pollution | Environment: traffic congestion',
@@ -2648,7 +2719,6 @@
             'Humans: air pollution | Environment: destruction of property',
             'Humans: extinction of flora and fauna | Environment: destruction of crops'
           ],
-          explanation: 'Loss of life is an effect on humans; extinction of flora and fauna is an effect on the environment (p. 109–110). Air pollution is not one of the effects listed.',
           ms: {
             question: 'Kombinasi manakah yang BENAR tentang kesan gerakan jisim terhadap manusia dan alam sekitar?',
             options: [
@@ -2657,22 +2727,19 @@
               'Manusia: pencemaran udara | Alam sekitar: memusnahkan harta benda',
               'Manusia: kepupusan flora dan fauna | Alam sekitar: kemusnahan tanaman'
             ],
-            explanation: 'Mengorbankan nyawa ialah kesan kepada manusia, manakala kepupusan flora dan fauna ialah kesan kepada alam sekitar (m/s 109–110). Pencemaran udara bukan antara kesan yang disenaraikan.'
           }
         },
         {
-          id: 'q-sec-14', level: 'secondary', correctIndex: 3, points: 200,
+          id: 'q-sec-14', level: 'secondary', points: 200,
           question: 'Bauxite mining on hill slopes caused Sungai Balok in Kuantan (2018) to become muddy. This is an example of which effect?',
           options: ['Traffic congestion', 'Destruction of crops', 'Landscape change', 'Water pollution'],
-          explanation: 'Eroded soil from deforestation, farming and mining on hill slopes enters rivers and pollutes the water — e.g. Sungai Balok, Kuantan (p. 110).',
           ms: {
             question: 'Perlombongan bauksit di lereng bukit menyebabkan air Sungai Balok, Kuantan (2018) menjadi keruh. Ini ialah contoh kesan yang mana?',
             options: ['Kesesakan lalu lintas', 'Kemusnahan tanaman', 'Perubahan landskap', 'Pencemaran air'],
-            explanation: 'Tanih yang terhakis akibat penebangan hutan, penarahan lereng bukit untuk pertanian dan perlombongan masuk ke dalam sungai dan menyebabkan pencemaran air — contohnya Sungai Balok, Kuantan (m/s 110).'
           }
         },
         {
-          id: 'q-sec-15', level: 'secondary', correctIndex: 2, points: 300,
+          id: 'q-sec-15', level: 'secondary', points: 300,
           question: 'KBAT: A mud flood covers the only main road into a small town for two weeks. Which TWO effects on humans are most likely?',
           options: [
             'Landscape change and extinction of flora',
@@ -2680,7 +2747,6 @@
             'Traffic congestion and disruption of human activities',
             'Air pollution and higher crop yields'
           ],
-          explanation: 'Mud on the road blocks traffic (traffic congestion), and people cannot travel to work or move goods (human activities disrupted). The other options are environmental effects or not listed effects (p. 109).',
           ms: {
             question: 'KBAT: Banjir lumpur menimbus satu-satunya jalan utama ke sebuah pekan kecil selama dua minggu. DUA kesan manakah kepada manusia yang paling mungkin berlaku?',
             options: [
@@ -2689,45 +2755,38 @@
               'Kesesakan lalu lintas dan aktiviti manusia terjejas',
               'Pencemaran udara dan hasil tanaman meningkat'
             ],
-            explanation: 'Lumpur di atas jalan menghalang trafik (kesesakan lalu lintas) dan penduduk tidak dapat bekerja atau menghantar barangan (aktiviti manusia terjejas). Pilihan lain ialah kesan kepada alam sekitar atau bukan kesan yang disenaraikan (m/s 109).'
           }
         },
         // 8.5 Langkah
         {
-          id: 'q-sec-16', level: 'secondary', correctIndex: 0, points: 200,
+          id: 'q-sec-16', level: 'secondary', points: 200,
           question: 'What is the most suitable method to reduce mass movement for permanent agriculture on hill slopes?',
           options: ['Hill terracing', 'Building gabions', 'Slope cementing', 'Building a drainage system'],
-          explanation: 'Terraced farming on hill slopes prevents soil erosion, landslides and mudflows, e.g. rice terraces on Java (p. 111).',
           ms: {
             question: 'Apakah kaedah yang paling sesuai untuk mengurangkan kejadian gerakan jisim bagi pertanian kekal di lereng bukit?',
             options: ['Teres bukit', 'Membina gabion', 'Penyimenan cerun', 'Membina sistem perparitan'],
-            explanation: 'Aktiviti pertanian secara berteres di cerun bukit dapat mengelakkan hakisan tanih, tanah runtuh dan aliran lumpur, contohnya teres padi di Pulau Jawa (m/s 111).'
           }
         },
         {
-          id: 'q-sec-17', level: 'secondary', correctIndex: 1, points: 250,
+          id: 'q-sec-17', level: 'secondary', points: 250,
           question: 'A cut slope beside a highway is often hit by heavy rain. Which methods can reduce the risk? I Plastic mulching  II Building a tunnel  III Widening the highway  IV Ground-cover planting',
           options: ['I and II', 'I and IV', 'II and III', 'III and IV'],
-          explanation: 'Plastic mulching stops rainwater seeping into the soil, and ground-cover planting grips the soil and stabilises the slope. Tunnels and wider highways are not risk-reduction measures in the textbook (p. 111).',
           ms: {
             question: 'Sebuah cerun potongan di tepi lebuh raya kerap dilanda hujan lebat. Kaedah manakah yang boleh mengurangkan risikonya? I Sungkupan plastik  II Membina terowong  III Melebarkan lebuh raya  IV Menanam tanaman tutup bumi',
             options: ['I dan II', 'I dan IV', 'II dan III', 'III dan IV'],
-            explanation: 'Sungkupan plastik mengelakkan air hujan menyusup masuk ke dalam tanah, dan tanaman tutup bumi mencengkam tanah serta menstabilkan cerun. Membina terowong dan melebarkan lebuh raya bukan langkah mengurangkan risiko dalam buku teks (m/s 111).'
           }
         },
         {
-          id: 'q-sec-18', level: 'secondary', correctIndex: 2, points: 200,
+          id: 'q-sec-18', level: 'secondary', points: 200,
           question: 'A structure made of stones 6–9 inches in size, arranged in PVC-coated wire mesh to stop landslides from entering roads, is called…',
           options: ['Hill terrace', 'Plastic mulching', 'Gabion', 'Slope cementing'],
-          explanation: 'A gabion is built from stones 6–9 inches in size arranged in PVC-coated wire mesh. Example: Bukit Setiawangsa, Kuala Lumpur (p. 111).',
           ms: {
             question: 'Struktur yang dibina daripada batu bersaiz 6 hingga 9 inci, disusun dalam jejaring dawai bersalut PVC untuk menghalang tanah runtuh memasuki jalan, dinamakan…',
             options: ['Teres bukit', 'Sungkupan plastik', 'Gabion', 'Penyimenan cerun'],
-            explanation: 'Gabion dibina daripada susunan batu bersaiz 6 hingga 9 inci dalam jejaring dawai bersalut PVC. Contoh: Bukit Setiawangsa, Kuala Lumpur (m/s 111).'
           }
         },
         {
-          id: 'q-sec-19', level: 'secondary', correctIndex: 3, points: 250,
+          id: 'q-sec-19', level: 'secondary', points: 250,
           question: 'Which law is used to enforce measures that reduce mass movement in Malaysia?',
           options: [
             'Road Transport Act',
@@ -2735,7 +2794,6 @@
             'Consumer Protection Act',
             'Land Conservation Act 1960 (Act 385)'
           ],
-          explanation: 'Law enforcement uses the EIA report, the Environmental Quality Act 1974 (amended 2012) and the Land Conservation Act 1960 (Act 385). Offenders can be fined RM5,000 or jailed up to 6 months (p. 111).',
           ms: {
             question: 'Akta manakah digunakan dalam penguatkuasaan undang-undang untuk mengurangkan kejadian gerakan jisim di Malaysia?',
             options: [
@@ -2744,23 +2802,20 @@
               'Akta Perlindungan Pengguna',
               'Akta Pemuliharaan Tanah 1960 (Akta 385)'
             ],
-            explanation: 'Penguatkuasaan dilaksanakan melalui Laporan EIA, Akta Kualiti Alam Sekeliling 1974 (pindaan 2012) dan Akta Pemuliharaan Tanah 1960 (Akta 385). Pesalah boleh didenda RM5,000 atau dipenjara sehingga 6 bulan (m/s 111).'
           }
         },
         // --- SOALAN TAMBAHAN (v6) supaya setiap penanda ada 5 soalan berbeza ---
         {
-          id: 'q-sec-20', level: 'secondary', correctIndex: 0, points: 200,
+          id: 'q-sec-20', level: 'secondary', points: 200,
           question: 'Soil creep easily occurs in areas with which climate, when there is water in the soil from rain?',
           options: ['Humid tropical', 'Hot desert', 'Polar', 'Cool temperate'],
-          explanation: 'Soil creep easily occurs in humid tropical areas when rain leaves water in the soil (p. 108).',
           ms: {
             question: 'Kesotan tanih mudah berlaku di kawasan beriklim apakah apabila terdapat air di dalam tanah akibat hujan?',
             options: ['Tropika lembap', 'Gurun panas', 'Kutub', 'Sederhana sejuk'],
-            explanation: 'Kesotan tanih mudah berlaku di kawasan beriklim tropika lembap apabila terdapat air di dalam tanah akibat hujan (m/s 108).'
           }
         },
         {
-          id: 'q-sec-21', level: 'secondary', correctIndex: 1, points: 200,
+          id: 'q-sec-21', level: 'secondary', points: 200,
           question: 'What is regolith?',
           options: [
             'Unweathered bedrock deep underground',
@@ -2768,7 +2823,6 @@
             'A layer of groundwater',
             'The vegetation covering a slope'
           ],
-          explanation: 'Regolith is material that has undergone weathering, such as soil, rock and mud. In the humid tropics it can be more than 30 metres thick (p. 105).',
           ms: {
             question: 'Apakah yang dimaksudkan dengan regolit?',
             options: [
@@ -2777,11 +2831,10 @@
               'Lapisan air bawah tanah',
               'Tumbuh-tumbuhan yang menutupi cerun'
             ],
-            explanation: 'Regolit ialah bahan yang telah mengalami luluh hawa seperti tanih, batuan dan lumpur. Di kawasan tropika lembap, lapisannya boleh melebihi 30 meter (m/s 105).'
           }
         },
         {
-          id: 'q-sec-22', level: 'secondary', correctIndex: 2, points: 250,
+          id: 'q-sec-22', level: 'secondary', points: 250,
           question: 'How do earthquakes and volcanic eruptions influence mass movement?',
           options: [
             'They add more vegetation cover to slopes',
@@ -2789,7 +2842,6 @@
             'Their strong vibrations make the soil on slopes loose and unstable',
             'They make slopes gentler'
           ],
-          explanation: 'Earthquakes and volcanic eruptions produce strong vibrations. The soil structure on slopes becomes loose and unstable, causing landslides (p. 107).',
           ms: {
             question: 'Bagaimanakah gempa bumi dan letusan gunung berapi mempengaruhi gerakan jisim?',
             options: [
@@ -2798,11 +2850,10 @@
               'Gegaran kuat menjadikan struktur tanah di cerun longgar dan tidak stabil',
               'Menjadikan cerun lebih landai'
             ],
-            explanation: 'Gempa bumi dan letusan gunung berapi menghasilkan gegaran yang kuat. Struktur tanah di cerun menjadi longgar, tidak stabil dan menyebabkan tanah runtuh (m/s 107).'
           }
         },
         {
-          id: 'q-sec-23', level: 'secondary', correctIndex: 3, points: 200,
+          id: 'q-sec-23', level: 'secondary', points: 200,
           question: 'What is the effect of logging on the soil structure of a slope?',
           options: [
             'The soil becomes harder and more stable',
@@ -2810,7 +2861,6 @@
             'The slope becomes gentler',
             'The soil structure becomes looser and unstable'
           ],
-          explanation: 'Logging makes the soil structure looser and unstable. Heavy rain then encourages landslides and mud floods (p. 106).',
           ms: {
             question: 'Apakah kesan aktiviti pembalakan terhadap struktur tanah di cerun?',
             options: [
@@ -2819,11 +2869,10 @@
               'Cerun menjadi lebih landai',
               'Struktur tanah menjadi semakin longgar dan tidak stabil'
             ],
-            explanation: 'Aktiviti pembalakan mengakibatkan struktur tanah menjadi semakin longgar dan tidak stabil. Hujan lebat kemudian menggalakkan tanah runtuh dan banjir lumpur (m/s 106).'
           }
         },
         {
-          id: 'q-sec-24', level: 'secondary', correctIndex: 0, points: 250,
+          id: 'q-sec-24', level: 'secondary', points: 250,
           question: 'Why does clearing forest on hill slopes for agriculture encourage mudflows and landslides?',
           options: [
             'Tree roots can no longer grip the soil',
@@ -2831,7 +2880,6 @@
             'Rainwater cannot reach the ground',
             'The slope becomes flat'
           ],
-          explanation: 'Clearing forest on hill slopes for farming means tree roots can no longer grip the soil, encouraging mudflows and landslides (p. 107).',
           ms: {
             question: 'Mengapakah penebangan hutan di lereng bukit untuk aktiviti pertanian menggalakkan aliran lumpur dan tanah runtuh?',
             options: [
@@ -2840,99 +2888,82 @@
               'Air hujan tidak dapat sampai ke tanah',
               'Cerun menjadi rata'
             ],
-            explanation: 'Penebangan hutan di lereng bukit untuk pertanian menyebabkan akar pokok tidak dapat mencengkam tanah, lalu menggalakkan aliran lumpur dan tanah runtuh (m/s 107).'
           }
         },
         {
-          id: 'q-sec-25', level: 'secondary', correctIndex: 1, points: 200,
+          id: 'q-sec-25', level: 'secondary', points: 200,
           question: 'Which animal is mentioned in the textbook as affected by the extinction of flora and fauna due to landslides?',
           options: ['Polar bear', 'Sumatran rhinoceros', 'Camel', 'Penguin'],
-          explanation: 'Animals affected include the Sumatran rhinoceros, tapir and elephant; plants include pitcher plants, Rafflesia and senduduk (p. 110).',
           ms: {
             question: 'Haiwan manakah dinyatakan dalam buku teks sebagai terjejas akibat kepupusan flora dan fauna kesan tanah runtuh?',
             options: ['Beruang kutub', 'Badak Sumatera', 'Unta', 'Penguin'],
-            explanation: 'Haiwan yang terjejas termasuk badak Sumatera, tapir dan gajah; tumbuhan pula seperti periuk kera, Rafflesia dan senduduk (m/s 110).'
           }
         },
         {
-          id: 'q-sec-26', level: 'secondary', correctIndex: 2, points: 250,
+          id: 'q-sec-26', level: 'secondary', points: 250,
           question: 'Fertile farmland at the foot of Mount Mayon (Philippines) became a muddy area after a mudflow in January 2018. This is an example of…',
           options: ['Traffic congestion', 'Loss of life', 'Landscape change', 'Air pollution'],
-          explanation: 'The original landscape (forest and farmland) changed into a new landscape after the mudflow — landscape change (p. 110).',
           ms: {
             question: 'Kawasan pertanian yang subur di kaki Gunung Mayon (Filipina) bertukar menjadi kawasan berlumpur selepas aliran lumpur pada Januari 2018. Ini ialah contoh…',
             options: ['Kesesakan lalu lintas', 'Mengorbankan nyawa', 'Perubahan landskap', 'Pencemaran udara'],
-            explanation: 'Landskap asal (hutan dan kawasan pertanian) berubah menjadi landskap baharu selepas aliran lumpur — perubahan landskap (m/s 110).'
           }
         },
         {
-          id: 'q-sec-27', level: 'secondary', correctIndex: 3, points: 200,
+          id: 'q-sec-27', level: 'secondary', points: 200,
           question: 'The landslide at Genting Highlands (April 2018) buried an area under piles of soil and mud. Which environmental effect does this show?',
           options: ['Traffic congestion', 'Destruction of crops', 'Disruption of mining', 'Destruction of flora and fauna habitats'],
-          explanation: 'Piles of soil and mud from a landslide destroy the habitats of flora and fauna, e.g. Genting Highlands, April 2018 (p. 110).',
           ms: {
             question: 'Tanah runtuh di Genting Highlands (April 2018) menimbus kawasan dengan timbunan tanah dan lumpur. Kesan alam sekitar manakah yang ditunjukkan?',
             options: ['Kesesakan lalu lintas', 'Kemusnahan tanaman', 'Aktiviti perlombongan terjejas', 'Kemusnahan habitat flora dan fauna'],
-            explanation: 'Timbunan tanah dan lumpur akibat tanah runtuh memusnahkan habitat flora dan fauna, contohnya di Genting Highlands, April 2018 (m/s 110).'
           }
         },
         {
-          id: 'q-sec-28', level: 'secondary', correctIndex: 0, points: 200,
+          id: 'q-sec-28', level: 'secondary', points: 200,
           question: 'A mudflow in Hanoi (Vietnam) in August 2017 killed 26 people and injured 27. This effect is classified as…',
           options: ['Effect on humans – loss of life', 'Effect on the environment – landscape change', 'Effect on the environment – water pollution', 'Effect on humans – traffic congestion'],
-          explanation: 'Mudflows and landslides can kill victims who are buried — an effect on humans (p. 109).',
           ms: {
             question: 'Aliran lumpur di Hanoi (Vietnam) pada Ogos 2017 menyebabkan 26 orang terkorban dan 27 orang cedera. Kesan ini dikategorikan sebagai…',
             options: ['Kesan kepada manusia – mengorbankan nyawa', 'Kesan kepada alam sekitar – perubahan landskap', 'Kesan kepada alam sekitar – pencemaran air', 'Kesan kepada manusia – kesesakan lalu lintas'],
-            explanation: 'Aliran lumpur dan tanah runtuh boleh mengorbankan nyawa apabila mangsa tertimbus — kesan kepada manusia (m/s 109).'
           }
         },
         {
-          id: 'q-sec-29', level: 'secondary', correctIndex: 1, points: 200,
+          id: 'q-sec-29', level: 'secondary', points: 200,
           question: 'In Sigi district, Central Sulawesi (Indonesia), in October 2018, farmland was ruined and farmers suffered losses. Which effect is this?',
           options: ['Water pollution', 'Destruction of crops', 'Extinction of flora', 'Landscape change'],
-          explanation: 'Areas hit by mudflows and landslides suffer destruction of crops, and farmers bear the losses — Sigi, October 2018 (p. 109).',
           ms: {
             question: 'Di daerah Sigi, Sulawesi Tengah (Indonesia) pada Oktober 2018, kawasan pertanian musnah dan petani menanggung kerugian. Apakah kesan ini?',
             options: ['Pencemaran air', 'Kemusnahan tanaman', 'Kepupusan flora', 'Perubahan landskap'],
-            explanation: 'Kawasan yang dilanda aliran lumpur dan tanah runtuh mengalami kemusnahan tanaman dan petani menanggung kerugian — Sigi, Oktober 2018 (m/s 109).'
           }
         },
         {
-          id: 'q-sec-30', level: 'secondary', correctIndex: 2, points: 250,
+          id: 'q-sec-30', level: 'secondary', points: 250,
           question: 'In slope cementing, why are holes made in the cemented slope surface?',
           options: ['So plants can grow', 'To save cement', 'To control the flow and seepage of water into the soil', 'To make a home for animals'],
-          explanation: 'The slope surface is cemented and holes are made to control the flow and seepage of water into the soil, making the slope more stable (p. 111).',
           ms: {
             question: 'Dalam penyimenan cerun, mengapakah permukaan cerun yang disimen dibuat lubang?',
             options: ['Supaya tumbuhan dapat tumbuh', 'Untuk menjimatkan simen', 'Untuk mengawal aliran dan susupan air ke dalam tanah', 'Untuk dijadikan tempat tinggal haiwan'],
-            explanation: 'Permukaan cerun disimen dan dibuat lubang bagi mengawal aliran dan susupan air ke dalam tanah, menjadikan cerun lebih stabil (m/s 111).'
           }
         },
         {
-          id: 'q-sec-31', level: 'secondary', correctIndex: 0, points: 200,
+          id: 'q-sec-31', level: 'secondary', points: 200,
           question: 'What is the main purpose of building a gabion?',
           options: ['To stop landslides from entering the road', 'To irrigate rice fields', 'To generate electricity', 'To provide car parking'],
-          explanation: 'Gabions are built to stop landslides from entering roads, e.g. on the hill road at Bukit Setiawangsa, Kuala Lumpur (p. 111).',
           ms: {
             question: 'Apakah tujuan utama gabion dibina?',
             options: ['Menghalang tanah runtuh daripada memasuki jalan', 'Mengairi sawah padi', 'Menjana tenaga elektrik', 'Menyediakan tempat letak kereta'],
-            explanation: 'Gabion dibina untuk menghalang tanah runtuh daripada memasuki jalan, contohnya di jalan berbukit Bukit Setiawangsa, Kuala Lumpur (m/s 111).'
           }
         },
         {
-          id: 'q-sec-32', level: 'secondary', correctIndex: 3, points: 200,
+          id: 'q-sec-32', level: 'secondary', points: 200,
           question: 'Planting grass and legumes on hill slopes along the North–South Expressway is an example of which measure?',
           options: ['Plastic mulching', 'Hill terracing', 'Awareness campaign', 'Ground-cover planting'],
-          explanation: 'Ground-cover planting grips the soil and stabilises slopes, e.g. grass and legumes along the North–South Expressway (p. 111).',
           ms: {
             question: 'Penanaman rumput dan kekacang di cerun bukit sekitar Lebuh Raya Utara Selatan ialah contoh langkah yang mana?',
             options: ['Sungkupan plastik', 'Teres bukit', 'Kempen kesedaran alam sekitar', 'Tanaman tutup bumi'],
-            explanation: 'Tanaman tutup bumi mencengkam tanah dan menstabilkan cerun, contohnya rumput dan kekacang di cerun sekitar Lebuh Raya Utara Selatan (m/s 111).'
           }
         },
         {
-          id: 'q-sec-33', level: 'secondary', correctIndex: 1, points: 250,
+          id: 'q-sec-33', level: 'secondary', points: 250,
           question: 'How does a drainage system built along the contours of each terrace reduce the risk of mass movement?',
           options: [
             'It adds more water into the soil',
@@ -2940,7 +2971,6 @@
             'It makes the slope steeper',
             'It replaces all vegetation on the slope'
           ],
-          explanation: 'A drainage system along the contours overcomes standing water and seepage into the soil, e.g. the East–West Highway, Gerik–Jeli (p. 111).',
           ms: {
             question: 'Bagaimanakah sistem perparitan di setiap teres mengikut garis kontur mengurangkan risiko gerakan jisim?',
             options: [
@@ -2949,29 +2979,339 @@
               'Menjadikan cerun lebih curam',
               'Menggantikan semua tumbuhan di cerun'
             ],
-            explanation: 'Sistem perparitan mengikut garis kontur mengatasi masalah air bertakung dan susupan air ke dalam tanah, contohnya Lebuh Raya Timur Barat, Gerik–Jeli (m/s 111).'
           }
         },
         {
-          id: 'q-sec-34', level: 'secondary', correctIndex: 2, points: 200,
+          id: 'q-sec-34', level: 'secondary', points: 200,
           question: 'Through which means can an environmental awareness campaign be carried out?',
           options: ['Building gabions', 'Cementing slopes', 'Mass media, talks and leaflets', 'Cutting slopes'],
-          explanation: 'Awareness campaigns can be run through mass media, talks and leaflets, e.g. the JKR slope-care campaign in Kota Belud, Sabah (October 2017) (p. 111).',
           ms: {
             question: 'Melalui cara manakah kempen kesedaran alam sekitar boleh dijalankan?',
             options: ['Membina gabion', 'Menyimen cerun', 'Media massa, ceramah dan risalah', 'Memotong cerun'],
-            explanation: 'Kempen kesedaran boleh dijalankan melalui media massa, ceramah, risalah dan sebagainya, contohnya kempen penjagaan cerun JKR di Kota Belud, Sabah (Oktober 2017) (m/s 111).'
           }
         },
         {
-          id: 'q-sec-35', level: 'secondary', correctIndex: 3, points: 250,
+          id: 'q-sec-35', level: 'secondary', points: 250,
           question: 'What penalty can irresponsible parties face if found guilty under the laws on mass movement?',
           options: ['A fine of RM50', 'A verbal warning only', '10 years in prison', 'A fine of RM5,000 or up to 6 months in prison'],
-          explanation: 'Irresponsible parties can be fined RM5,000 or jailed for up to 6 months if found guilty (p. 111).',
           ms: {
             question: 'Apakah hukuman yang boleh dikenakan kepada pihak yang tidak bertanggungjawab jika didapati bersalah?',
             options: ['Denda RM50', 'Amaran lisan sahaja', 'Penjara 10 tahun', 'Denda RM5,000 atau penjara sehingga 6 bulan'],
-            explanation: 'Pihak yang tidak bertanggungjawab boleh dikenakan denda RM5,000 atau penjara sehingga 6 bulan jika didapati bersalah (m/s 111).'
+          }
+        },
+        {
+          id: 'q-sec-36', level: 'secondary', points: 200, tp: 1,
+          question: "State TWO types of mass movement that happen slowly.",
+          options: ["Landslide and mudflow", "Soil creep and solifluction", "Mudflow and solifluction", "Landslide and soil creep"],
+          ms: {
+            question: "Nyatakan DUA jenis gerakan jisim yang berlaku secara perlahan.",
+            options: ["Tanah runtuh dan aliran lumpur", "Kesotan tanih dan gelangsar tanah", "Aliran lumpur dan gelangsar tanah", "Tanah runtuh dan kesotan tanih"],
+          }
+        },
+        {
+          id: 'q-sec-37', level: 'secondary', points: 200, tp: 2,
+          question: "A pupil observes a gentle slope behind the school. Which sign shows that soil creep is happening?",
+          options: ["Liquid mud flows through a gully after rain", "Large rocks fall from a steep cliff", "Telephone poles and stone walls start to tilt", "The slope surface becomes lumpy as snow melts"],
+          ms: {
+            question: "Seorang murid memerhati kawasan cerun landai di belakang sekolah. Antara berikut, tanda manakah menunjukkan kesotan tanih sedang berlaku?",
+            options: ["Lumpur cair mengalir melalui lurah selepas hujan", "Batu besar jatuh dari tebing curam", "Tiang telefon dan dinding batu menjadi condong", "Permukaan cerun berlekuk akibat salji mencair"],
+          }
+        },
+        {
+          id: 'q-sec-38', level: 'secondary', points: 200, tp: 2,
+          question: "What causes soil to shift from its original position during soil creep?",
+          options: ["Blast vibrations at a quarry", "Strong winds pushing the soil", "Tree roots gripping the soil", "Water content in the soil and gravity"],
+          ms: {
+            question: "Apakah yang menyebabkan tanah berganjak daripada kedudukan asal dalam proses kesotan tanih?",
+            options: ["Gegaran letupan di kuari", "Angin kencang yang menolak tanah", "Akar pokok yang mencengkam tanah", "Kandungan air dalam tanah dan tarikan graviti"],
+          }
+        },
+        {
+          id: 'q-sec-39', level: 'secondary', points: 250, tp: 4,
+          question: "What is the difference between soil creep and a mudflow?",
+          options: ["Soil creep is slow over a long period; a mudflow moves fast as mud through channels or gullies", "Soil creep happens on steep slopes; mudflows happen on gentle slopes", "Soil creep only happens in glacial areas; mudflows only in the tropics", "Soil creep is caused by earthquakes; mudflows by wind"],
+          ms: {
+            question: "Apakah perbezaan antara kesotan tanih dengan aliran lumpur?",
+            options: ["Kesotan tanih berlaku perlahan dalam jangka masa panjang; aliran lumpur bergerak cepat sebagai lumpur melalui alur atau lurah", "Kesotan tanih berlaku di cerun curam; aliran lumpur berlaku di cerun landai", "Kesotan tanih hanya berlaku di kawasan glasier; aliran lumpur di kawasan tropika", "Kesotan tanih disebabkan gempa bumi; aliran lumpur disebabkan angin"],
+          }
+        },
+        {
+          id: 'q-sec-40', level: 'secondary', points: 200, tp: 1,
+          question: "Where are the examples of solifluction given in the textbook?",
+          options: ["Bukit Kukus (Penang) and Genting Highlands (Pahang)", "Hanoi (Vietnam) and Sigi (Indonesia)", "Mackenzie Valley (Canada) and Bethel (Alaska)", "Mount Mayon (Philippines) and Kachin (Myanmar)"],
+          ms: {
+            question: "Di manakah contoh kejadian gelangsar tanah yang dinyatakan dalam buku teks?",
+            options: ["Bukit Kukus (Pulau Pinang) dan Genting Highlands (Pahang)", "Hanoi (Vietnam) dan Sigi (Indonesia)", "Mackenzie Valley (Kanada) dan Bethel (Alaska)", "Gunung Mayon (Filipina) dan Kachin (Myanmar)"],
+          }
+        },
+        {
+          id: 'q-sec-41', level: 'secondary', points: 200, tp: 3,
+          question: "Why can a lack of vegetation cover on a hillside lead to a landslide?",
+          options: ["The soil becomes harder and cannot move", "Roots cannot grip the soil, so the soil is exposed and easily eroded", "Rain cannot reach the ground surface", "The soil temperature drops and the soil freezes"],
+          ms: {
+            question: "Mengapakah kekurangan litupan tumbuhan di lereng bukit boleh mengakibatkan tanah runtuh?",
+            options: ["Tanah menjadi lebih keras dan tidak boleh bergerak", "Akar pokok tidak dapat mencengkam tanah, tanah terdedah dan mudah terhakis", "Hujan tidak dapat sampai ke permukaan tanah", "Suhu tanah menurun dan tanah membeku"],
+          }
+        },
+        {
+          id: 'q-sec-42', level: 'secondary', points: 200, tp: 3,
+          question: "How does heavy rain produce a mudflow?",
+          options: ["Rainwater freezes the soil on the slope surface", "Rainwater evaporates and dries the soil", "Rainwater pushes rocks up the slope", "Rainwater soaks into the soil and moves downslope with it"],
+          ms: {
+            question: "Bagaimanakah hujan lebat menghasilkan aliran lumpur?",
+            options: ["Air hujan membekukan tanih di permukaan cerun", "Air hujan menyejat dan menjadikan tanah kering", "Air hujan menolak batuan ke atas cerun", "Air hujan meresap ke dalam tanih dan bergerak menuruni cerun bersama tanih"],
+          }
+        },
+        {
+          id: 'q-sec-43', level: 'secondary', points: 250, tp: 3,
+          question: "Residents clear forest on a hillside to grow vegetables. Months later, a mudflow happens during heavy rain. Which human factor is involved?",
+          options: ["Agriculture", "Quarrying", "Highway construction", "Earthquake"],
+          ms: {
+            question: "Penduduk menebang hutan di lereng bukit untuk menanam sayur-sayuran. Selepas beberapa bulan, aliran lumpur berlaku ketika hujan lebat. Faktor manusia manakah yang terlibat?",
+            options: ["Pertanian", "Pengkuarian", "Pembinaan lebuh raya", "Gempa bumi"],
+          }
+        },
+        {
+          id: 'q-sec-44', level: 'secondary', points: 200, tp: 3,
+          question: "Which of the following is a HUMAN factor affecting mass movement?",
+          options: ["Heavy rain", "Volcanic eruption", "Logging", "Slope height"],
+          ms: {
+            question: "Manakah yang berikut merupakan faktor MANUSIA yang mempengaruhi gerakan jisim?",
+            options: ["Hujan lebat", "Letusan gunung berapi", "Pembalakan", "Ketinggian cerun"],
+          }
+        },
+        {
+          id: 'q-sec-45', level: 'secondary', points: 200, tp: 2,
+          question: "Where do landslides usually happen?",
+          options: ["Flat coastal plains", "Steep slopes, riverbanks or cut slopes", "Glacial areas in spring", "The deep sea floor"],
+          ms: {
+            question: "Di kawasan manakah gelongsoran tanah (tanah runtuh) biasanya berlaku?",
+            options: ["Dataran pantai yang rata", "Cerun curam, tebing sungai atau kawasan pemotongan cerun", "Kawasan glasier ketika musim bunga", "Dasar laut yang dalam"],
+          }
+        },
+        {
+          id: 'q-sec-46', level: 'secondary', points: 250, tp: 6,
+          question: "Water often ponds on the terraces of a tea estate on a steep slope after heavy rain. Which proposal best reduces the risk of mass movement?",
+          options: ["Cut down trees around the terraces", "Add fertiliser on every terrace", "Build drains on every terrace following the contour lines", "Cut the slope to make it steeper"],
+          ms: {
+            question: "Air sering bertakung di teres ladang teh di cerun curam selepas hujan lebat. Cadangan manakah paling sesuai untuk mengurangkan risiko gerakan jisim?",
+            options: ["Menebang pokok di sekeliling teres", "Menambah baja di setiap teres", "Membina parit di setiap teres mengikut garis kontur", "Memotong cerun supaya lebih curam"],
+          }
+        },
+        {
+          id: 'q-sec-47', level: 'secondary', points: 200, tp: 6,
+          question: "What is the purpose of plastic sheeting on a steep slope?",
+          options: ["To make the soil more fertile", "To stop rainwater seeping into the soil", "To hold back large rocks from falling onto the road", "To permanently replace ground-cover plants"],
+          ms: {
+            question: "Apakah fungsi sungkupan plastik pada cerun yang curam?",
+            options: ["Menyuburkan tanah di cerun", "Mengelakkan air hujan menyusup masuk ke dalam tanah", "Menahan batu besar daripada jatuh ke jalan", "Menggantikan tanaman tutup bumi secara kekal"],
+          }
+        },
+        {
+          id: 'q-sec-48', level: 'secondary', points: 200, tp: 6,
+          question: "Where is the textbook example of plastic sheeting?",
+          options: ["Bukit Setiawangsa, Kuala Lumpur", "Bukit Permai, Ampang Jaya", "East–West Highway, Gerik–Jeli", "Bukit Kanada, Miri (Sarawak)"],
+          ms: {
+            question: "Di manakah contoh penggunaan sungkupan plastik yang dinyatakan dalam buku teks?",
+            options: ["Bukit Setiawangsa, Kuala Lumpur", "Bukit Permai, Ampang Jaya", "Lebuh Raya Timur Barat, Gerik–Jeli", "Bukit Kanada, Miri (Sarawak)"],
+          }
+        },
+        {
+          id: 'q-sec-49', level: 'secondary', points: 200, tp: 6,
+          question: "Which is NOT one of the legal measures to reduce mass movement listed in the textbook?",
+          options: ["Environmental Impact Assessment (EIA) report", "Environmental Quality Act 1974 (amended 2012)", "Land Conservation Act 1960 (Act 385)", "Road Transport Act 1987"],
+          ms: {
+            question: "Manakah yang BUKAN pelaksanaan penguatkuasaan undang-undang untuk mengurangkan gerakan jisim seperti dalam buku teks?",
+            options: ["Laporan Penilaian Kesan kepada Alam Sekeliling (EIA)", "Akta Kualiti Alam Sekeliling 1974 (pindaan 2012)", "Akta Pemuliharaan Tanah 1960 (Akta 385)", "Akta Pengangkutan Jalan 1987"],
+          }
+        },
+        {
+          id: 'q-sec-50', level: 'secondary', points: 250, tp: 6,
+          question: "Residents of a housing area at the foot of a hill throw rubbish into the slope drains until they clog. Which proposal is most effective in the long term?",
+          options: ["Run a slope-care awareness campaign through talks and leaflets", "Seal all slope drains with cement", "Move all residents elsewhere", "Cut down the trees on the slope so it is easier to clean"],
+          ms: {
+            question: "Penduduk sebuah taman di kaki bukit membuang sampah ke dalam longkang cerun sehingga tersumbat. Cadangan manakah paling berkesan untuk jangka panjang?",
+            options: ["Menjalankan kempen kesedaran penjagaan cerun melalui ceramah dan risalah", "Menutup semua longkang cerun dengan simen", "Memindahkan semua penduduk ke kawasan lain", "Menebang pokok di cerun supaya mudah dibersihkan"],
+          }
+        },
+        {
+          id: 'q-sec-51', level: 'secondary', points: 200, tp: 6,
+          question: "Where is the textbook example of a gabion?",
+          options: ["Bukit Kanada, Miri", "Java Island, Indonesia", "Bukit Setiawangsa, Kuala Lumpur", "North–South Expressway"],
+          ms: {
+            question: "Di manakah contoh gabion yang dinyatakan dalam buku teks?",
+            options: ["Bukit Kanada, Miri", "Pulau Jawa, Indonesia", "Bukit Setiawangsa, Kuala Lumpur", "Lebuh Raya Utara Selatan"],
+          }
+        },
+        {
+          id: 'q-sec-52', level: 'secondary', points: 200, tp: 6,
+          question: "Slope cementing at Bukit Permai, Ampang Jaya makes the hill slope…",
+          options: ["steeper and easier to build houses on", "more stable because water flow and seepage are controlled", "more fertile for farming", "more easily eroded by rain"],
+          ms: {
+            question: "Penyimenan cerun di Bukit Permai, Ampang Jaya menjadikan cerun bukit…",
+            options: ["lebih curam dan mudah dibina rumah", "lebih stabil kerana aliran dan susupan air dikawal", "lebih subur untuk pertanian", "lebih mudah dihakis oleh air hujan"],
+          }
+        },
+        {
+          id: 'q-sec-53', level: 'secondary', points: 250, tp: 6,
+          question: "A hill road is often blocked by soil and rocks falling from the roadside slope. Which structure is most suitable at the foot of that slope?",
+          options: ["Rice terraces", "Plastic sheeting on the road", "A drain in the middle of the road", "Gabion"],
+          ms: {
+            question: "Sebatang jalan berbukit kerap dihalang oleh tanah dan batu yang runtuh dari cerun tepi jalan. Struktur manakah paling sesuai dibina di kaki cerun itu?",
+            options: ["Teres padi", "Sungkupan plastik di atas jalan", "Parit di tengah jalan", "Gabion"],
+          }
+        },
+        {
+          id: 'q-sec-54', level: 'secondary', points: 200, tp: 6,
+          question: "The textbook gives an example of hill terraces for rice farming in…",
+          options: ["Java Island (Indonesia)", "Hanoi (Vietnam)", "Kota Belud (Sabah)", "Bukit Kukus (Penang)"],
+          ms: {
+            question: "Buku teks memberi contoh teres bukit bagi pertanian padi di…",
+            options: ["Pulau Jawa (Indonesia)", "Hanoi (Vietnam)", "Kota Belud (Sabah)", "Bukit Kukus (Pulau Pinang)"],
+          }
+        },
+        {
+          id: 'q-sec-55', level: 'secondary', points: 200, tp: 6,
+          question: "Why are ground-cover plants such as grass and legumes planted on hill slopes?",
+          options: ["To increase farmers' income", "To attract tourists", "To grip the soil and stabilise the slope", "To block sunlight"],
+          ms: {
+            question: "Mengapakah tanaman tutup bumi seperti rumput dan kekacang ditanam di cerun bukit?",
+            options: ["Untuk menambah pendapatan peladang", "Untuk menarik pelancong", "Untuk mencengkam tanah dan menstabilkan cerun", "Untuk menghalang cahaya matahari"],
+          }
+        },
+        {
+          id: 'q-sec-56', level: 'secondary', points: 200, tp: 5,
+          question: "The January 2017 landslide on Jalan Sabuk Merah (Timor-Leste) badly damaged the road. This effect is classed as…",
+          options: ["Water pollution", "Destruction of property and infrastructure", "Extinction of flora and fauna", "Landscape change"],
+          ms: {
+            question: "Tanah runtuh di Jalan Sabuk Merah (Timor Leste) pada Januari 2017 menyebabkan jalan raya rosak teruk. Kesan ini dikategorikan sebagai…",
+            options: ["Pencemaran air", "Kemusnahan harta benda dan infrastruktur", "Kepupusan flora dan fauna", "Perubahan landskap"],
+          }
+        },
+        {
+          id: 'q-sec-57', level: 'secondary', points: 200, tp: 5,
+          question: "The April 2018 mudflow on the Seremban–Kuala Pilah road left mud on the road. What was its main effect?",
+          options: ["Extinction of the Sumatran rhino", "River water turned murky", "Rice crops were destroyed", "Severe traffic congestion"],
+          ms: {
+            question: "Banjir lumpur di Jalan Seremban–Kuala Pilah pada April 2018 menyebabkan mendapan lumpur di atas jalan. Apakah kesan utamanya?",
+            options: ["Kepupusan badak Sumatera", "Air sungai menjadi keruh", "Kemusnahan tanaman padi", "Kesesakan lalu lintas yang teruk"],
+          }
+        },
+        {
+          id: 'q-sec-58', level: 'secondary', points: 200, tp: 5,
+          question: "The April 2019 landslide at a jade mine in Kachin (Myanmar) is an example of which effect?",
+          options: ["Disrupting human activities", "Landscape change", "Air pollution", "Habitat destruction"],
+          ms: {
+            question: "Tanah runtuh di lombong jed Kachin (Myanmar) pada April 2019 ialah contoh kesan yang mana?",
+            options: ["Menjejaskan aktiviti manusia", "Perubahan landskap", "Pencemaran udara", "Kemusnahan habitat"],
+          }
+        },
+        {
+          id: 'q-sec-59', level: 'secondary', points: 250, tp: 5,
+          question: "HOTS: Why does landslide damage place a heavy burden on the government and residents even when no lives are lost?",
+          options: ["The area becomes more fertile", "Residents gain new land", "Repairs are very costly", "More tourists come"],
+          ms: {
+            question: "KBAT: Mengapakah kemusnahan akibat tanah runtuh memberi beban besar kepada kerajaan dan penduduk walaupun tiada nyawa terkorban?",
+            options: ["Kawasan itu menjadi lebih subur", "Penduduk mendapat tanah baharu", "Kos yang tinggi diperlukan untuk proses baik pulih", "Bilangan pelancong bertambah"],
+          }
+        },
+        {
+          id: 'q-sec-60', level: 'secondary', points: 250, tp: 4,
+          question: "In a mudflow, mud moves quickly through ______ and is deposited at ______.",
+          options: ["the hilltop; the riverbed", "channels or gullies; the foot of the hill", "riverbanks; the mountain peak", "bedrock layers; glacial areas"],
+          ms: {
+            question: "Dalam proses aliran lumpur, lumpur bergerak cepat melalui ______ dan dimendapkan di ______.",
+            options: ["puncak bukit; dasar sungai", "alur atau lurah; kaki bukit", "tebing sungai; puncak gunung", "lapisan batuan dasar; kawasan glasier"],
+          }
+        },
+        {
+          id: 'q-sec-61', level: 'secondary', points: 200, tp: 1,
+          question: "How thick is the regolith layer in humid tropical areas?",
+          options: ["Less than 1 metre", "About 5 metres", "More than 30 metres", "Exactly 2,600 metres"],
+          ms: {
+            question: "Berapakah ketebalan lapisan regolit di kawasan tropika lembap?",
+            options: ["Kurang daripada 1 meter", "Kira-kira 5 meter", "Melebihi 30 meter", "Tepat 2,600 meter"],
+          }
+        },
+        {
+          id: 'q-sec-62', level: 'secondary', points: 200, tp: 1,
+          question: "Which force moves material down a slope in every type of mass movement?",
+          options: ["Gravity", "Magnetism", "Wind", "Ocean currents"],
+          ms: {
+            question: "Apakah daya yang menggerakkan bahan menuruni cerun dalam semua jenis gerakan jisim?",
+            options: ["Graviti", "Daya magnet", "Tiupan angin", "Arus laut"],
+          }
+        },
+        {
+          id: 'q-sec-63', level: 'secondary', points: 200, tp: 1,
+          question: "Mass movement happens in two ways, namely…",
+          options: ["vertical and horizontal", "on land and at sea", "day and night", "slow movement and fast movement"],
+          ms: {
+            question: "Gerakan jisim berlaku dalam dua cara, iaitu…",
+            options: ["menegak dan mendatar", "di darat dan di laut", "siang dan malam", "pergerakan perlahan dan pergerakan cepat"],
+          }
+        },
+        {
+          id: 'q-sec-64', level: 'secondary', points: 200, tp: 3,
+          question: "Based on slope height, which area is most at risk of a landslide?",
+          options: ["A lowland with compact clay", "A steep slope with loose soil", "A gentle slope with thick grass", "A flat coastal area"],
+          ms: {
+            question: "Kawasan manakah paling berisiko mengalami tanah runtuh berdasarkan faktor ketinggian cerun?",
+            options: ["Dataran rendah dengan tanah liat padat", "Cerun curam dengan struktur tanah yang longgar", "Cerun landai berumput tebal", "Kawasan rata di tepi pantai"],
+          }
+        },
+        {
+          id: 'q-sec-65', level: 'secondary', points: 250, tp: 4,
+          question: "Which statement correctly distinguishes a landslide from a mudflow?",
+          options: ["Landslides are slow; mudflows take a long time", "Landslides only happen in glacial areas; mudflows in deserts", "Landslide: loose soil moves fast down a steep slope; mudflow: soil mixes with rainwater into mud that flows through channels", "Both happen on gentle 2°–4° slopes"],
+          ms: {
+            question: "Pernyataan manakah membezakan proses tanah runtuh dengan aliran lumpur dengan betul?",
+            options: ["Tanah runtuh berlaku perlahan; aliran lumpur berlaku dalam jangka masa panjang", "Tanah runtuh hanya berlaku di kawasan glasier; aliran lumpur di gurun", "Tanah runtuh: tanah yang longgar bergerak cepat menuruni cerun curam; aliran lumpur: tanih bercampur air hujan menjadi lumpur dan mengalir melalui alur", "Kedua-duanya berlaku di cerun landai bersudut 2° hingga 4°"],
+          }
+        },
+        {
+          id: 'q-sec-66', level: 'secondary', points: 200, tp: 5,
+          question: "How does levelling hill slopes for farming and mining cause water pollution?",
+          options: ["River water becomes salty", "Eroded soil enters the river and makes it murky and polluted", "River water freezes", "The river becomes deeper and clearer"],
+          ms: {
+            question: "Bagaimanakah penarahan lereng bukit untuk pertanian dan perlombongan menyebabkan pencemaran air?",
+            options: ["Air sungai menjadi masin", "Tanih dihakis masuk ke dalam sungai sehingga air menjadi keruh dan tercemar", "Air sungai membeku", "Sungai menjadi lebih dalam dan jernih"],
+          }
+        },
+        {
+          id: 'q-sec-67', level: 'secondary', points: 200, tp: 5,
+          question: "Which textbook examples of FLORA are affected by landslides?",
+          options: ["Oil palm, rubber and cocoa", "Rice, maize and wheat", "Mangrove, nipa and nibung palms", "Pitcher plants, Rafflesia and senduduk"],
+          ms: {
+            question: "Manakah contoh FLORA yang terjejas akibat tanah runtuh seperti dalam buku teks?",
+            options: ["Kelapa sawit, getah dan koko", "Padi, jagung dan gandum", "Bakau, nipah dan nibung", "Periuk kera, bunga Rafflesia dan senduduk"],
+          }
+        },
+        {
+          id: 'q-sec-68', level: 'secondary', points: 200, tp: 5,
+          question: "Why can a landslide cause the extinction of flora and fauna?",
+          options: ["Plants and animals there are buried with the soil", "Animals move to cities", "Plants grow faster after a landslide", "The area becomes too cold"],
+          ms: {
+            question: "Mengapakah tanah runtuh boleh menyebabkan kepupusan flora dan fauna?",
+            options: ["Flora dan fauna di kawasan itu tertimbus bersama tanah", "Haiwan berpindah ke bandar", "Tumbuhan tumbuh lebih cepat selepas tanah runtuh", "Suhu kawasan itu menjadi terlalu sejuk"],
+          }
+        },
+        {
+          id: 'q-sec-69', level: 'secondary', points: 250, tp: 5,
+          question: "HOTS: Mud from a cleared slope flows into a river every time it rains. Evaluate the MOST serious effect on the river ecosystem.",
+          options: ["The river becomes a nicer place for recreation", "Fish increase because there is more food", "Murky, polluted water harms aquatic life and water supply", "The river flows faster and cleaner"],
+          ms: {
+            question: "KBAT: Lumpur daripada cerun yang diteroka mengalir ke sebuah sungai setiap kali hujan. Nilaikan kesan yang PALING serius kepada ekosistem sungai itu.",
+            options: ["Sungai menjadi tempat rekreasi yang lebih menarik", "Bilangan ikan bertambah kerana makanan banyak", "Air keruh dan tercemar menjejaskan hidupan akuatik dan bekalan air", "Aliran sungai menjadi lebih laju dan bersih"],
+          }
+        },
+        {
+          id: 'q-sec-70', level: 'secondary', points: 250, tp: 6,
+          question: "A company will clear a hill slope near a river for a housing project. Which proposal best prevents mud from polluting the river?",
+          options: ["Burn the slope vegetation before work starts", "Plant ground cover, build terraces and drains, and follow the EIA report", "Dump excess soil straight into the river", "Only do earthworks in the rainy season"],
+          ms: {
+            question: "Sebuah syarikat akan membuka cerun bukit berhampiran sungai untuk projek perumahan. Cadangan manakah paling sesuai untuk mengelakkan lumpur mencemarkan sungai?",
+            options: ["Membakar tumbuhan di cerun sebelum kerja dimulakan", "Menanam tanaman tutup bumi, membina teres dan sistem perparitan serta mematuhi laporan EIA", "Membuang tanah lebihan terus ke dalam sungai", "Menjalankan kerja tanah hanya pada musim hujan"],
           }
         }
       ],
@@ -2979,49 +3319,49 @@
         // --- HOTSPOT SEKOLAH MENENGAH (GEOGRAFI T4 BAB 8, IKUT BUKU TEKS) ---
         {
           id: 'hs-sec-1', level: 'secondary', category: 'warning', x: -3.5, y: 8.6, z: -2.0,
-          infographicId: 'info-sec-4', questionIds: ['q-sec-2', 'q-sec-3', 'q-sec-10', 'q-sec-12', 'q-sec-20'],
+          infographicId: 'info-sec-4', questionIds: ['q-sec-2', 'q-sec-3', 'q-sec-10', 'q-sec-12', 'q-sec-20', 'q-sec-36', 'q-sec-37', 'q-sec-38', 'q-sec-39', 'q-sec-40'],
           title: 'Tilted Trees & Poles (Soil Creep)',
           summary: 'Trees, fences and electric poles that start to tilt are signs of soil creep — slow movement of soil downslope (8.1, 8.3).',
           ms: { title: 'Pokok & Tiang Condong (Kesotan Tanih)', summary: 'Pokok, pagar dan tiang elektrik yang mula condong ialah tanda kesotan tanih — pergerakan tanah yang perlahan menuruni cerun (8.1, 8.3).' }
         },
         {
           id: 'hs-sec-2', level: 'secondary', category: 'danger', x: -6.5, y: 10.2, z: 3.5,
-          infographicId: 'info-sec-3', questionIds: ['q-sec-6', 'q-sec-7', 'q-sec-9', 'q-sec-23', 'q-sec-24'],
+          infographicId: 'info-sec-3', questionIds: ['q-sec-6', 'q-sec-7', 'q-sec-9', 'q-sec-23', 'q-sec-24', 'q-sec-41', 'q-sec-42', 'q-sec-43', 'q-sec-44', 'q-sec-45'],
           title: 'Cleared Slope (Logging & Agriculture)',
           summary: 'Trees on this slope were cleared for logging and farming. Without roots gripping the soil, mudflows and landslides are encouraged (8.2 human factors).',
           ms: { title: 'Cerun Diteroka (Pembalakan & Pertanian)', summary: 'Pokok di cerun ini ditebang untuk pembalakan dan pertanian. Tanpa akar yang mencengkam tanah, aliran lumpur dan tanah runtuh lebih mudah berlaku (8.2 faktor manusia).' }
         },
         {
           id: 'hs-sec-3', level: 'secondary', category: 'mitigation', x: 1.2, y: 4.8, z: 4.5,
-          infographicId: 'info-sec-7', questionIds: ['q-sec-17', 'q-sec-19', 'q-sec-33', 'q-sec-34', 'q-sec-35'],
+          infographicId: 'info-sec-7', questionIds: ['q-sec-17', 'q-sec-19', 'q-sec-33', 'q-sec-34', 'q-sec-35', 'q-sec-46', 'q-sec-47', 'q-sec-48', 'q-sec-49', 'q-sec-50'],
           title: 'Drainage System',
           summary: 'A drainage system along the contours overcomes standing water and seepage of water into the soil (8.5).',
           ms: { title: 'Sistem Perparitan', summary: 'Sistem perparitan mengikut garis kontur mengatasi masalah air bertakung dan susupan air ke dalam tanah (8.5).' }
         },
         {
           id: 'hs-sec-4', level: 'secondary', category: 'mitigation', x: 4.5, y: 2.3, z: -1.5,
-          infographicId: 'info-sec-7', questionIds: ['q-sec-16', 'q-sec-18', 'q-sec-30', 'q-sec-31', 'q-sec-32'],
+          infographicId: 'info-sec-7', questionIds: ['q-sec-16', 'q-sec-18', 'q-sec-30', 'q-sec-31', 'q-sec-32', 'q-sec-51', 'q-sec-52', 'q-sec-53', 'q-sec-54', 'q-sec-55'],
           title: 'Gabion',
           summary: 'Stones in PVC-coated wire mesh stop landslide material from entering the road (8.5).',
           ms: { title: 'Gabion', summary: 'Batu dalam jejaring dawai bersalut PVC menghalang bahan tanah runtuh daripada memasuki jalan (8.5).' }
         },
         {
           id: 'hs-sec-5', level: 'secondary', category: 'warning', x: 8.5, y: 1.2, z: 1.5,
-          infographicId: 'info-sec-5', questionIds: ['q-sec-4', 'q-sec-11', 'q-sec-15', 'q-sec-28', 'q-sec-29'],
+          infographicId: 'info-sec-5', questionIds: ['q-sec-4', 'q-sec-11', 'q-sec-15', 'q-sec-28', 'q-sec-29', 'q-sec-56', 'q-sec-57', 'q-sec-58', 'q-sec-59', 'q-sec-60'],
           title: 'Village at the Foot of the Hill',
           summary: 'Lives, homes, roads and crops here would be affected first by a mudflow or landslide (8.4 effects on humans).',
           ms: { title: 'Kampung di Kaki Bukit', summary: 'Nyawa, rumah, jalan dan tanaman di sini akan terjejas dahulu jika berlaku aliran lumpur atau tanah runtuh (8.4 kesan kepada manusia).' }
         },
         {
           id: 'hs-sec-6', level: 'secondary', category: 'geology', x: -1.0, y: 3.8, z: 7.4,
-          infographicId: 'info-sec-1', questionIds: ['q-sec-1', 'q-sec-5', 'q-sec-8', 'q-sec-21', 'q-sec-22'],
+          infographicId: 'info-sec-1', questionIds: ['q-sec-1', 'q-sec-5', 'q-sec-8', 'q-sec-21', 'q-sec-22', 'q-sec-61', 'q-sec-62', 'q-sec-63', 'q-sec-64', 'q-sec-65'],
           title: 'Regolith Layer',
           summary: 'Regolith is weathered material such as soil, rock and mud. In the humid tropics it can be more than 30 m thick — the material that moves in mass movement (8.1).',
           ms: { title: 'Lapisan Regolit', summary: 'Regolit ialah bahan yang telah mengalami luluh hawa seperti tanih, batuan dan lumpur. Di tropika lembap, lapisannya boleh melebihi 30 m — inilah bahan yang bergerak dalam gerakan jisim (8.1).' }
         },
         {
           id: 'hs-sec-7', level: 'secondary', category: 'warning', x: 6.0, y: 1.0, z: -5.5,
-          infographicId: 'info-sec-6', questionIds: ['q-sec-13', 'q-sec-14', 'q-sec-25', 'q-sec-26', 'q-sec-27'],
+          infographicId: 'info-sec-6', questionIds: ['q-sec-13', 'q-sec-14', 'q-sec-25', 'q-sec-26', 'q-sec-27', 'q-sec-66', 'q-sec-67', 'q-sec-68', 'q-sec-69', 'q-sec-70'],
           title: 'River & Habitat (Environmental Effects)',
           summary: 'Eroded soil from the slope would make the river muddy and destroy plant and animal habitats (8.4 effects on the environment).',
           ms: { title: 'Sungai & Habitat (Kesan Alam Sekitar)', summary: 'Tanih yang terhakis dari cerun akan menjadikan air sungai keruh dan memusnahkan habitat flora dan fauna (8.4 kesan kepada alam sekitar).' }
@@ -3030,9 +3370,10 @@
     };
 
     const clone = (o) => JSON.parse(JSON.stringify(o));
-    const DATA_VERSION = 7;
+    const DATA_VERSION = 8;
     DEFAULT_DATABASE.settings.dataVersion = DATA_VERSION;   // data baharu tidak perlu migrasi
-    const MAX_Q_PER_HOTSPOT = 5;
+    const MAX_Q_PER_HOTSPOT = 10;
+    const OLD_HS_DEFAULT_5 = {};   // senarai 5 soalan asal (v7) — dikembangkan kepada 10 dalam v8
 
         // Teks asal versi terdahulu (v2: kejuruteraan, v3: Bab 8 awal). Item yang masih sama
     // dengan teks ini digantikan dengan kandungan v4 yang diselaraskan dengan buku teks.
@@ -3151,7 +3492,8 @@
     [[1, [1, 2, 4, 21]], [2, [3, 10, 20]], [3, [5, 6, 7, 8, 9, 22, 23, 24]], [4, [11, 12]],
      [5, [13, 14, 15, 25, 26, 27, 28, 29]], [6, [16, 17, 18, 19, 30, 31, 32, 33, 34, 35]]]
       .forEach(([tp, ns]) => ns.forEach(n => { DEFAULT_Q_TP['q-sec-' + n] = tp; }));
-    DEFAULT_DATABASE.questions.forEach(q => { q.tp = DEFAULT_Q_TP[q.id] || 0; });
+    DEFAULT_DATABASE.questions.forEach(q => { q.tp = DEFAULT_Q_TP[q.id] || q.tp || 0; });
+    DEFAULT_DATABASE.hotspots.forEach(h => { OLD_HS_DEFAULT_5[h.id] = h.questionIds.slice(0, 5).join(','); });
 
     function migrateDatabase(db) {
       ['infographics', 'questions', 'hotspots'].forEach(kind => {
@@ -3178,6 +3520,11 @@
       db.hotspots.forEach(h => {
         const def = DEFAULT_DATABASE.hotspots.find(d => d.id === h.id);
         if (def && (!Array.isArray(h.questionIds) || h.questionIds.length <= 1)) h.questionIds = def.questionIds.slice();
+      });
+      // v8: bank 10 soalan bagi setiap penanda — kembangkan senarai 5 soalan asal
+      db.hotspots.forEach(h => {
+        const def = DEFAULT_DATABASE.hotspots.find(d => d.id === h.id);
+        if (def && Array.isArray(h.questionIds) && h.questionIds.join(',') === OLD_HS_DEFAULT_5[h.id]) h.questionIds = def.questionIds.slice();
       });
       // v7: label TP pada soalan asal
       db.questions.forEach(q => { if (!q.tp && DEFAULT_Q_TP[q.id]) q.tp = DEFAULT_Q_TP[q.id]; });
@@ -3226,7 +3573,9 @@
       });
       db.questions.forEach(q => {
         if (!Array.isArray(q.options)) q.options = ['', '', '', ''];
-        q.correctIndex = Math.min(3, Math.max(0, Number(q.correctIndex) || 0));
+        // Kunci jawapan hanya wujud pada peranti guru/admin selepas log masuk (bukan dalam fail murid)
+        if (q.correctIndex === undefined || q.correctIndex === null || q.correctIndex === '') delete q.correctIndex;
+        else q.correctIndex = Math.min(3, Math.max(0, Number(q.correctIndex) || 0));
         q.tp = Math.min(6, Math.max(0, Number(q.tp) || 0));
       });
       db.hotspots.forEach(h => {
@@ -3240,6 +3589,13 @@
     }
 
     let appDB = loadDatabase();
+
+    function stripAnswerKey(q) {
+      const o = Object.assign({}, q);
+      delete o.correctIndex; delete o.explanation;
+      if (o.ms) { o.ms = Object.assign({}, o.ms); delete o.ms.explanation; }
+      return o;
+    }
 
     function loadDatabase() {
       try {
@@ -3255,7 +3611,8 @@
     // Pulangkan true jika berjaya disimpan
     function saveDatabase() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appDB));
+        // Kunci jawapan dan penerangan TIDAK disimpan dalam storan pelayar (peranti mungkin dikongsi murid)
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.assign({}, appDB, { questions: appDB.questions.map(stripAnswerKey) })));
         updateAllUILists();
         if (typeof onContentSaved === 'function') onContentSaved();
         return true;
@@ -4636,6 +4993,7 @@
         survived
       });
 
+      resetIdeaBox();
       setTimeout(() => document.getElementById('modal-debrief').classList.remove('hidden'), survived ? 300 : 2200);
     }
 
@@ -4673,8 +5031,16 @@
       return att;
     }
 
-    async function flushOutbox() {
-      if (outboxBusy || !apiUrl()) { updateSyncDot(); return; }
+    // Hantar baris gilir ke pelayan. Panggilan disusun satu demi satu (tiada penghantaran bertindih).
+    let flushChain = Promise.resolve(), flushQueued = 0;
+    function flushOutbox() {
+      if (flushQueued >= 2) return flushChain;
+      flushQueued++;
+      flushChain = flushChain.then(doFlushOutbox, doFlushOutbox).then(() => { flushQueued--; });
+      return flushChain;
+    }
+    async function doFlushOutbox() {
+      if (!apiUrl()) { updateSyncDot(); return; }
       const o = loadOutbox();
       if (!o.items.length) { updateSyncDot(); return; }
       outboxBusy = true;
@@ -4688,6 +5054,7 @@
             const res = await api('submit', { muridId: mid, items: groups[mid] });
             drop = (res.accepted || []).concat(res.rejected || []);
             if ((res.rejected || []).length) showToast(t('tRetryRejected'), 'amber');
+            applyGradeResults(mid, res.results || [], res.rejected || []);
           } catch (err) {
             if (err.message === 'NOT_FOUND') drop = groups[mid].map(i => i.cid);   // murid telah dipadam oleh admin
             else throw err;
@@ -4698,6 +5065,21 @@
         }
       } catch (err) { /* tiada talian — cuba lagi kemudian */ }
       finally { outboxBusy = false; updateSyncDot(); }
+    }
+    // Keputusan semakan pelayan dikemas kini pada jawapan setempat (betul/salah, jawapan betul, penerangan)
+    function applyGradeResults(muridId, results, rejected) {
+      const s = studentSession;
+      if (!s || s.preview || s.murid.id !== muridId) return;
+      s.exps = s.exps || {};
+      results.forEach(r => {
+        const a = s.answers.find(x => x.cid === r.cid);
+        if (!a) return;
+        a.correct = !!r.correct; a.pts = Number(r.pts) || 0; a.ci = Number(r.ci);
+        if (r.e) { a.e = r.e; s.exps[a.q] = r.e; }
+      });
+      if (rejected.length) s.answers = s.answers.filter(a => !rejected.includes(a.cid));
+      persistStudent();
+      refreshStudentUI();
     }
     setInterval(() => { if (pendingCount()) flushOutbox(); }, 20000);
     window.addEventListener('online', () => flushOutbox());
@@ -4717,19 +5099,22 @@
       const s = studentSession;
       if (!s) return null;
       return { id: s.murid.id, name: s.murid.nama, cls: s.kelas.nama, startedAt: s.startedAt, updatedAt: s.updatedAt,
-        attempts: s.attempts, answers: s.answers, missions: s.missions };
+        attempts: s.attempts, answers: s.answers, missions: s.missions, ideas: s.ideas || [] };
     }
     function updateCurrentRecord(fn) {
       const s = studentSession;
       if (!s) return null;
-      const nA = s.answers.length, nM = s.missions.length;
+      s.ideas = s.ideas || [];
+      const nA = s.answers.length, nM = s.missions.length, nI = s.ideas.length;
       const rec = getCurrentRecord();
       fn(rec);
       s.updatedAt = new Date().toISOString();
       if (!s.preview) {
         const o = loadOutbox();
-        s.answers.slice(nA).forEach(a => o.items.push({ muridId: s.murid.id, type: 'answer', cid: newCid(), hs: a.hs, q: a.q, attempt: a.attempt, chosen: a.chosen, correct: a.correct, pts: a.pts, at: a.at }));
+        // Jawapan dihantar TANPA status betul/salah — pelayan yang menyemak
+        s.answers.slice(nA).forEach(a => { a.cid = newCid(); o.items.push({ muridId: s.murid.id, type: 'answer', cid: a.cid, hs: a.hs, q: a.q, attempt: a.attempt, chosen: a.chosen, at: a.at }); });
         s.missions.slice(nM).forEach(m => o.items.push({ muridId: s.murid.id, type: 'mission', cid: newCid(), mission: m }));
+        s.ideas.slice(nI).forEach(i => { i.cid = newCid(); o.items.push({ muridId: s.murid.id, type: 'idea', cid: i.cid, idea: { text: i.text, at: i.at, scenario: i.scenario } }); });
         saveOutbox(o);
         persistStudent();
         flushOutbox();
@@ -4741,18 +5126,18 @@
     function applySessionSettings() {
       const st = studentSession && studentSession.settings;
       if (!st) return;
-      ['allowRetry', 'missionBudget', 'missionTime', 'collapseThreshold'].forEach(k => { if (k in st) appDB.settings[k] = st[k]; });
+      ['allowRetry', 'missionBudget', 'missionTime', 'collapseThreshold', 'quizCount', 'shuffleOptions'].forEach(k => { if (k in st) appDB.settings[k] = st[k]; });
     }
 
     // ---------- Kemajuan penanda & statistik ----------
     function attemptOf(rec, hsId) { return (rec && rec.attempts && rec.attempts[hsId]) || 1; }
     function markerProgress(rec, hs) {
-      const qs = hotspotQuestions(hs);
       const att = attemptOf(rec, hs.id);
+      const qs = attemptQuestions(rec, hs, att);
       const byQ = {};
       ((rec && rec.answers) || []).filter(a => a.hs === hs.id && Number(a.attempt) === att).forEach(a => { byQ[a.q] = a; });
       const answered = qs.filter(q => byQ[q.id]).length;
-      const correct = qs.filter(q => byQ[q.id] && byQ[q.id].correct).length;
+      const correct = qs.filter(q => byQ[q.id] && byQ[q.id].correct === true).length;
       return { n: qs.length, answered, correct, done: qs.length > 0 && answered >= qs.length, attempt: att, byQ, qs };
     }
     function recordStats(rec) {
@@ -4775,12 +5160,12 @@
     // Tafsiran Standard Prestasi (DSKP Geografi Tingkatan 4, Bab 8). Setiap soalan ditanda dengan satu TP.
     // TP cadangan = TP tertinggi yang dicapai secara berturutan (TP1 → TP6) mengikut syarat rubrik.
     const DEFAULT_TP_RUBRIC = [
-      { tp: 1, minAnswered: 1, minPct: 60, minWon: 0, desc: { ms: 'Menyatakan jenis gerakan jisim.', en: 'States the types of mass movement.' } },
-      { tp: 2, minAnswered: 1, minPct: 60, minWon: 0, desc: { ms: 'Menerangkan jenis gerakan jisim.', en: 'Describes the types of mass movement.' } },
-      { tp: 3, minAnswered: 2, minPct: 60, minWon: 0, desc: { ms: 'Menjelaskan dengan contoh faktor yang mempengaruhi gerakan jisim.', en: 'Explains with examples the factors influencing mass movement.' } },
-      { tp: 4, minAnswered: 1, minPct: 60, minWon: 0, desc: { ms: 'Membezakan proses kesotan tanih, aliran lumpur dan tanah runtuh.', en: 'Differentiates the processes of soil creep, mudflow and landslide.' } },
-      { tp: 5, minAnswered: 2, minPct: 60, minWon: 0, desc: { ms: 'Menilai kesan gerakan jisim.', en: 'Evaluates the effects of mass movement.' } },
-      { tp: 6, minAnswered: 2, minPct: 60, minWon: 1, desc: { ms: 'Mencadangkan idea untuk mengurangkan risiko berlakunya gerakan jisim di sesuatu kawasan.', en: 'Proposes ideas to reduce the risk of mass movement in an area.' } }
+      { tp: 1, minAnswered: 1, minPct: 60, minWon: 0, minIdeas: 0, desc: { ms: 'Menyatakan jenis gerakan jisim.', en: 'States the types of mass movement.' } },
+      { tp: 2, minAnswered: 1, minPct: 60, minWon: 0, minIdeas: 0, desc: { ms: 'Menerangkan jenis gerakan jisim.', en: 'Describes the types of mass movement.' } },
+      { tp: 3, minAnswered: 2, minPct: 60, minWon: 0, minIdeas: 0, desc: { ms: 'Menjelaskan dengan contoh faktor yang mempengaruhi gerakan jisim.', en: 'Explains with examples the factors influencing mass movement.' } },
+      { tp: 4, minAnswered: 1, minPct: 60, minWon: 0, minIdeas: 0, desc: { ms: 'Membezakan proses kesotan tanih, aliran lumpur dan tanah runtuh.', en: 'Differentiates the processes of soil creep, mudflow and landslide.' } },
+      { tp: 5, minAnswered: 2, minPct: 60, minWon: 0, minIdeas: 0, desc: { ms: 'Menilai kesan gerakan jisim.', en: 'Evaluates the effects of mass movement.' } },
+      { tp: 6, minAnswered: 2, minPct: 60, minWon: 1, minIdeas: 1, desc: { ms: 'Mencadangkan idea untuk mengurangkan risiko berlakunya gerakan jisim di sesuatu kawasan.', en: 'Proposes ideas to reduce the risk of mass movement in an area.' } }
     ];
     function normalizeRubric(r) {
       if (!Array.isArray(r) || r.length !== 6) return clone(DEFAULT_TP_RUBRIC);
@@ -4791,6 +5176,7 @@
           minAnswered: clampNum(x.minAnswered, 0, 50, d.minAnswered),
           minPct: clampNum(x.minPct, 0, 100, d.minPct),
           minWon: clampNum(x.minWon, 0, 20, d.minWon),
+          minIdeas: clampNum(x.minIdeas, 0, 10, d.minIdeas),
           desc: { ms: String((x.desc && x.desc.ms) || d.desc.ms), en: String((x.desc && x.desc.en) || d.desc.en) }
         };
       });
@@ -4819,12 +5205,13 @@
       for (const r of currentRubric()) {
         const L = lv[r.tp - 1];
         const need = Math.min(r.minAnswered, L.inBank);
-        const ok = L.answered >= need && (L.answered ? L.pct >= r.minPct : need === 0) && st.won >= r.minWon;
+        const ok = L.answered >= need && (L.answered ? L.pct >= r.minPct : need === 0) && st.won >= r.minWon && approvedIdeas(rec) >= r.minIdeas;
         if (!ok) break;
         level = r.tp;
       }
       return level;
     }
+    const approvedIdeas = rec => ((rec && rec.ideas) || []).filter(i => Number(i.status) === 1).length;
     function tpInfo(rec) {
       const st = recordStats(rec);
       const auto = autoTP(rec, st);
@@ -4850,14 +5237,16 @@
       } else {
         const pend = loadOutbox().items.filter(i => i.muridId === muridId);
         const answers = res.answers.map(a => ({ hs: a.hs, q: a.q, attempt: a.attempt, chosen: a.chosen, correct: a.correct, pts: a.pts, at: a.at }));
+        // Jawapan belum dihantar (luar talian) dikekalkan sebagai "menunggu semakan"
         pend.filter(i => i.type === 'answer').forEach(i => {
           if (!answers.some(a => a.hs === i.hs && a.q === i.q && a.attempt === i.attempt))
-            answers.push({ hs: i.hs, q: i.q, attempt: i.attempt, chosen: i.chosen, correct: i.correct, pts: i.pts, at: i.at });
+            answers.push({ hs: i.hs, q: i.q, attempt: i.attempt, chosen: i.chosen, correct: null, pts: 0, at: i.at, cid: i.cid });
         });
+        const ideas = (res.ideas || []).concat(pend.filter(i => i.type === 'idea').map(i => ({ text: i.idea.text, at: i.idea.at, scenario: i.idea.scenario, status: 0, cid: i.cid })));
         const missions = res.missions.concat(pend.filter(i => i.type === 'mission').map(i => i.mission));
         studentSession = {
           murid: res.murid, kelas: res.kelas, guru: res.guru, settings: res.settings,
-          answers, missions, attempts: computeAttempts(answers, sameLocal && sameLocal.attempts),
+          answers, missions, ideas, exps: (sameLocal && sameLocal.exps) || {}, attempts: computeAttempts(answers, sameLocal && sameLocal.attempts),
           startedAt: sameLocal ? sameLocal.startedAt : new Date().toISOString(), updatedAt: new Date().toISOString()
         };
         if (res.contentVersion) syncContent(res.contentVersion);
@@ -4872,7 +5261,7 @@
         preview: true,
         murid: { id: 'preview', nama: t('previewName') }, kelas: { id: '', nama: auth.role === 'admin' ? 'Admin' : (auth.guru ? auth.guru.nama : '') },
         guru: auth.guru || { id: '', nama: '' },
-        settings: { allowRetry: true }, answers: [], missions: [], attempts: {},
+        settings: { allowRetry: true }, answers: [], missions: [], ideas: [], attempts: {},
         startedAt: new Date().toISOString(), updatedAt: new Date().toISOString()
       };
       applySessionSettings();
@@ -4942,6 +5331,8 @@
       setText('st-markers', `${st.done}/${st.total}`);
       setText('st-correct', `${st.correct}/${st.answered}`);
       setText('st-missions', `${st.won}/${st.missions}`);
+      const ideas = rec.ideas || [];
+      setText('st-ideas', `${ideas.filter(i => Number(i.status) === 1).length}/${ideas.length}`);
       document.getElementById('st-bar').style.width = `${st.total ? (st.done / st.total) * 100 : 0}%`;
       const ul = document.getElementById('status-marker-list');
       ul.innerHTML = '';
@@ -4991,7 +5382,7 @@
       return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
     }
     const optText = (q, idx) => (idx == null || idx < 0) ? '' : ((L(q, 'options') || [])[idx] || '');
-    const optLabel = (q, idx) => (idx == null || idx < 0 || isNaN(idx)) ? '' : `${'ABCD'[idx]}. ${optText(q, idx)}`;
+    const optLabel = (q, idx) => (idx == null || idx < 0 || isNaN(idx)) ? '' : optText(q, idx);
 
     // =========================================================================
     // DATA PANEL GURU / ADMIN
@@ -5003,6 +5394,7 @@
         panel.rubric = normalizeRubric(panel.rubric);
         indexPanel();
         if (panel.contentVersion) await syncContent(panel.contentVersion);
+        scheduleSummaryPush();
         return true;
       } catch (err) {
         if (!silent) showToast(apiErrorText(err), 'rose');
@@ -5013,6 +5405,8 @@
       panel._byM = {};
       panel._misByM = {};
       panel._tpByM = {};
+      panel._ideasByM = {};
+      (panel.ideas || []).forEach(i => { (panel._ideasByM[i.m] = panel._ideasByM[i.m] || []).push(i); });
       panel.answers.forEach(a => { (panel._byM[a.m] = panel._byM[a.m] || []).push(a); });
       panel.missions.forEach(m => { (panel._misByM[m.m] = panel._misByM[m.m] || []).push(m); });
       (panel.tp || []).forEach(r => { panel._tpByM[r.muridId] = r; });
@@ -5025,11 +5419,14 @@
       const g = guruById(k.guruId);
       const answers = panel._byM[m.id] || [];
       const missions = panel._misByM[m.id] || [];
+      const ideas = panel._ideasByM[m.id] || [];
+      const st = (panel.settings && panel.settings[k.guruId]) || {};
       const times = answers.map(a => a.at).concat(missions.map(x => x.date)).filter(Boolean).sort();
       return {
         id: m.id, name: m.nama, cls: k.nama, kelasId: m.kelasId, guruId: k.guruId, guruName: g ? g.nama : '—',
         startedAt: times[0] || '', updatedAt: times[times.length - 1] || '',
-        attempts: computeAttempts(answers), answers, missions, tp: panel._tpByM[m.id] || null
+        attempts: computeAttempts(answers), answers, missions, ideas, tp: panel._tpByM[m.id] || null,
+        quizCount: st.quizCount || 5
       };
     }
     function loadRecords() { return panel ? panel.murid.map(buildRecord) : []; }
@@ -5111,7 +5508,7 @@
       body.innerHTML = all.map(r => {
         const tp = tpInfo(r), st = tp.st;
         return `<tr class="border-b border-slate-100 align-middle">
-          <td class="py-2 pr-3 font-bold">${esc(r.name)}</td>
+          <td class="py-2 pr-3 font-bold">${esc(r.name)}${(r.ideas || []).some(i => !Number(i.status)) ? `<span class="ml-1 inline-flex items-center text-[10px] font-extrabold text-fuchsia-700" title="${esc(t('ideaPending'))}">${ico('lightbulb', 'w-3 h-3 mr-0.5')}${esc(t('ideaNew'))}</span>` : ''}</td>
           <td class="py-2 pr-3">${esc(r.cls)}</td>
           ${admin ? `<td class="py-2 pr-3">${esc(r.guruName)}</td>` : ''}
           <td class="py-2 pr-3 whitespace-nowrap">${esc(fmtDate(r.updatedAt) || '—')}</td>
@@ -5211,6 +5608,7 @@
         });
         html += `</div>`;
       });
+      html += ideasReviewHTML(rec);
       const ms = rec.missions || [];
       html += `<div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm"><h4 class="text-sm font-extrabold text-slate-900 mb-2 flex items-center">${ico('target')}${esc(t('missionsHeading'))}</h4>
         ${ms.length ? `<div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-[10px] uppercase text-slate-500 border-b border-slate-200">
@@ -5219,6 +5617,8 @@
           </tbody></table></div>` : `<p class="text-xs text-slate-500">${esc(t('noMissions'))}</p>`}</div>`;
       box.innerHTML = html;
       document.getElementById('tp-save-btn').onclick = () => saveTP(id);
+      box.querySelectorAll('[data-idea-status]').forEach(b => { b.onclick = () => reviewIdea(id, b.dataset.key, Number(b.dataset.ideaStatus)); });
+      fillIdeaTexts(rec);
       document.getElementById('rec-detail-print').onclick = () => printIndividualReport(id);
       document.getElementById('rec-detail-view').dataset.id = id;
       document.getElementById('rec-list-view').classList.add('hidden');
@@ -5243,6 +5643,47 @@
         </tbody></table><p class="text-[10px] text-slate-500 mt-1">${esc(t('tpEvNote'))}</p></div>`;
     }
 
+    // ---------- Cadangan bertulis murid (bukti TP6) ----------
+    const ideaStatusLabel = st => t(st === 1 ? 'ideaMet' : st === 2 ? 'ideaNotMet' : 'ideaPending');
+    function ideasReviewHTML(rec) {
+      const ideas = (rec.ideas || []).slice().sort((a, b) => String(b.at).localeCompare(String(a.at)));
+      return `<div class="bg-white p-4 rounded-2xl border border-fuchsia-200 shadow-sm">
+        <h4 class="text-sm font-extrabold text-slate-900 mb-1 flex items-center">${ico('lightbulb')}${esc(t('ideasHeading'))}</h4>
+        <p class="text-[11px] text-slate-500 mb-2">${esc(t('ideasHint'))}</p>
+        ${ideas.length ? ideas.map(i => {
+          const st = Number(i.status) || 0;
+          return `<div class="border rounded-xl p-3 mb-2 ${st === 1 ? 'border-emerald-300 bg-emerald-50' : st === 2 ? 'border-rose-200 bg-rose-50' : 'border-amber-300 bg-amber-50'}">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 mb-1">
+              <span>${esc(fmtDate(i.at))}${i.scenario ? ' • ' + esc(scenarioName(i.scenario)) : ''}</span>
+              <span class="font-extrabold ${st === 1 ? 'text-emerald-700' : st === 2 ? 'text-rose-700' : 'text-amber-700'}">${esc(ideaStatusLabel(st))}</span>
+            </div>
+            <p class="text-xs text-slate-900 whitespace-pre-wrap"></p>
+            <div class="flex flex-wrap items-center gap-2 mt-2">
+              <input data-ulasan="${esc(i.kunci)}" type="text" maxlength="500" value="${esc(i.ulasan || '')}" placeholder="${esc(t('ideaCommentPh'))}" class="flex-1 min-w-[10rem] bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs">
+              <button data-idea-status="1" data-key="${esc(i.kunci)}" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center">${ico('check', 'w-3.5 h-3.5')}${esc(t('ideaMetBtn'))}</button>
+              <button data-idea-status="2" data-key="${esc(i.kunci)}" class="px-3 py-1.5 rounded-lg bg-white hover:bg-rose-50 border border-rose-300 text-rose-700 text-xs font-extrabold">${esc(t('ideaNotMetBtn'))}</button>
+            </div>
+          </div>`;
+        }).join('') : `<p class="text-xs text-slate-500">${esc(t('ideasNone'))}</p>`}
+      </div>`;
+    }
+    // Teks cadangan dimasukkan melalui textContent (selamat)
+    function fillIdeaTexts(rec) {
+      const ideas = (rec.ideas || []).slice().sort((a, b) => String(b.at).localeCompare(String(a.at)));
+      document.querySelectorAll('#rec-detail-body .whitespace-pre-wrap').forEach((p, i) => { if (ideas[i]) p.textContent = ideas[i].text; });
+    }
+    async function reviewIdea(muridId, kunci, status) {
+      const ulasan = (document.querySelector(`[data-ulasan="${CSS.escape(kunci)}"]`) || {}).value || '';
+      try {
+        const res = await api('reviewIdea', { kunci, status, ulasan }, true);
+        panel.ideas = (panel.ideas || []).map(i => i.kunci === kunci ? Object.assign({}, i, res.idea) : i);
+        indexPanel();
+        showToast(t('tSaved'), 'emerald');
+        showRecordDetail(muridId);
+        scheduleSummaryPush();
+      } catch (err) { showToast(apiErrorText(err), 'rose'); }
+    }
+
     async function saveTP(id) {
       const tp = Number(document.getElementById('tp-guru-sel').value) || 0;
       const catatan = document.getElementById('tp-note').value.trim();
@@ -5252,6 +5693,7 @@
         indexPanel();
         showToast(t('tTpSaved'), 'emerald');
         showRecordDetail(id);
+        scheduleSummaryPush();
       } catch (err) { showToast(apiErrorText(err), 'rose'); }
     }
 
@@ -5291,10 +5733,10 @@
         }));
         return downloadCSV(rows, `disasthink-jawapan-${day}.csv`);
       }
-      const rows = [[t('colName'), t('repClass'), t('roleTeacher'), t('lastUpdate'), t('stMarkers'), t('stCorrect'), t('pctCorrect'), t('repMissionsTotal'), t('stMissions'), t('colBest'), t('tpAuto'), t('tpTeacher'), t('tpFinal'), t('tpNoteHead')]];
+      const rows = [[t('colName'), t('repClass'), t('roleTeacher'), t('lastUpdate'), t('stMarkers'), t('stCorrect'), t('pctCorrect'), t('repMissionsTotal'), t('stMissions'), t('colBest'), t('ideasApproved'), t('tpAuto'), t('tpTeacher'), t('tpFinal'), t('tpNoteHead')]];
       recs.forEach(r => {
         const tp = tpInfo(r), st = tp.st;
-        rows.push([r.name, r.cls, r.guruName, fmtDate(r.updatedAt), `${st.done}/${st.total}`, `${st.correct}/${st.answered}`, `${st.pct}%`, st.missions, st.won, st.best, tpLabel(tp.auto), tpLabel(tp.guru), tpLabel(tp.final), tp.note]);
+        rows.push([r.name, r.cls, r.guruName, fmtDate(r.updatedAt), `${st.done}/${st.total}`, `${st.correct}/${st.answered}`, `${st.pct}%`, st.missions, st.won, st.best, approvedIdeas(r), tpLabel(tp.auto), tpLabel(tp.guru), tpLabel(tp.final), tp.note]);
       });
       downloadCSV(rows, `disasthink-ringkasan-murid-${day}.csv`);
     }
@@ -5400,6 +5842,10 @@
     <span class="muted">${e(t('tpAuto'))}: ${tpLabel(tp.auto)} • ${e(t('tpTeacher'))}: ${tp.guru ? tpLabel(tp.guru) : e(t('tpFollowAuto'))}</span>${tp.note ? `<br>${e(t('tpNoteHead'))}: ${e(tp.note)}` : ''}</div></div>
   ${tpEvidenceTable(tp, 'print')}
   <h2>${e(t('indAnswers'))}</h2>${answersHtml}
+  <h2>${e(t('indIdeas'))}</h2>
+  ${(rec.ideas || []).length ? `<table class="grid"><thead><tr><th style="width:16%">${e(t('colDate'))}</th><th>${e(t('ideaCol'))}</th><th class="c" style="width:16%">${e(t('ideaStatusCol'))}</th></tr></thead><tbody>
+  ${rec.ideas.map(i => `<tr><td>${e(fmtDate(i.at))}</td><td>${e(i.text)}${i.ulasan ? `<br><span class="muted">${e(t('repTeacher'))}: ${e(i.ulasan)}</span>` : ''}</td><td class="c ${Number(i.status) === 1 ? 'ok' : Number(i.status) === 2 ? 'no' : 'muted'}">${e(ideaStatusLabel(Number(i.status) || 0))}</td></tr>`).join('')}
+  </tbody></table>` : `<p class="note">${e(t('ideasNone'))}</p>`}
   <h2>${e(t('indMissions'))}</h2>
   ${ms.length ? `<table class="grid"><thead><tr><th class="c">${e(t('repNo'))}</th><th>${e(t('colDate'))}</th><th>${e(t('colScenario'))}</th><th>${e(t('colMeasures'))}</th><th class="c">${e(t('colRisk'))}</th><th class="c">${e(t('repObj'))}</th><th class="c">${e(t('colScore'))}</th><th class="c">${e(t('colResult'))}</th></tr></thead><tbody>
   ${ms.map((m, i) => `<tr><td class="c">${i + 1}</td><td>${e(fmtDate(m.date))}</td><td>${e(m.scenario ? scenarioName(m.scenario) : '—')}</td><td>${e(measureNames(null, m.measures) || '—')}</td><td class="c">${e(`${m.riskBefore}% → ${m.riskStorm}%`)}</td><td class="c">${e(m.objectives)}/3</td><td class="c">${e(m.score)}</td><td class="c ${m.survived ? 'ok' : 'no'}">${e(m.survived ? t('resultWin') : t('resultLose'))}</td></tr>`).join('')}
@@ -5760,31 +6206,74 @@
     // 9. KUIZ PENANDA — SETIAP PENANDA ADA SENARAI SOALAN SENDIRI (MAKS. 5)
     //    Kuiz tamat selepas soalan terakhir dan memaparkan ringkasan (tiada gelung).
     // =========================================================================
-    const quizSession = { hotspotId: null, ids: [], idx: 0, results: [], score: 0 };
+    const quizSession = { hotspotId: null, ids: [], idx: 0, results: [], score: 0, attempt: 1, order: [] };
     let quizAnsweredCurrent = false;
 
+    // Semua soalan yang dipautkan pada penanda (bank, maks. 10)
     function hotspotQuestions(hs) {
       return (hs && Array.isArray(hs.questionIds) ? hs.questionIds : [])
         .map(id => appDB.questions.find(q => q.id === id)).filter(Boolean).slice(0, MAX_Q_PER_HOTSPOT);
     }
 
+    // Rawak berbiji: susunan sama bagi murid + penanda + cubaan yang sama (sambung kuiz kekal konsisten)
+    function strHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+    function seededShuffle(arr, seed) {
+      let a = seed || 1;
+      const rnd = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+      const out = arr.slice();
+      for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+      return out;
+    }
+    function quizCountFor(rec) { return clampNum((rec && rec.quizCount) || appDB.settings.quizCount, 1, 10, 5); }
+
+    // Soalan bagi satu cubaan: jawapan yang sudah dijawab dahulu, kemudian dipilih rawak daripada bank
+    function attemptQuestions(rec, hs, attempt) {
+      const pool = hotspotQuestions(hs);
+      const n = Math.min(quizCountFor(rec), pool.length);
+      const picked = [];
+      ((rec && rec.answers) || []).filter(a => a.hs === hs.id && Number(a.attempt) === attempt).forEach(a => {
+        const q = appDB.questions.find(x => x.id === a.q);
+        if (q && !picked.includes(q)) picked.push(q);
+      });
+      seededShuffle(pool, strHash(`${rec ? rec.id : '-'}|${hs.id}|${attempt}`)).forEach(q => {
+        if (picked.length < n && !picked.includes(q)) picked.push(q);
+      });
+      return picked;
+    }
+
+    const hasLocalKey = q => !!q && typeof q.correctIndex === 'number';
+    const isPreview = () => !!(studentSession && studentSession.preview);
+    function questionExplanation(q, a) {
+      const e = (a && a.e) || (studentSession && studentSession.exps && studentSession.exps[q.id]);
+      if (e) return e[uiLang] || e.ms || e.en || '';
+      return L(q, 'explanation') || '';
+    }
+    function correctIndexOf(q, a) {
+      if (a && typeof a.ci === 'number' && a.ci >= 0) return a.ci;
+      return hasLocalKey(q) ? q.correctIndex : -1;
+    }
+
     function openHotspotQuiz(hotspotId, opts = {}) {
       if (!requireSession()) return;
       const hs = appDB.hotspots.find(h => h.id === hotspotId);
-      const qs = hotspotQuestions(hs);
-      if (!qs.length) return showToast(t('quizNoQs'), 'amber');
+      if (!hotspotQuestions(hs).length) return showToast(t('quizNoQs'), 'amber');
+      if (isPreview() && !keysLoaded) return showToast(t('tKeysMissing'), 'amber');
       if (opts.retry) {
         if (!appDB.settings.allowRetry) return;
         updateCurrentRecord(r => { r.attempts[hs.id] = attemptOf(r, hs.id) + 1; });
         refreshStudentUI();
       }
-      const p = markerProgress(getCurrentRecord(), hs);
+      const rec = getCurrentRecord();
+      const p = markerProgress(rec, hs);
       quizSession.hotspotId = hotspotId;
-      quizSession.ids = qs.map(q => q.id);
+      quizSession.ids = p.qs.map(q => q.id);
       quizSession.attempt = p.attempt;
-      // Jawapan yang sudah direkodkan dalam cubaan semasa dimuatkan semula (sambung kuiz)
       quizSession.results = quizSession.ids.map(id => p.byQ[id] ? { id, correct: p.byQ[id].correct, chosen: p.byQ[id].chosen } : undefined);
-      quizSession.score = qs.reduce((a, q) => a + (p.byQ[q.id] && p.byQ[q.id].correct ? (Number(q.points) || 250) : 0), 0);
+      quizSession.score = p.qs.reduce((a, q) => a + (p.byQ[q.id] && p.byQ[q.id].correct === true ? (Number(p.byQ[q.id].pts) || Number(q.points) || 250) : 0), 0);
       setText('quiz-hotspot-name', `${L(hs, 'title')}${p.attempt > 1 ? ' • ' + t('attemptLbl', { n: p.attempt }) : ''}`);
       setText('quiz-running-score', quizSession.score);
       document.getElementById('modal-quiz').classList.remove('hidden');
@@ -5798,6 +6287,7 @@
       return appDB.questions.find(q => q.id === quizSession.ids[quizSession.idx]);
     }
 
+    const OPT_BASE = 'w-full text-left p-3.5 rounded-2xl border-2 text-xs sm:text-sm flex items-center gap-3 transition';
     function renderCurrentQuestion() {
       const q = currentQuizQuestion();
       if (!q) return;
@@ -5812,16 +6302,20 @@
       setText('quiz-question-text', L(q, 'question'));
       document.getElementById('quiz-feedback-box').classList.add('hidden');
 
+      const opts = (L(q, 'options') || []).map((txt, i) => ({ txt, i })).filter(o => o.txt != null && o.txt !== '');
+      const recId = getCurrentRecord() ? getCurrentRecord().id : '-';
+      // Kocok susunan pilihan (tetap bagi murid + soalan + cubaan yang sama)
+      const order = appDB.settings.shuffleOptions === false ? opts : seededShuffle(opts, strHash(`${recId}|${q.id}|${quizSession.attempt}|opt`));
+      quizSession.order = order.map(o => o.i);
       const optsContainer = document.getElementById('quiz-options-container');
       optsContainer.innerHTML = '';
-      ['A', 'B', 'C', 'D'].forEach((letter, idx) => {
-        const optText = (L(q, 'options') || [])[idx];
-        if (optText == null) return;
+      order.forEach((o, pos) => {
         const btn = document.createElement('button');
-        btn.className = 'w-full text-left p-3.5 rounded-2xl bg-white hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-400 text-xs sm:text-sm font-semibold text-slate-800 flex items-center gap-3 transition shadow-sm';
-        btn.innerHTML = `<span class="w-7 h-7 rounded-xl bg-sky-100 border border-sky-300 text-sky-800 flex items-center justify-center font-mono-code font-extrabold text-xs shrink-0">${letter}</span><span></span>`;
-        btn.lastElementChild.textContent = optText;
-        btn.onclick = () => selectQuizAnswer(idx);
+        btn.dataset.orig = o.i;
+        btn.className = `${OPT_BASE} bg-white hover:bg-sky-50 border-slate-200 hover:border-sky-400 font-semibold text-slate-800 shadow-sm`;
+        btn.innerHTML = `<span class="w-7 h-7 rounded-xl bg-sky-100 border border-sky-300 text-sky-800 flex items-center justify-center font-mono-code font-extrabold text-xs shrink-0">${'ABCD'[pos]}</span><span></span>`;
+        btn.lastElementChild.textContent = o.txt;
+        btn.onclick = () => selectQuizAnswer(o.i);
         optsContainer.appendChild(btn);
       });
       const nextBtn = document.getElementById('btn-next-question');
@@ -5831,28 +6325,69 @@
       document.getElementById('quiz-question-view').scrollTop = 0;
     }
 
-    function selectQuizAnswer(selectedIdx) {
+    // Murid: jawapan disemak oleh pelayan. Guru/admin (pratonton): disemak dengan kunci yang dimuatkan.
+    async function selectQuizAnswer(selectedIdx) {
       if (quizAnsweredCurrent) return;
       quizAnsweredCurrent = true;
       const q = currentQuizQuestion();
-      const correctIdx = Number(q.correctIndex);
-      const isCorrect = selectedIdx === correctIdx;
-      const pts = Number(q.points) || 250;
-      quizSession.results[quizSession.idx] = { id: q.id, correct: isCorrect, chosen: selectedIdx };
-      // Rekod setiap jawapan serta-merta ke dalam rekod murid
-      updateCurrentRecord(r => {
-        r.answers.push({ hs: quizSession.hotspotId, q: q.id, attempt: quizSession.attempt || 1, chosen: selectedIdx, correct: isCorrect, pts: isCorrect ? pts : 0, at: new Date().toISOString() });
-      });
-
-      document.getElementById('quiz-options-container').querySelectorAll('button').forEach((b, idx) => {
+      const idx = quizSession.idx, hsId = quizSession.hotspotId, attempt = quizSession.attempt || 1;
+      const buttons = [...document.getElementById('quiz-options-container').querySelectorAll('button')];
+      buttons.forEach(b => {
         b.disabled = true;
-        if (idx === correctIdx) b.className = 'w-full text-left p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-xs sm:text-sm font-bold text-emerald-900 flex items-center gap-3';
-        else if (idx === selectedIdx) b.className = 'w-full text-left p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-500 text-xs sm:text-sm font-bold text-rose-900 flex items-center gap-3';
+        if (Number(b.dataset.orig) === selectedIdx) b.className = `${OPT_BASE} bg-sky-50 border-sky-500 font-bold text-sky-900`;
       });
+      const nextBtn = document.getElementById('btn-next-question');
+      quizSession.results[idx] = { id: q.id, correct: null, chosen: selectedIdx };
 
+      if (isPreview()) {
+        const correct = selectedIdx === q.correctIndex;
+        const pts = correct ? (Number(q.points) || 250) : 0;
+        updateCurrentRecord(r => { r.answers.push({ hs: hsId, q: q.id, attempt, chosen: selectedIdx, correct, pts, ci: q.correctIndex, at: new Date().toISOString() }); });
+        return showAnswerResult(q, idx, { correct, ci: q.correctIndex, pts });
+      }
+
+      let cid = null;
+      updateCurrentRecord(r => {
+        const a = { hs: hsId, q: q.id, attempt, chosen: selectedIdx, correct: null, pts: 0, at: new Date().toISOString() };
+        r.answers.push(a);
+      });
+      const mine = studentSession.answers[studentSession.answers.length - 1];
+      cid = mine.cid;
+      setText('quiz-feedback-title', t('quizChecking'));
+      document.getElementById('quiz-feedback-title').className = 'font-extrabold text-sm mb-1 text-sky-700';
+      setText('quiz-feedback-desc', '');
+      document.getElementById('quiz-feedback-box').className = 'rounded-2xl p-4 border-2 bg-sky-50 border-sky-300 text-xs leading-relaxed';
+      // Tunggu keputusan pelayan (maks. 10 saat); jika luar talian, jawapan kekal dalam baris gilir
+      await Promise.race([flushOutbox(), new Promise(res => setTimeout(res, 10000))]);
+      if (quizSession.hotspotId !== hsId || quizSession.idx !== idx) return;   // murid sudah beralih
+      const graded = studentSession && studentSession.answers.find(a => a.cid === cid);
+      if (graded && graded.correct !== null && graded.correct !== undefined) {
+        quizSession.results[idx].correct = graded.correct;
+        showAnswerResult(q, idx, { correct: graded.correct, ci: graded.ci, pts: graded.pts, e: graded.e });
+      } else {
+        const fbBox = document.getElementById('quiz-feedback-box');
+        fbBox.className = 'rounded-2xl p-4 border-2 bg-amber-50 border-amber-400 text-xs leading-relaxed';
+        setText('quiz-feedback-title', t('quizPendingTitle'));
+        document.getElementById('quiz-feedback-title').className = 'font-extrabold text-sm mb-1 text-amber-700';
+        setText('quiz-feedback-desc', t('quizPendingDesc'));
+        nextBtn.disabled = false;
+        document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / quizSession.ids.length) * 100}%`;
+      }
+    }
+
+    function showAnswerResult(q, idx, r) {
+      const buttons = [...document.getElementById('quiz-options-container').querySelectorAll('button')];
+      const chosen = quizSession.results[idx].chosen;
+      quizSession.results[idx].correct = r.correct;
+      buttons.forEach(b => {
+        const orig = Number(b.dataset.orig);
+        if (orig === r.ci) b.className = `${OPT_BASE} bg-emerald-50 border-emerald-500 font-bold text-emerald-900`;
+        else if (orig === chosen) b.className = `${OPT_BASE} bg-rose-50 border-rose-500 font-bold text-rose-900`;
+      });
       const fbBox = document.getElementById('quiz-feedback-box');
       const fbTitle = document.getElementById('quiz-feedback-title');
-      if (isCorrect) {
+      const pts = Number(r.pts) || 0;
+      if (r.correct) {
         quizSession.score += pts;
         setText('quiz-running-score', quizSession.score);
         fbBox.className = 'rounded-2xl p-4 border-2 bg-emerald-50 border-emerald-400 text-xs leading-relaxed';
@@ -5868,10 +6403,10 @@
         fbTitle.textContent = t('quizWrong');
         fbTitle.className = 'font-extrabold text-sm mb-1 text-rose-700';
       }
-      setText('quiz-feedback-desc', L(q, 'explanation') || '');
+      setText('quiz-feedback-desc', questionExplanation(q, r));
       refreshStudentUI();
       document.getElementById('btn-next-question').disabled = false;
-      document.getElementById('quiz-progress-bar').style.width = `${((quizSession.idx + 1) / quizSession.ids.length) * 100}%`;
+      document.getElementById('quiz-progress-bar').style.width = `${((idx + 1) / quizSession.ids.length) * 100}%`;
     }
 
     function nextQuizQuestion() {
@@ -5887,38 +6422,50 @@
     }
 
     function showQuizSummary() {
+      const hs = appDB.hotspots.find(h => h.id === quizSession.hotspotId);
+      const p = markerProgress(getCurrentRecord(), hs);   // status terkini (termasuk semakan yang baru diterima)
       const n = quizSession.ids.length;
-      const c = quizSession.results.filter(r => r && r.correct).length;
-      setText('quiz-running-score', quizSession.score);
-      const ratio = c / n;
-      document.getElementById('quiz-summary-icon').innerHTML = ico(ratio >= 0.8 ? 'trophy' : ratio >= 0.5 ? 'award' : 'book-open', 'w-10 h-10 m-0');
-      setText('quiz-summary-title', ratio >= 0.8 ? t('quizSumGreat') : ratio >= 0.5 ? t('quizSumGood') : t('quizSumTry'));
-      setText('quiz-summary-score', t('quizSumScore', { c, n, p: quizSession.score }));
+      const c = p.correct;
+      const pending = p.qs.filter(q => p.byQ[q.id] && (p.byQ[q.id].correct === null || p.byQ[q.id].correct === undefined)).length;
+      const score = p.qs.reduce((a, q) => a + (p.byQ[q.id] && p.byQ[q.id].correct === true ? (Number(p.byQ[q.id].pts) || 0) : 0), 0);
+      setText('quiz-running-score', score);
+      const ratio = n ? c / n : 0;
+      document.getElementById('quiz-summary-icon').innerHTML = ico(pending ? 'clock' : ratio >= 0.8 ? 'trophy' : ratio >= 0.5 ? 'award' : 'book-open', 'w-10 h-10 m-0');
+      setText('quiz-summary-title', pending ? t('quizSumPending') : ratio >= 0.8 ? t('quizSumGreat') : ratio >= 0.5 ? t('quizSumGood') : t('quizSumTry'));
+      setText('quiz-summary-score', t('quizSumScore', { c, n, p: score }) + (pending ? ' • ' + t('quizNPending', { n: pending }) : ''));
       const ul = document.getElementById('quiz-summary-list');
       ul.innerHTML = '';
-      quizSession.results.forEach((r, i) => {
-        if (!r) return;
-        const q = appDB.questions.find(x => x.id === r.id);
-        if (!q) return;
+      p.qs.forEach((q, i) => {
+        const a = p.byQ[q.id];
+        if (!a) return;
+        const state = a.correct === true ? 'ok' : a.correct === false ? 'no' : 'wait';
         const li = document.createElement('li');
-        li.className = `rounded-xl border p-3 ${r.correct ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'}`;
+        li.className = `rounded-xl border p-3 ${state === 'ok' ? 'bg-emerald-50 border-emerald-300' : state === 'no' ? 'bg-rose-50 border-rose-300' : 'bg-amber-50 border-amber-300'}`;
         const head = document.createElement('div');
-        head.className = `font-extrabold ${r.correct ? 'text-emerald-800' : 'text-rose-800'}`;
-        head.innerHTML = `${ico(r.correct ? 'circle-check' : 'circle-x', 'w-4 h-4')}${esc(`${i + 1}. ${L(q, 'question')}`)}`;
-        head.classList.add('flex', 'items-start');
+        head.className = `font-extrabold flex items-start ${state === 'ok' ? 'text-emerald-800' : state === 'no' ? 'text-rose-800' : 'text-amber-800'}`;
+        head.innerHTML = `${ico(state === 'ok' ? 'circle-check' : state === 'no' ? 'circle-x' : 'clock', 'w-4 h-4')}${esc(`${i + 1}. ${L(q, 'question')}`)}`;
         const yours = document.createElement('div');
-        yours.className = `mt-1 ${r.correct ? 'text-emerald-800' : 'text-rose-800'}`;
-        yours.textContent = `${t('yourAnswer')}: ${optLabel(q, r.chosen)}`;
-        const ans = document.createElement('div');
-        ans.className = 'text-slate-700';
-        ans.textContent = `${t('correctAns')}: ${optLabel(q, Number(q.correctIndex))}`;
-        li.append(head, yours, ans);
+        yours.className = 'mt-1 text-slate-800';
+        yours.textContent = `${t('yourAnswer')}: ${optText(q, a.chosen)}`;
+        li.append(head, yours);
+        const ci = correctIndexOf(q, a);
+        if (ci >= 0) {
+          const ans = document.createElement('div');
+          ans.className = 'text-slate-700';
+          ans.textContent = `${t('correctAns')}: ${optText(q, ci)}`;
+          li.appendChild(ans);
+        } else if (state === 'wait') {
+          const w = document.createElement('div');
+          w.className = 'text-amber-800';
+          w.textContent = t('quizPendingShort');
+          li.appendChild(w);
+        }
         ul.appendChild(li);
       });
       document.getElementById('quiz-question-view').classList.add('hidden');
       document.getElementById('quiz-summary-view').classList.remove('hidden');
-      // "Cuba Lagi" hanya jika guru membenarkannya dalam Tetapan Misi
-      document.getElementById('btn-quiz-retry').classList.toggle('hidden', !appDB.settings.allowRetry);
+      // "Cuba Lagi" hanya jika guru membenarkannya dan semua jawapan telah disemak
+      document.getElementById('btn-quiz-retry').classList.toggle('hidden', !appDB.settings.allowRetry || pending > 0);
       const nextBtn = document.getElementById('btn-next-question');
       nextBtn.textContent = t('quizClose');
       nextBtn.disabled = false;
@@ -5948,8 +6495,8 @@
     }
 
     // ---------- NAVIGASI CMS: MENU KAD → SEKSYEN → SENARAI / BORANG ----------
-    const CMS_SECTIONS = ['hotspots', 'infographics', 'questions', 'results', 'settings', 'backup', 'roster', 'gurus', 'kelas', 'murid', 'tprubric', 'account'];
-    const CMS_TITLE_KEY = { hotspots: 'cardHotspots', infographics: 'cardInfographics', questions: 'cardQuestions', results: 'cardResults', settings: 'cardSettings', backup: 'cardBackup', roster: 'cardRoster', gurus: 'cardGurus', kelas: 'cardKelas', murid: 'cardMurid', tprubric: 'cardRubric', account: 'cardAccount' };
+    const CMS_SECTIONS = ['hotspots', 'infographics', 'questions', 'results', 'settings', 'backup', 'roster', 'gurus', 'kelas', 'murid', 'tprubric', 'account', 'archive'];
+    const CMS_TITLE_KEY = { hotspots: 'cardHotspots', infographics: 'cardInfographics', questions: 'cardQuestions', results: 'cardResults', settings: 'cardSettings', backup: 'cardBackup', roster: 'cardRoster', gurus: 'cardGurus', kelas: 'cardKelas', murid: 'cardMurid', tprubric: 'cardRubric', account: 'cardAccount', archive: 'cardArchive' };
     const CMS_FORM_PREFIX = { hotspots: 'hs', infographics: 'info', questions: 'q' };
     let cmsCurrent = 'home';
 
@@ -6219,6 +6766,7 @@
 
     // --- CRUD SOALAN ---
     function saveQuestionFromForm() {
+      if (isStaff() && !keysLoaded) return showToast(t('tKeysMissing'), 'rose');
       const question = document.getElementById('inp-q-text').value.trim();
       const opts = [0, 1, 2, 3].map(i => document.getElementById(`inp-q-opt${i}`).value.trim());
       if (!question || opts.some(o => !o)) return showToast(t('tNeedQ'), 'rose');
@@ -6591,6 +7139,7 @@
     let directory = null;      // { gurus, kelas }
     let serverStatus = null;   // { adminSet, contentVersion }
     let loginTab = 'murid';
+    let keysLoaded = false;    // kunci jawapan (hanya guru/admin, hanya dalam memori)
 
     function localApiOverride() {
       try {
@@ -6782,9 +7331,10 @@
       startPreviewSession();
       afterSessionStart();
       const ok = await loadPanelData();
+      await loadAnswerKey();
       if (ok && auth.role === 'guru' && panel.settings[auth.guru.id]) {
         const st = panel.settings[auth.guru.id];
-        ['missionBudget', 'missionTime', 'collapseThreshold'].forEach(k => { appDB.settings[k] = st[k]; });
+        ['missionBudget', 'missionTime', 'collapseThreshold', 'quizCount', 'shuffleOptions'].forEach(k => { appDB.settings[k] = st[k]; });
       }
       showToast(t('tStaffWelcome', { name: auth.role === 'admin' ? 'Admin' : auth.guru.nama }), 'emerald');
     }
@@ -6795,6 +7345,10 @@
       try { sessionStorage.removeItem(AUTH_SS_KEY); } catch (e) { /* abaikan */ }
       panel = null;
       studentSession = null;
+      // Buang kunci jawapan daripada memori (peranti mungkin digunakan murid selepas ini)
+      keysLoaded = false;
+      appDB = loadDatabase();
+      refreshAllUI();
       ['modal-backend', 'modal-status', 'modal-quiz', 'modal-hotspot', 'modal-debrief'].forEach(closeModal);
       if (simState.mode === 'mission') setAppMode('explore');
       refreshStudentUI();
@@ -6855,12 +7409,15 @@
         const res = await api('content');
         suppressContentPush = true;
         const settings = appDB.settings;
-        appDB = res.data ? normalizeDatabase(Object.assign({ settings }, res.data)) : normalizeDatabase({ settings });
-        appDB.settings = Object.assign({}, settings, { dataVersion: appDB.settings.dataVersion });
+        // Kandungan pelayan yang disimpan oleh versi lama dimigrasi (contohnya bank 10 soalan v8)
+        const srcVer = res.data && res.data.dataVersion ? Number(res.data.dataVersion) : 7;
+        appDB = res.data ? normalizeDatabase(Object.assign({ settings: Object.assign({}, settings, { dataVersion: srcVer }) }, res.data))
+                         : normalizeDatabase({ settings });
+        appDB.settings = Object.assign({}, settings, { dataVersion: DATA_VERSION });
         saveDatabase();
         setLocalContentVer(res.version);
         suppressContentPush = false;
-        if (typeof rebuildHotspotsAfterContentChange === 'function') rebuildHotspotsAfterContentChange();
+        if (isStaff()) await loadAnswerKey();
         refreshAllUI();
         refreshStudentUI();
       } catch (e) { suppressContentPush = false; }
@@ -6872,8 +7429,9 @@
       contentPushTimer = setTimeout(pushContent, 1200);
     }
     async function pushContent() {
+      if (!keysLoaded) { showToast(t('tKeysMissing'), 'rose'); return; }
       try {
-        const res = await api('saveContent', { baseVersion: localContentVer(), data: { infographics: appDB.infographics, questions: appDB.questions, hotspots: appDB.hotspots } }, true);
+        const res = await api('saveContent', { baseVersion: localContentVer(), data: { dataVersion: DATA_VERSION, infographics: appDB.infographics, questions: appDB.questions, hotspots: appDB.hotspots } }, true);
         setLocalContentVer(res.version);
         showToast(t('tContentSynced'), 'sky');
       } catch (err) {
@@ -6882,6 +7440,96 @@
           try { const st = await api('status'); setLocalContentVer(0); await syncContent(st.contentVersion); } catch (e) { /* abaikan */ }
         } else showToast(apiErrorText(err), 'rose');
       }
+    }
+
+    // Kunci jawapan untuk guru/admin: digabungkan ke dalam bank soalan dalam memori sahaja
+    async function loadAnswerKey() {
+      if (!isStaff()) return false;
+      try {
+        const res = await api('answerKey', {}, true);
+        const keys = res.keys || {};
+        appDB.questions.forEach(q => {
+          const k = keys[q.id];
+          if (!k) return;
+          q.correctIndex = Number(k.c);
+          if (k.e) { q.explanation = k.e.en || q.explanation || ''; q.ms = q.ms || {}; q.ms.explanation = k.e.ms || ''; }
+        });
+        keysLoaded = true;
+        return true;
+      } catch (err) { keysLoaded = false; showToast(t('tKeysMissing'), 'rose'); return false; }
+    }
+
+    // ---------- Cadangan bertulis murid (TP6) selepas misi ----------
+    function resetIdeaBox() {
+      document.getElementById('idea-text').value = '';
+      document.getElementById('idea-send').disabled = false;
+      setText('idea-status', '');
+    }
+    function submitIdea() {
+      if (!requireSession()) return;
+      const text = document.getElementById('idea-text').value.trim();
+      if (text.length < 30) { setText('idea-status', t('ideaTooShort')); return; }
+      const idea = { text, at: new Date().toISOString(), scenario: missionState.scenario ? missionState.scenario.id : '', status: 0 };
+      updateCurrentRecord(r => { r.ideas.push(idea); });
+      document.getElementById('idea-send').disabled = true;
+      setText('idea-status', studentSession.preview ? t('ideaSentPreview') : t('ideaSent'));
+      refreshStudentUI();
+    }
+
+    // ---------- Helaian Ringkasan untuk Looker Studio ----------
+    let summaryTimer = null;
+    function buildSummaryRows() {
+      return loadRecords().map(r => {
+        const tp = tpInfo(r), st = tp.st;
+        return {
+          muridId: r.id, nama: r.name, kelas: r.cls, guru: r.guruName,
+          penanda_selesai: st.done, jumlah_penanda: st.total, soalan_dijawab: st.answered, jawapan_betul: st.correct,
+          peratus_betul: st.answered ? st.pct : '', misi: st.missions, misi_berjaya: st.won, skor_terbaik: st.best,
+          cadangan_lulus: approvedIdeas(r), tp_cadangan: tp.auto || '', tp_guru: tp.guru || '', tp_akhir: tp.final || '',
+          aktiviti_terakhir: r.updatedAt || ''
+        };
+      });
+    }
+    function scheduleSummaryPush() {
+      if (!isStaff() || !panel) return;
+      clearTimeout(summaryTimer);
+      summaryTimer = setTimeout(() => pushSummary(true), 2500);
+    }
+    async function pushSummary(silent) {
+      if (!isStaff() || !panel) return;
+      try {
+        const res = await api('saveSummary', { rows: buildSummaryRows() }, true);
+        if (!silent) showToast(t('sumDone', { n: res.updated }), 'emerald');
+      } catch (err) { if (!silent) showToast(apiErrorText(err), 'rose'); }
+    }
+    async function pushSummaryNow(btn) { await busy(btn, () => pushSummary(false)); }
+
+    // ---------- Arkib tahun (admin) ----------
+    async function renderArchive() {
+      const lbl = document.getElementById('arch-label');
+      if (!lbl.value) lbl.value = String(new Date().getFullYear());
+      document.getElementById('arch-confirm').value = '';
+      const ul = document.getElementById('arch-list');
+      ul.innerHTML = `<li class="text-slate-500">${esc(t('loading'))}</li>`;
+      try {
+        const res = await api('archives', {}, true);
+        ul.innerHTML = res.archives.length ? res.archives.map(a => `<li class="flex items-center">${ico('archive', 'w-3.5 h-3.5')}<b>${esc(a.label)}</b>&nbsp;— ${esc(a.sheets.join(', '))}</li>`).join('')
+          : `<li class="text-slate-500">${esc(t('archNone'))}</li>`;
+      } catch (err) { ul.innerHTML = `<li class="text-rose-600">${esc(apiErrorText(err))}</li>`; }
+    }
+    async function archiveYear(btn) {
+      const label = document.getElementById('arch-label').value.trim();
+      if (!label) return showToast(t('needName'), 'rose');
+      if (document.getElementById('arch-confirm').value.trim().toUpperCase() !== 'ARKIB') return showToast(t('archNeedConfirm'), 'rose');
+      await busy(btn, async () => {
+        try {
+          const res = await api('archiveYear', { label, clearRoster: document.getElementById('arch-roster').checked }, true);
+          showToast(t('archDone', { n: res.counts.Jawapan || 0 }), 'emerald');
+          await loadPanelData(true);
+          updateRoleCounts();
+          renderArchive();
+        } catch (err) { showToast(apiErrorText(err), 'rose'); }
+      });
     }
 
     // =========================================================================
@@ -6904,6 +7552,7 @@
       if (section === 'murid') renderMuridAdmin();
       if (section === 'tprubric') renderRubric();
       if (section === 'account') renderAccount();
+      if (section === 'archive') renderArchive();
     }
 
     function updateRoleCounts() {
@@ -7122,10 +7771,11 @@
             <textarea data-f="ms" rows="2" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs" aria-label="BM">${esc(r.desc.ms)}</textarea>
             <textarea data-f="en" rows="2" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-600" aria-label="EN">${esc(r.desc.en)}</textarea>
           </div>
-          <div class="grid grid-cols-3 md:grid-cols-1 gap-2 md:w-44">
+          <div class="grid grid-cols-2 md:grid-cols-1 gap-2 md:w-44">
             <label class="text-[10px] font-bold text-slate-600">${esc(t('rubMinAnswered'))}<input data-f="minAnswered" type="number" min="0" max="50" value="${r.minAnswered}" class="mt-0.5 w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-xs font-mono-code"></label>
             <label class="text-[10px] font-bold text-slate-600">${esc(t('rubMinPct'))}<input data-f="minPct" type="number" min="0" max="100" value="${r.minPct}" class="mt-0.5 w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-xs font-mono-code"></label>
             <label class="text-[10px] font-bold text-slate-600">${esc(t('rubMinWon'))}<input data-f="minWon" type="number" min="0" max="20" value="${r.minWon}" class="mt-0.5 w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-xs font-mono-code"></label>
+            <label class="text-[10px] font-bold text-slate-600">${esc(t('rubMinIdeas'))}<input data-f="minIdeas" type="number" min="0" max="10" value="${r.minIdeas}" class="mt-0.5 w-full bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-xs font-mono-code"></label>
           </div>
         </div>`).join('');
       setText('rubric-untagged', t('rubUntagged', { n: counts[0] }));
@@ -7133,7 +7783,7 @@
     async function saveRubric(btn) {
       const rubric = [...document.querySelectorAll('#rubric-body [data-tp]')].map(row => {
         const f = k => row.querySelector(`[data-f="${k}"]`).value;
-        return { tp: Number(row.dataset.tp), minAnswered: f('minAnswered'), minPct: f('minPct'), minWon: f('minWon'), desc: { ms: f('ms').trim(), en: f('en').trim() } };
+        return { tp: Number(row.dataset.tp), minAnswered: f('minAnswered'), minPct: f('minPct'), minWon: f('minWon'), minIdeas: f('minIdeas'), desc: { ms: f('ms').trim(), en: f('en').trim() } };
       });
       const clean = normalizeRubric(rubric);
       await busy(btn, async () => {
@@ -7160,7 +7810,9 @@
         if (panel.gurus.some(g => g.id === v)) sel.value = v;
       }
       const gid = settingsGuruId();
-      const st = Object.assign({ allowRetry: false, missionBudget: 10000, missionTime: 90, collapseThreshold: 78 }, (panel && panel.settings && panel.settings[gid]) || {});
+      const st = Object.assign({ allowRetry: false, missionBudget: 10000, missionTime: 90, collapseThreshold: 78, quizCount: 5, shuffleOptions: true }, (panel && panel.settings && panel.settings[gid]) || {});
+      document.getElementById('set-quiz-count').value = st.quizCount;
+      document.getElementById('set-shuffle').checked = st.shuffleOptions !== false;
       document.getElementById('set-mission-budget').value = st.missionBudget;
       document.getElementById('set-mission-time').value = st.missionTime;
       document.getElementById('set-collapse-threshold').value = st.collapseThreshold;
@@ -7174,14 +7826,16 @@
         missionBudget: document.getElementById('set-mission-budget').value,
         missionTime: document.getElementById('set-mission-time').value,
         collapseThreshold: document.getElementById('set-collapse-threshold').value,
-        allowRetry: document.getElementById('set-allow-retry').checked
+        allowRetry: document.getElementById('set-allow-retry').checked,
+        quizCount: document.getElementById('set-quiz-count').value,
+        shuffleOptions: document.getElementById('set-shuffle').checked
       };
       await busy(document.getElementById('set-save-btn'), async () => {
         try {
           const res = await api('saveSettings', { guruId: gid, settings }, true);
           panel.settings[gid] = res.settings;
           if (auth.role === 'guru') {
-            ['missionBudget', 'missionTime', 'collapseThreshold'].forEach(k => { appDB.settings[k] = res.settings[k]; });
+            ['missionBudget', 'missionTime', 'collapseThreshold', 'quizCount', 'shuffleOptions'].forEach(k => { appDB.settings[k] = res.settings[k]; });
             recalculateRisk();
           }
           populateSettingsForm();
@@ -7272,6 +7926,7 @@
         afterSessionStart();
         const ok = await loadPanelData(true);
         if (!ok && !auth.role) return;
+        await loadAnswerKey();
         return;
       }
       refreshStudentUI();
